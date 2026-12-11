@@ -1,0 +1,557 @@
+<<<<<<< HEAD
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tử Vi An Thư</title>
+<meta name="description" content="Lập lá số Tử Vi Đẩu Số: đủ 14 chính tinh, 83 phụ tinh, độ sáng, Tứ Hóa, đại vận, lưu niên và nguyệt hạn, trình bày rõ ràng trên bàn sao 12 cung.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Tử Vi An Thư">
+<meta property="og:title" content="Tử Vi An Thư">
+<meta property="og:description" content="Lập lá số Tử Vi Đẩu Số: đủ chính tinh, phụ tinh, độ sáng, Tứ Hóa và vận hạn trên bàn sao 12 cung.">
+<meta name="theme-color" content="#f8f4ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23b83b2b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f4ead7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    corePlugins: { preflight: true },
+    theme: {
+      extend: {
+        colors: { nen: "#f8f4ec", the: "#fffdf8", ke: "#e5dccb", muc: "#2b2620", son: "#b83b2b", dong: "#b4833e" },
+        fontFamily: { serif: ['"Cormorant Garamond"', "Georgia", "serif"], sans: ['"Be Vietnam Pro"', '"Segoe UI"', "Roboto", "sans-serif"] }
+      }
+    }
+  };
+</script>
+<link rel="stylesheet" href="css/giaodien.css">
+</head>
+<body class="font-sans text-muc antialiased">
+<a href="#sec-laso" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Bỏ qua tới lá số</a>
+
+<header id="dau" class="dau-nen sticky top-0 z-40">
+  <div class="mx-auto flex max-w-[1500px] items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 lg:px-6">
+    <div class="thuong-hieu">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5" stroke="currentColor" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="#b83b2b"/></svg>
+      <div><h1>Tử Vi An Thư</h1><p>Bàn sao mười hai cung</p></div>
+    </div>
+    <div id="tomtat-duong-so" class="tom-duong-so ml-2 hidden min-w-0 flex-1 lg:flex" aria-live="polite"></div>
+    <div class="ml-auto flex items-center gap-2">
+      <div class="che-do" role="group" aria-label="Mức hiển thị">
+        <button type="button" data-chedo="coban" aria-pressed="true">Cơ bản</button>
+        <button type="button" data-chedo="nangcao" aria-pressed="false">Nâng cao</button>
+      </div>
+      <button type="button" id="luu-la-so" class="nut-phu" aria-pressed="false" hidden>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+        <span id="luu-la-so-chu" class="hidden sm:inline">Lưu lá số</span>
+      </button>
+      <button type="button" id="mo-phieu" class="nut-chinh" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="mo-phieu-chu" class="hidden sm:inline">Lập lá số</span><span class="sr-only sm:hidden">Lập lá số mới</span>
+      </button>
+    </div>
+  </div>
+  <nav id="toc-ngang" class="toc-ngang xl:hidden" aria-label="Mục lục" hidden></nav>
+</header>
+
+<div class="mx-auto max-w-[1500px] px-4 pb-10 pt-5 lg:px-6 xl:grid xl:grid-cols-[210px_minmax(0,1fr)] xl:gap-8">
+  <aside id="toc" class="toc hidden xl:block" aria-label="Mục lục" hidden>
+    <nav class="sticky top-[88px] max-h-[calc(100vh-110px)] overflow-y-auto pb-6">
+      <h2>Mục lục</h2>
+      <a href="#sec-laso" data-muc="laso">Lá số 12 cung</a>
+      <a href="#sec-tomtat" data-muc="tomtat">Tóm tắt nhanh</a>
+      <a href="#sec-luan" data-muc="luan">Luận giải</a>
+      <div class="nho">
+        <button type="button" class="muc con" data-tab="0">Tổng quan &amp; cách cục</button>
+        <button type="button" class="muc con" data-tab="1">Luận giải 12 cung</button>
+        <div class="nho" id="toc-cung" aria-label="Đến một cung"></div>
+        <button type="button" class="muc con" data-tab="2">Vận hạn &amp; lưu niên</button>
+        <button type="button" class="muc con" data-tab="3">Tổng kết &amp; lời khuyên</button>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="min-w-0">
+    <!-- Chưa có lá số -->
+    <section id="trong" class="trong the-goc" aria-label="Chưa có lá số">
+      <div>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="92" stroke-width=".8"/><circle cx="100" cy="100" r="62" stroke-width=".6"/><path d="M100 8v184M8 100h184M35 35l130 130M165 35L35 165" stroke-width=".4"/><circle cx="100" cy="100" r="5" fill="#b83b2b" stroke="none"/></g></svg>
+        <h2>Nhập ngày giờ sinh để an bàn sao</h2>
+        <p>Thông tin chỉ được xử lý trên máy của bạn.</p>
+        <button type="button" class="nut-chinh mt-5" data-mo-phieu>Lập lá số</button>
+        <div id="dsla-nhanh" class="dsla-nhanh" hidden></div>
+      </div>
+    </section>
+
+    <!-- Lá số và Inspector -->
+    <section id="sec-laso" hidden aria-label="Lá số">
+      <div class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div id="han-khoi" class="flex flex-wrap items-center gap-3" hidden>
+          <div class="chon-nam">
+            <button type="button" id="nam-lui" aria-label="Năm trước">‹</button>
+            <input id="nam-xem" type="number" min="1900" max="2200" inputmode="numeric" aria-label="Năm xem">
+            <button type="button" id="nam-toi" aria-label="Năm sau">›</button>
+          </div>
+          <div id="han" class="han-chips"></div>
+        </div>
+        <button type="button" id="an-phu" class="nut-phu ml-auto" aria-pressed="false">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="an-phu-chu">Ẩn phụ tinh</span>
+        </button>
+      </div>
+      <div class="grid gap-5 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-7">
+          <div id="luoi" class="luoi" hidden></div>
+          <p id="chu-giai" class="chu-giai" hidden>
+            <span><b>M</b> miếu</span><span><b>V</b> vượng</span><span><b>Đ</b> đắc</span><span><b>B</b> bình</span><span><b>H</b> hãm</span>
+            <span class="ke"></span><span class="ngu-hanh-chu-giai" title="Màu chữ sao theo ngũ hành, như tuvi.cohoc.net"><i class="mau-Thủy">Thủy</i><i class="mau-Mộc">Mộc</i><i class="mau-Hỏa">Hỏa</i><i class="mau-Thổ">Thổ</i><i class="mau-Kim">Kim</i></span>
+            <span class="ke"></span><i class="h loc">Lộc</i><i class="h quyen">Quyền</i><i class="h khoa">Khoa</i><i class="h ky">Kỵ</i>
+            <span class="ke"></span><span>Chạm một cung để thấy tam hợp (vàng) và xung chiếu (đỏ nhạt)</span>
+          </p>
+        </div>
+        <aside id="chi-tiet" class="chi-tiet the-goc min-w-0 lg:sticky lg:top-[88px] lg:col-span-5 lg:max-h-[calc(100vh-104px)] lg:self-start lg:overflow-y-auto" hidden aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- Tóm tắt nhanh -->
+    <section id="sec-tomtat" class="mt-6" hidden aria-label="Tóm tắt nhanh">
+      <div class="grid gap-4 lg:grid-cols-3">
+        <article class="the-goc bento-the" id="bento-cuc">
+          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6.0L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Cách cục chủ đạo</div>
+          <div id="bo-cuc" class="bo-cuc"></div>
+        </article>
+        <article class="the-goc bento-the" id="bento-tu-khoa">
+          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg>Từ khóa bản mệnh</div>
+          <div id="tag-khoa" class="tag-khoa"></div>
+          <p class="ghi-nho">Các nhãn lấy từ chính lá số: bản mệnh, cục, sao ở Mệnh và Thân, gốc Thái Tuế.</p>
+        </article>
+        <article class="the-goc bento-the" id="bento-thanh">
+          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Độ sáng các khía cạnh</div>
+          <div id="thanh-dai" class="thanh-dai"></div>
+          <p class="ghi-nho">Đây là độ sáng trung bình của sao ở từng cung, không phải điểm tốt hay xấu. Cung vô chính diệu mượn sao ở cung đối diện.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Luận giải theo tab -->
+    <section id="sec-luan" class="mt-8" hidden aria-label="Luận giải">
+      <div class="tab-bar" role="tablist" aria-label="Phần luận giải">
+        <button type="button" role="tab" id="tab-n0" aria-controls="tab-0" aria-selected="true" data-tab="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Tổng quan</button>
+        <button type="button" role="tab" id="tab-n1" aria-controls="tab-1" aria-selected="false" data-tab="1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>12 cung</button>
+        <button type="button" role="tab" id="tab-n2" aria-controls="tab-2" aria-selected="false" data-tab="2" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Vận hạn</button>
+        <button type="button" role="tab" id="tab-n3" aria-controls="tab-3" aria-selected="false" data-tab="3" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Lời khuyên</button>
+      </div>
+      <div class="mt-5">
+        <div id="tab-0" role="tabpanel" aria-labelledby="tab-n0" tabindex="0">
+          <div id="tq-luoi" class="grid gap-4 md:grid-cols-2"></div>
+          <details id="tq-day" class="the-goc chi-tiet-day">
+            <summary>Xem luận giải đầy đủ</summary>
+            <div class="noi-dung" id="tq-day-noi"></div>
+          </details>
+        </div>
+        <div id="tab-1" role="tabpanel" aria-labelledby="tab-n1" tabindex="0" hidden>
+          <div id="cung-luoi" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+        <div id="tab-2" role="tabpanel" aria-labelledby="tab-n2" tabindex="0" hidden>
+          <div class="the-goc p-4 pb-2">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
+              <h3 class="font-serif text-2xl font-bold">Đại vận mười năm</h3>
+              <span class="text-xs text-[#7a705f]">Chạm một đại vận để xem cung đó trên lá số</span>
+            </div>
+            <div id="dong-thoi-gian" class="dong-thoi-gian" role="list"></div>
+          </div>
+          <div id="nam-noi-bat" class="the-goc nam-noi-bat mt-4"></div>
+          <div id="vh-lql" class="mt-4"></div>
+          <div id="vh-day" class="mt-4"></div>
+        </div>
+        <div id="tab-3" role="tabpanel" aria-labelledby="tab-n3" tabindex="0" hidden>
+          <div id="loi-khuyen" class="grid gap-4 md:grid-cols-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Kho chứa phần luận chi tiết (dữ liệu gốc). Hiển thị qua ngăn kéo hoặc thẻ tab. -->
+<div id="kho-luan" hidden>
+  <section id="luan-tong" class="bo-cuc" hidden aria-labelledby="t-ltong"></section>
+  <section id="luan-van" class="bo-cuc" hidden aria-labelledby="t-lvan"></section>
+  <section id="luan-hoa" class="bo-cuc" hidden aria-labelledby="t-lhoa"></section>
+  <section id="luan-menh" class="bo-cuc" hidden aria-labelledby="t-lm"></section>
+  <section id="luan-than" class="bo-cuc" hidden aria-labelledby="t-lt"></section>
+  <section id="luan-tat" class="bo-cuc" hidden aria-labelledby="t-ltat"></section>
+  <section id="luan-quan" class="bo-cuc" hidden aria-labelledby="t-lq"></section>
+  <section id="luan-tai" class="bo-cuc" hidden aria-labelledby="t-ltai"></section>
+  <section id="luan-phu" class="bo-cuc" hidden aria-labelledby="t-lphu"></section>
+  <section id="luan-huynh" class="bo-cuc" hidden aria-labelledby="t-lhuynh"></section>
+  <section id="luan-tu" class="bo-cuc" hidden aria-labelledby="t-ltu"></section>
+  <section id="luan-no" class="bo-cuc" hidden aria-labelledby="t-lno"></section>
+  <section id="luan-di" class="bo-cuc" hidden aria-labelledby="t-ldi"></section>
+  <section id="luan-dien" class="bo-cuc" hidden aria-labelledby="t-ldien"></section>
+  <section id="luan-phuc" class="bo-cuc" hidden aria-labelledby="t-lphuc"></section>
+  <section id="luan-phumau" class="bo-cuc" hidden aria-labelledby="t-lphumau"></section>
+</div>
+
+<footer class="cuoi mx-auto max-w-[1500px] border-t border-ke px-4 py-5 lg:px-6">
+  <p>Bàn sao an theo Tử Vi Việt Nam, kiểu phổ biến. Lịch âm tính theo múi giờ Việt Nam. Thông tin nhập chỉ xử lý trên máy của bạn.</p>
+</footer>
+
+<button type="button" id="len-dau" class="len-dau" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+
+<!-- Ngăn kéo: biểu mẫu nhập -->
+<div id="lop-phu" class="lop-phu"></div>
+<div id="ngan-phieu" class="ngan-keo" role="dialog" aria-modal="true" aria-labelledby="ngan-phieu-ten">
+  <div class="ngan-dau">
+    <h2 id="ngan-phieu-ten">Thông tin sinh</h2>
+    <button type="button" class="nut-tron" data-dong aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ngan-than phieu">
+    <section id="dsla" class="dsla" hidden aria-labelledby="dsla-ten">
+      <div class="dsla-dau"><h3 id="dsla-ten">Lá số đã lưu</h3><button type="button" id="dsla-xoa-het" class="nut-chu">Xóa tất cả</button></div>
+      <ul id="dsla-ul" class="dsla-ul"></ul>
+      <p class="dsla-ghi">Lưu ngay trên trình duyệt này, không gửi đi đâu. Xóa dữ liệu trình duyệt sẽ mất danh sách.</p>
+    </section>
+    <form id="form" novalidate>
+      <label>Tên hiển thị <small>không bắt buộc</small>
+        <input id="ten" type="text" autocomplete="off" maxlength="40">
+      </label>
+      <fieldset class="chon">
+        <legend>Loại lịch</legend>
+        <label><input type="radio" name="lich" value="duong" checked> Dương lịch</label>
+        <label><input type="radio" name="lich" value="am"> Âm lịch</label>
+      </fieldset>
+      <div class="ba-o">
+        <label>Ngày <input id="ngay" type="number" min="1" max="31" inputmode="numeric" required></label>
+        <label>Tháng <input id="thang" type="number" min="1" max="12" inputmode="numeric" required></label>
+        <label>Năm <input id="nam" type="number" min="1900" max="2100" inputmode="numeric" required></label>
+      </div>
+      <label class="nhuan" hidden><input id="nhuan" type="checkbox"> Tháng nhuận</label>
+      <label>Giờ sinh <select id="gio" required></select></label>
+      <fieldset class="chon">
+        <legend>Giới tính</legend>
+        <label><input type="radio" name="gioi" value="nam" checked> Nam</label>
+        <label><input type="radio" name="gioi" value="nu"> Nữ</label>
+      </fieldset>
+      <p id="loi" class="loi" role="alert" hidden></p>
+      <button class="nut" type="submit">An sao</button>
+    </form>
+  </div>
+</div>
+
+<!-- Ngăn kéo: luận giải chi tiết một cung -->
+<div id="ngan-cung" class="ngan-keo rong" role="dialog" aria-modal="true" aria-labelledby="ngan-cung-ten">
+  <div class="ngan-dau">
+    <h2 id="ngan-cung-ten">Chi tiết cung</h2>
+    <button type="button" class="nut-tron" data-dong aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="ngan-cung-than" class="ngan-than"></div>
+  <div class="ngan-chan">
+    <button type="button" class="nut-phu" id="cung-truoc">‹ Cung trước</button>
+    <button type="button" class="nut-phu" id="cung-sau">Cung sau ›</button>
+  </div>
+</div>
+
+<script src="js/lich.js"></script>
+<script src="js/phutinh.js"></script>
+<script src="js/hanh-sao.js"></script>
+<script src="js/ansao.js"></script>
+<script src="js/vanhan.js"></script>
+<script src="js/bocuc.js"></script>
+<script src="js/luan-menh.js"></script>
+<script src="js/luan-than.js"></script>
+<script src="js/luan-tat.js"></script>
+<script src="js/luan-quan.js"></script>
+<script src="js/luan-tai.js"></script>
+<script src="js/luan-phu.js"></script>
+<script src="js/luan-cung.js"></script>
+<script src="js/luan-hoa.js"></script>
+<script src="js/luan-tonghop.js"></script>
+<script src="js/luan-van.js"></script>
+<script src="js/giaodien.js"></script>
+<script src="js/luan-lql.js"></script>
+<script src="js/giaodien-moi.js"></script>
+</body>
+</html>
+=======
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tử Vi An Thư</title>
+<meta name="description" content="Lập lá số Tử Vi Đẩu Số: đủ 14 chính tinh, 83 phụ tinh, độ sáng, Tứ Hóa, đại vận, lưu niên và nguyệt hạn, trình bày rõ ràng trên bàn sao 12 cung.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Tử Vi An Thư">
+<meta property="og:title" content="Tử Vi An Thư">
+<meta property="og:description" content="Lập lá số Tử Vi Đẩu Số: đủ chính tinh, phụ tinh, độ sáng, Tứ Hóa và vận hạn trên bàn sao 12 cung.">
+<meta name="theme-color" content="#f8f4ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23b83b2b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f4ead7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    corePlugins: { preflight: true },
+    theme: {
+      extend: {
+        colors: { nen: "#f8f4ec", the: "#fffdf8", ke: "#e5dccb", muc: "#2b2620", son: "#b83b2b", dong: "#b4833e" },
+        fontFamily: { serif: ['"Cormorant Garamond"', "Georgia", "serif"], sans: ['"Be Vietnam Pro"', '"Segoe UI"', "Roboto", "sans-serif"] }
+      }
+    }
+  };
+</script>
+<link rel="stylesheet" href="css/giaodien.css">
+</head>
+<body class="font-sans text-muc antialiased">
+<a href="#sec-laso" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Bỏ qua tới lá số</a>
+
+<header id="dau" class="dau-nen sticky top-0 z-40">
+  <div class="mx-auto flex max-w-[1500px] items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 lg:px-6">
+    <div class="thuong-hieu">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5" stroke="currentColor" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="#b83b2b"/></svg>
+      <div><h1>Tử Vi An Thư</h1><p>Bàn sao mười hai cung</p></div>
+    </div>
+    <div id="tomtat-duong-so" class="tom-duong-so ml-2 hidden min-w-0 flex-1 lg:flex" aria-live="polite"></div>
+    <div class="ml-auto flex items-center gap-2">
+      <div class="che-do" role="group" aria-label="Mức hiển thị">
+        <button type="button" data-chedo="coban" aria-pressed="true">Cơ bản</button>
+        <button type="button" data-chedo="nangcao" aria-pressed="false">Nâng cao</button>
+      </div>
+      <button type="button" id="luu-la-so" class="nut-phu" aria-pressed="false" hidden>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+        <span id="luu-la-so-chu" class="hidden sm:inline">Lưu lá số</span>
+      </button>
+      <button type="button" id="mo-phieu" class="nut-chinh" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="mo-phieu-chu" class="hidden sm:inline">Lập lá số</span><span class="sr-only sm:hidden">Lập lá số mới</span>
+      </button>
+    </div>
+  </div>
+  <nav id="toc-ngang" class="toc-ngang xl:hidden" aria-label="Mục lục" hidden></nav>
+</header>
+
+<div class="mx-auto max-w-[1500px] px-4 pb-10 pt-5 lg:px-6 xl:grid xl:grid-cols-[210px_minmax(0,1fr)] xl:gap-8">
+  <aside id="toc" class="toc hidden xl:block" aria-label="Mục lục" hidden>
+    <nav class="sticky top-[88px] max-h-[calc(100vh-110px)] overflow-y-auto pb-6">
+      <h2>Mục lục</h2>
+      <a href="#sec-laso" data-muc="laso">Lá số 12 cung</a>
+      <a href="#sec-tomtat" data-muc="tomtat">Tóm tắt nhanh</a>
+      <a href="#sec-luan" data-muc="luan">Luận giải</a>
+      <div class="nho">
+        <button type="button" class="muc con" data-tab="0">Tổng quan &amp; cách cục</button>
+        <button type="button" class="muc con" data-tab="1">Luận giải 12 cung</button>
+        <div class="nho" id="toc-cung" aria-label="Đến một cung"></div>
+        <button type="button" class="muc con" data-tab="2">Vận hạn &amp; lưu niên</button>
+        <button type="button" class="muc con" data-tab="3">Tổng kết &amp; lời khuyên</button>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="min-w-0">
+    <!-- Chưa có lá số -->
+    <section id="trong" class="trong the-goc" aria-label="Chưa có lá số">
+      <div>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="92" stroke-width=".8"/><circle cx="100" cy="100" r="62" stroke-width=".6"/><path d="M100 8v184M8 100h184M35 35l130 130M165 35L35 165" stroke-width=".4"/><circle cx="100" cy="100" r="5" fill="#b83b2b" stroke="none"/></g></svg>
+        <h2>Nhập ngày giờ sinh để an bàn sao</h2>
+        <p>Thông tin chỉ được xử lý trên máy của bạn.</p>
+        <button type="button" class="nut-chinh mt-5" data-mo-phieu>Lập lá số</button>
+        <div id="dsla-nhanh" class="dsla-nhanh" hidden></div>
+      </div>
+    </section>
+
+    <!-- Lá số và Inspector -->
+    <section id="sec-laso" hidden aria-label="Lá số">
+      <div class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div id="han-khoi" class="flex flex-wrap items-center gap-3" hidden>
+          <div class="chon-nam">
+            <button type="button" id="nam-lui" aria-label="Năm trước">‹</button>
+            <input id="nam-xem" type="number" min="1900" max="2200" inputmode="numeric" aria-label="Năm xem">
+            <button type="button" id="nam-toi" aria-label="Năm sau">›</button>
+          </div>
+          <div id="han" class="han-chips"></div>
+        </div>
+        <button type="button" id="an-phu" class="nut-phu ml-auto" aria-pressed="false">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="an-phu-chu">Ẩn phụ tinh</span>
+        </button>
+      </div>
+      <div class="grid gap-5 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-7">
+          <div id="luoi" class="luoi" hidden></div>
+          <p id="chu-giai" class="chu-giai" hidden>
+            <span><b>M</b> miếu</span><span><b>V</b> vượng</span><span><b>Đ</b> đắc</span><span><b>B</b> bình</span><span><b>H</b> hãm</span>
+            <span class="ke"></span><span class="ngu-hanh-chu-giai" title="Màu chữ sao theo ngũ hành, như tuvi.cohoc.net"><i class="mau-Thủy">Thủy</i><i class="mau-Mộc">Mộc</i><i class="mau-Hỏa">Hỏa</i><i class="mau-Thổ">Thổ</i><i class="mau-Kim">Kim</i></span>
+            <span class="ke"></span><i class="h loc">Lộc</i><i class="h quyen">Quyền</i><i class="h khoa">Khoa</i><i class="h ky">Kỵ</i>
+            <span class="ke"></span><span>Chạm một cung để thấy tam hợp (vàng) và xung chiếu (đỏ nhạt)</span>
+          </p>
+        </div>
+        <aside id="chi-tiet" class="chi-tiet the-goc min-w-0 lg:sticky lg:top-[88px] lg:col-span-5 lg:max-h-[calc(100vh-104px)] lg:self-start lg:overflow-y-auto" hidden aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- Tóm tắt nhanh -->
+    <section id="sec-tomtat" class="mt-6" hidden aria-label="Tóm tắt nhanh">
+      <div class="grid gap-4 lg:grid-cols-3">
+        <article class="the-goc bento-the" id="bento-cuc">
+          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6.0L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Cách cục chủ đạo</div>
+          <div id="bo-cuc" class="bo-cuc"></div>
+        </article>
+        <article class="the-goc bento-the" id="bento-tu-khoa">
+          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg>Từ khóa bản mệnh</div>
+          <div id="tag-khoa" class="tag-khoa"></div>
+          <p class="ghi-nho">Các nhãn lấy từ chính lá số: bản mệnh, cục, sao ở Mệnh và Thân, gốc Thái Tuế.</p>
+        </article>
+        <article class="the-goc bento-the" id="bento-thanh">
+          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Độ sáng các khía cạnh</div>
+          <div id="thanh-dai" class="thanh-dai"></div>
+          <p class="ghi-nho">Đây là độ sáng trung bình của sao ở từng cung, không phải điểm tốt hay xấu. Cung vô chính diệu mượn sao ở cung đối diện.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Luận giải theo tab -->
+    <section id="sec-luan" class="mt-8" hidden aria-label="Luận giải">
+      <div class="tab-bar" role="tablist" aria-label="Phần luận giải">
+        <button type="button" role="tab" id="tab-n0" aria-controls="tab-0" aria-selected="true" data-tab="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Tổng quan</button>
+        <button type="button" role="tab" id="tab-n1" aria-controls="tab-1" aria-selected="false" data-tab="1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>12 cung</button>
+        <button type="button" role="tab" id="tab-n2" aria-controls="tab-2" aria-selected="false" data-tab="2" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Vận hạn</button>
+        <button type="button" role="tab" id="tab-n3" aria-controls="tab-3" aria-selected="false" data-tab="3" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Lời khuyên</button>
+      </div>
+      <div class="mt-5">
+        <div id="tab-0" role="tabpanel" aria-labelledby="tab-n0" tabindex="0">
+          <div id="tq-luoi" class="grid gap-4 md:grid-cols-2"></div>
+          <details id="tq-day" class="the-goc chi-tiet-day">
+            <summary>Xem luận giải đầy đủ</summary>
+            <div class="noi-dung" id="tq-day-noi"></div>
+          </details>
+        </div>
+        <div id="tab-1" role="tabpanel" aria-labelledby="tab-n1" tabindex="0" hidden>
+          <div id="cung-luoi" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+        <div id="tab-2" role="tabpanel" aria-labelledby="tab-n2" tabindex="0" hidden>
+          <div class="the-goc p-4 pb-2">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
+              <h3 class="font-serif text-2xl font-bold">Đại vận mười năm</h3>
+              <span class="text-xs text-[#7a705f]">Chạm một đại vận để xem cung đó trên lá số</span>
+            </div>
+            <div id="dong-thoi-gian" class="dong-thoi-gian" role="list"></div>
+          </div>
+          <div id="nam-noi-bat" class="the-goc nam-noi-bat mt-4"></div>
+          <div id="vh-lql" class="mt-4"></div>
+          <div id="vh-day" class="mt-4"></div>
+        </div>
+        <div id="tab-3" role="tabpanel" aria-labelledby="tab-n3" tabindex="0" hidden>
+          <div id="loi-khuyen" class="grid gap-4 md:grid-cols-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Kho chứa phần luận chi tiết (dữ liệu gốc). Hiển thị qua ngăn kéo hoặc thẻ tab. -->
+<div id="kho-luan" hidden>
+  <section id="luan-tong" class="bo-cuc" hidden aria-labelledby="t-ltong"></section>
+  <section id="luan-van" class="bo-cuc" hidden aria-labelledby="t-lvan"></section>
+  <section id="luan-hoa" class="bo-cuc" hidden aria-labelledby="t-lhoa"></section>
+  <section id="luan-menh" class="bo-cuc" hidden aria-labelledby="t-lm"></section>
+  <section id="luan-than" class="bo-cuc" hidden aria-labelledby="t-lt"></section>
+  <section id="luan-tat" class="bo-cuc" hidden aria-labelledby="t-ltat"></section>
+  <section id="luan-quan" class="bo-cuc" hidden aria-labelledby="t-lq"></section>
+  <section id="luan-tai" class="bo-cuc" hidden aria-labelledby="t-ltai"></section>
+  <section id="luan-phu" class="bo-cuc" hidden aria-labelledby="t-lphu"></section>
+  <section id="luan-huynh" class="bo-cuc" hidden aria-labelledby="t-lhuynh"></section>
+  <section id="luan-tu" class="bo-cuc" hidden aria-labelledby="t-ltu"></section>
+  <section id="luan-no" class="bo-cuc" hidden aria-labelledby="t-lno"></section>
+  <section id="luan-di" class="bo-cuc" hidden aria-labelledby="t-ldi"></section>
+  <section id="luan-dien" class="bo-cuc" hidden aria-labelledby="t-ldien"></section>
+  <section id="luan-phuc" class="bo-cuc" hidden aria-labelledby="t-lphuc"></section>
+  <section id="luan-phumau" class="bo-cuc" hidden aria-labelledby="t-lphumau"></section>
+</div>
+
+<footer class="cuoi mx-auto max-w-[1500px] border-t border-ke px-4 py-5 lg:px-6">
+  <p>Bàn sao an theo Tử Vi Việt Nam, kiểu phổ biến. Lịch âm tính theo múi giờ Việt Nam. Thông tin nhập chỉ xử lý trên máy của bạn.</p>
+</footer>
+
+<button type="button" id="len-dau" class="len-dau" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+
+<!-- Ngăn kéo: biểu mẫu nhập -->
+<div id="lop-phu" class="lop-phu"></div>
+<div id="ngan-phieu" class="ngan-keo" role="dialog" aria-modal="true" aria-labelledby="ngan-phieu-ten">
+  <div class="ngan-dau">
+    <h2 id="ngan-phieu-ten">Thông tin sinh</h2>
+    <button type="button" class="nut-tron" data-dong aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ngan-than phieu">
+    <section id="dsla" class="dsla" hidden aria-labelledby="dsla-ten">
+      <div class="dsla-dau"><h3 id="dsla-ten">Lá số đã lưu</h3><button type="button" id="dsla-xoa-het" class="nut-chu">Xóa tất cả</button></div>
+      <ul id="dsla-ul" class="dsla-ul"></ul>
+      <p class="dsla-ghi">Lưu ngay trên trình duyệt này, không gửi đi đâu. Xóa dữ liệu trình duyệt sẽ mất danh sách.</p>
+    </section>
+    <form id="form" novalidate>
+      <label>Tên hiển thị <small>không bắt buộc</small>
+        <input id="ten" type="text" autocomplete="off" maxlength="40">
+      </label>
+      <fieldset class="chon">
+        <legend>Loại lịch</legend>
+        <label><input type="radio" name="lich" value="duong" checked> Dương lịch</label>
+        <label><input type="radio" name="lich" value="am"> Âm lịch</label>
+      </fieldset>
+      <div class="ba-o">
+        <label>Ngày <input id="ngay" type="number" min="1" max="31" inputmode="numeric" required></label>
+        <label>Tháng <input id="thang" type="number" min="1" max="12" inputmode="numeric" required></label>
+        <label>Năm <input id="nam" type="number" min="1900" max="2100" inputmode="numeric" required></label>
+      </div>
+      <label class="nhuan" hidden><input id="nhuan" type="checkbox"> Tháng nhuận</label>
+      <label>Giờ sinh <select id="gio" required></select></label>
+      <fieldset class="chon">
+        <legend>Giới tính</legend>
+        <label><input type="radio" name="gioi" value="nam" checked> Nam</label>
+        <label><input type="radio" name="gioi" value="nu"> Nữ</label>
+      </fieldset>
+      <p id="loi" class="loi" role="alert" hidden></p>
+      <button class="nut" type="submit">An sao</button>
+    </form>
+  </div>
+</div>
+
+<!-- Ngăn kéo: luận giải chi tiết một cung -->
+<div id="ngan-cung" class="ngan-keo rong" role="dialog" aria-modal="true" aria-labelledby="ngan-cung-ten">
+  <div class="ngan-dau">
+    <h2 id="ngan-cung-ten">Chi tiết cung</h2>
+    <button type="button" class="nut-tron" data-dong aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="ngan-cung-than" class="ngan-than"></div>
+  <div class="ngan-chan">
+    <button type="button" class="nut-phu" id="cung-truoc">‹ Cung trước</button>
+    <button type="button" class="nut-phu" id="cung-sau">Cung sau ›</button>
+  </div>
+</div>
+
+<script src="js/lich.js"></script>
+<script src="js/phutinh.js"></script>
+<script src="js/hanh-sao.js"></script>
+<script src="js/ansao.js"></script>
+<script src="js/vanhan.js"></script>
+<script src="js/bocuc.js"></script>
+<script src="js/luan-menh.js"></script>
+<script src="js/luan-than.js"></script>
+<script src="js/luan-tat.js"></script>
+<script src="js/luan-quan.js"></script>
+<script src="js/luan-tai.js"></script>
+<script src="js/luan-phu.js"></script>
+<script src="js/luan-cung.js"></script>
+<script src="js/luan-hoa.js"></script>
+<script src="js/luan-tonghop.js"></script>
+<script src="js/luan-van.js"></script>
+<script src="js/giaodien.js"></script>
+<script src="js/luan-lql.js"></script>
+<script src="js/giaodien-moi.js"></script>
+</body>
+</html>
+>>>>>>> 484dd8a63c86710d763622e267b0d2e3d50ce549
