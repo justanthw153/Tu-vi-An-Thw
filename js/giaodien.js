@@ -135,12 +135,12 @@
     var c = trangThai.la.cung[i], v = trangThai.van;
     var chinh = c.sao.length ? c.sao.map(function (s) {
       var hh = TV.hanhSao ? TV.hanhSao(s.ten) : (TV.HANH_SAO || {})[s.ten];
-      return '<span class="t ' + (hh ? "hh-" + hh : "hh-x") + '">' + esc(s.ten) + '<em class="sang s-' + esc(s.doSang) + '">' + esc(s.doSang) + "</em>" + hoaCua(s.ten) + "</span>";
+      return '<span class="t ' + (hh ? "hh-" + hh : "hh-x") + '" data-sao="' + esc(s.ten) + '" title="Bấm để xem ý nghĩa sao">' + esc(s.ten) + '<em class="sang s-' + esc(s.doSang) + '">' + esc(s.doSang) + "</em>" + hoaCua(s.ten) + "</span>";
     }).join("") : '<span class="vcd">Vô chính diệu</span>';
     // Phụ tinh chia hai cột như tuvi.cohoc.net: sao tốt bên trái, sao xấu bên phải; chữ tô theo ngũ hành.
     var sp = function (s) {
       var hh = TV.hanhSao ? TV.hanhSao(s.ten) : "";
-      return '<span class="' + lopSao(s.ten) + (hh ? " mau-" + hh : "") + '">' + esc(s.ten) + (s.doSang ? '<em class="sang-nho">' + esc(s.doSang) + "</em>" : "") + hoaCua(s.ten) + "</span>";
+      return '<span class="' + lopSao(s.ten) + (hh ? " mau-" + hh : "") + '" data-sao="' + esc(s.ten) + '" title="Bấm để xem ý nghĩa sao">' + esc(s.ten) + (s.doSang ? '<em class="sang-nho">' + esc(s.doSang) + "</em>" : "") + hoaCua(s.ten) + "</span>";
     };
     var phuDs = phuHienThi(c), xau = function (s) { return TV.saoXau ? TV.saoXau(s.ten) : SAT.indexOf(s.ten) >= 0; };
     var phu = '<div class="phu-t">' + phuDs.filter(function (s) { return !xau(s); }).map(sp).join("") + '</div><div class="phu-x">' + phuDs.filter(xau).map(sp).join("") + "</div>";
@@ -150,9 +150,9 @@
     }
     var the = "";
     if (v) {
-      if (i === v.cungDaiVan && !v.chuaVaoDaiVan) the += '<span class="the-van">Đại vận</span>';
-      if (i === v.cungTieuVan) the += '<span class="the-van tv">Tiểu vận</span>';
-      if (i === v.luuNien) the += '<span class="the-van ln">Lưu niên</span>';
+      if (i === v.cungDaiVan && !v.chuaVaoDaiVan) the += '<span class="the-van" data-van="dv" title="Bấm để xem ý nghĩa đại vận">Đại vận</span>';
+      if (i === v.cungTieuVan) the += '<span class="the-van tv" data-van="tv" title="Bấm để xem ý nghĩa tiểu vận">Tiểu vận</span>';
+      if (i === v.luuNien) the += '<span class="the-van ln" data-van="ln" title="Bấm để xem ý nghĩa lưu niên">Lưu niên</span>';
     }
     var cuoi = '<span>' + c.daiVan + "</span>" + the;
     if (c.tuan) cuoi += '<span class="tt">Tuần</span>';
@@ -216,7 +216,15 @@
     $("luoi").innerHTML = html;
     $("luoi").hidden = false; $("chu-giai").hidden = false; $("trong").hidden = true;
     Array.prototype.forEach.call(document.querySelectorAll(".o"), function (o) {
-      o.addEventListener("click", function () { chonCung(+o.getAttribute("data-i")); });
+      o.addEventListener("click", function (e) {
+        var i = +o.getAttribute("data-i");
+        chonCung(i);
+        // Bấm huy hiệu vận hoặc tên sao: khung bên phải đổi sang đúng ý nghĩa đó ngay.
+        var van = e.target.closest && e.target.closest("[data-van]"), sao = e.target.closest && e.target.closest("[data-sao]");
+        if (TV.ui && van) TV.ui.moYNghia("van", i, van.getAttribute("data-van"));
+        else if (TV.ui && sao) TV.ui.moYNghia("sao", i, sao.getAttribute("data-sao"));
+        else if (TV.ui) TV.ui.cuonToiKhung();
+      });
     });
   }
 

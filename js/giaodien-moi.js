@@ -74,6 +74,56 @@
     return '<section class="lql-khoi"><h3>Ý bổ sung theo sao trong cung này <small>' + ds.length + " mục</small></h3>" + lqlHtml(ds, 2) + "</section>" + skCung(i);
   }
 
+  /* ---------- Bấm trên lá số: ý nghĩa hiện ngay ở khung bên phải ---------- */
+  function cuonToiKhung() {
+    var kh = $("chi-tiet");
+    if (!kh || kh.hidden) return;
+    kh.classList.remove("nhay"); void kh.offsetWidth; kh.classList.add("nhay");
+    if (window.innerWidth < 1024) kh.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function danhSachText(ds, toiDa) {
+    var x = (ds || []).map(function (m) { return typeof m === "string" ? m : m && m[0]; }).filter(Boolean);
+    if (toiDa) x = x.slice(0, toiDa);
+    return x.length ? "<ul>" + x.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" : "";
+  }
+  function theYNghia(tieuDe, noi) { return noi ? '<div class="ct-the"><h4><i></i>' + esc(tieuDe) + "</h4>" + noi + "</div>" : ""; }
+  function moYNghia(loai, i, gt) {
+    var tt = G().trangThai, la = tt.la, c = la && la.cung[i], kh = $("chi-tiet");
+    if (!c || !kh) return;
+    var dau = function (tieu, phu) {
+      return '<div class="ct"><div class="ct-dau"><div><h3>' + esc(tieu) + "</h3><p>" + esc(phu) + '</p></div><button type="button" class="nut-xem" data-chon="' + i + '">‹ Về cung ' + esc(c.ten) + "</button></div>";
+    };
+    var h = "";
+    if (loai === "van") {
+      var kq = TV.luanVan(la, tt.van), ten = { dv: "Đại vận", tv: "Tiểu vận", ln: "Lưu niên" }[gt];
+      if (!kq || kq.truocSinh || kq.chua && gt === "dv") { h = dau(ten, "Cung " + c.ten + " · " + c.chi) + '<div class="ct-the"><p class="ct-tom">Năm đang xem chưa có phần luận cho vận này.</p></div></div>'; }
+      else if (gt === "dv") {
+        var d = kq.daiVan;
+        h = dau("Đại vận tại cung " + d.ten, d.tuTuoi + " đến " + d.denTuoi + " tuổi · " + d.tuNam + " đến " + d.denNam + " · " + d.chi) +
+          theYNghia("Ý nghĩa chặng vận 10 năm", danhSachText(d.dong, 6)) +
+          theYNghia("Điều cần ghi nhớ", danhSachText(d.ghi)) + theYNghia("Điểm tựa", danhSachText(d.tua)) + "</div>";
+      } else if (gt === "tv") {
+        var v2 = kq.tieuVan;
+        h = dau("Tiểu vận tại cung " + v2.ten, "Năm " + kq.nam + " · " + v2.chi + (v2.sao.length ? " · " + v2.sao.join(", ") : "")) +
+          theYNghia("Năm này xoay quanh", danhSachText([v2.cau])) + theYNghia("Thêm một lớp ý", danhSachText(v2.them)) + "</div>";
+      } else {
+        var l2 = kq.luuNien;
+        h = dau("Lưu niên tại cung " + l2.ten, "Năm " + kq.nam + " · " + l2.chi) +
+          theYNghia("Kết quả của năm", danhSachText([l2.ketQua])) + theYNghia("Bối cảnh", danhSachText(l2.boiCanh)) +
+          theYNghia("Lưu ý trong năm", danhSachText(l2.dong)) + theYNghia("Điểm tựa", danhSachText(l2.tua)) + theYNghia("An toàn", danhSachText(l2.anToan)) + "</div>";
+      }
+    } else {
+      var s = c.sao.concat(c.phu).filter(function (x) { return x.ten === gt; })[0] || { ten: gt, doSang: "" };
+      var hh = TV.hanhSao ? TV.hanhSao(gt) : "";
+      var ds = TV.lqlCung ? TV.lqlCung(la, i, tt.nangCao).filter(function (e) { return e.s && e.s.indexOf(gt) >= 0; }) : [];
+      h = dau(gt, "Ở cung " + c.ten + " · " + c.can + " " + c.chi + (hh ? " · hành " + hh : "") + (s.doSang ? " · " + (TEN_SANG_NGAN[s.doSang] || s.doSang) : "")) +
+        (ds.length ? '<div class="ct-the"><h4><i></i>Ý nghĩa của sao này <small>' + ds.length + ' mục</small></h4><div class="lql-khoi">' + lqlHtml(ds, 2) + "</div></div>"
+          : '<div class="ct-the"><p class="ct-tom">Chưa có lời giải riêng cho sao này ở cung ' + esc(c.ten) + '. Bấm "Về cung" rồi "Xem luận giải chi tiết" để đọc cả cung.</p></div>') + "</div>";
+    }
+    kh.innerHTML = h; kh.hidden = false; cuonToiKhung();
+  }
+  var TEN_SANG_NGAN = { M: "miếu", V: "vượng", Đ: "đắc", B: "bình", H: "hãm" };
+
   /* ---------- Ngăn kéo ---------- */
   function moNgan(el) {
     if (ngan && ngan !== el) dongNgan(true);
@@ -486,6 +536,6 @@
   }
 
   khoiTaoDsLa();
-  TV.ui = { sauVe: sauVe, moCung: moCung, moMuc: moMuc, tomTatCung: tomTatCung, datTab: datTab };
+  TV.ui = { sauVe: sauVe, moYNghia: moYNghia, cuonToiKhung: cuonToiKhung, moCung: moCung, moMuc: moMuc, tomTatCung: tomTatCung, datTab: datTab };
   khoiTao();
 })();

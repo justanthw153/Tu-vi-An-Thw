@@ -503,3 +503,15 @@ input[type=radio], input[type=checkbox] { accent-color: var(--son); }
 .lql-sk > summary small { margin-left: 6px; font: 500 11.5px var(--sans); color: var(--chu-3); }
 .lql-sk > .lql { margin: 0 12px 7px; }
 .lql-canh { margin: 0 12px 10px; padding: 9px 12px; border-radius: 10px; background: #fff; border: 1px solid #e3b7ae; font-size: 13px; color: #7a2f25; }
+
+/* Bấm huy hiệu vận hoặc tên sao trên lá số: ý nghĩa hiện ngay ở khung chi tiết */
+.o [data-van], .o [data-sao] { cursor: pointer; }
+.o [data-van]:hover { filter: brightness(1.12); box-shadow: 0 0 0 2px rgba(180, 131, 62, .35); }
+.o [data-sao]:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
+.ct-the ul { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.ct-the ul li { position: relative; padding-left: 14px; font-size: 13.5px; color: var(--chu-2); }
+.ct-the ul li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--vang); opacity: .75; }
+.ct-the h4 small { margin-left: 6px; font: 500 11px var(--sans); color: var(--chu-3); }
+.chi-tiet.nhay { animation: chiTietNhay .9s ease; }
+@keyframes chiTietNhay { 0% { box-shadow: 0 0 0 0 rgba(184, 59, 43, .45); } 100% { box-shadow: 0 0 0 14px rgba(184, 59, 43, 0); } }
+@media (prefers-reduced-motion: reduce) { .chi-tiet.nhay { animation: none; } }
