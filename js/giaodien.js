@@ -153,9 +153,10 @@
     };
     var phuDs = phuHienThi(c), xau = function (s) { return TV.saoXau ? TV.saoXau(s.ten) : SAT.indexOf(s.ten) >= 0; };
     var phu = '<div class="phu-t">' + phuDs.filter(function (s) { return !xau(s); }).map(sp).join("") + '</div><div class="phu-x">' + phuDs.filter(xau).map(sp).join("") + "</div>";
+    var hangLuu = "";
     if (trangThai.nangCao) {
       var lu = saoLuuTai(i).filter(function (k) { return k.indexOf("L.") === 0; }).map(function (k) { return '<span class="luu">' + esc(k) + "</span>"; }).join("");
-      if (lu) phu += '<div class="phu-luu">' + lu + "</div>";
+      if (lu) hangLuu = '<div class="phu-luu">' + lu + "</div>";
     }
     var the = "";
     if (v) {
@@ -173,7 +174,7 @@
     return '<button type="button" class="o" data-i="' + i + '" aria-label="' + esc(nhan) + '"' +
       ' style="grid-row:' + VI_TRI[i][0] + ";grid-column:" + VI_TRI[i][1] + '">' +
       '<div class="o-dau"><span class="o-ten">' + dau + '</span><span class="o-chi">' + esc(c.can + " " + c.chi) + "</span></div>" +
-      '<div class="chinh">' + chinh + "</div><div class=\"phu\">" + phu + '</div><div class="o-cuoi">' + cuoi + "</div></button>";
+      '<div class="chinh">' + chinh + "</div><div class=\"phu\">" + phu + "</div>" + hangLuu + '<div class="o-cuoi">' + cuoi + "</div></button>";
   }
 
   // Tâm bàn: mặt thiên bàn đánh dấu 12 chi, vị trí Mệnh, Thân, Tử Vi
@@ -224,6 +225,8 @@
     for (var i = 0; i < 12; i++) html += veO(i);
     html += veTam() + '<svg id="ve-lien" aria-hidden="true"></svg>';
     $("luoi").innerHTML = html;
+    // Điện thoại: khi xem đủ sao thì lưới rộng như máy tính và vuốt ngang.
+    $("luoi").classList.toggle("day", !!(trangThai.bang || trangThai.nangCao));
     $("luoi").hidden = false; $("chu-giai").hidden = false; $("trong").hidden = true;
     Array.prototype.forEach.call(document.querySelectorAll(".o"), function (o) {
       o.addEventListener("click", function (e) {
