@@ -11,7 +11,7 @@
   var DS_CUNG = THU_TU.concat(["Thân"]);
   var ID_CO_DINH = { "Mệnh": "luan-menh", "Tật Ách": "luan-tat", "Quan Lộc": "luan-quan", "Tài Bạch": "luan-tai", "Phu Thê": "luan-phu", "Thân": "luan-than" };
   var SAT = ["Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp"];
-  var KHOA_PHU = "tuvi.anphu";
+  var KHOA_PHU = "tuvi.anphu2"; // chỉ ghi khi người dùng tự bấm; chưa bấm thì Cơ bản ẩn phụ tinh
   var IC = {
     sao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
     nui: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg>',
@@ -226,7 +226,8 @@
   /* ---------- Tab ---------- */
   var moGoc = false; // Nâng cao: đã mở các góc nhìn khác ở tab đọc nhanh chưa
   function datTab(n, tuBanPhim) {
-    tabHienTai = n;
+    // Cơ bản chỉ có phần vận hạn; giữ tab đang chọn để trở lại khi sang Nâng cao.
+    if (nangCao()) tabHienTai = n; else n = 2;
     for (var k = 0; k < 3; k++) {
       var on = k === n;
       $("tab-" + k).hidden = !on;
@@ -417,7 +418,7 @@
     }
     var nc = tt.nangCao;
     veChiTietDaiVan();
-    $("dong-thoi-gian").parentNode.hidden = !nc; $("vh-lql").hidden = !nc; $("vh-day").hidden = !nc;
+    $("dong-thoi-gian").parentNode.hidden = false; $("vh-lql").hidden = !nc; $("vh-day").hidden = !nc;
     $("vh-lql").innerHTML = nc && TV.lqlSucKhoeVan ? '<section class="khoi lql-khoi">' + lqlSucKhoeHtml(TV.lqlSucKhoeVan(), "Luận về hạn nặng và sức khỏe theo bài giảng") + "</section>" : "";
     canGiuaVanHienTai();
   }
@@ -425,16 +426,17 @@
   /* ---------- Hiển thị khung ---------- */
   function hienLaSo() {
     $("trong").hidden = true;
-    ["sec-laso", "sec-tomtat", "sec-luan", "toc", "toc-ngang"].forEach(function (id) { $(id).hidden = false; });
+    ["sec-laso", "sec-chude", "sec-tomtat", "sec-luan", "toc", "toc-ngang"].forEach(function (id) { $(id).hidden = false; });
     var nc = nangCao();
-    $("sec-tomtat").hidden = !nc; // Cơ bản: vào thẳng bốn thẻ, không qua khối tóm tắt kỹ thuật
+    document.body.classList.toggle("co-ban", !nc);
+    $("sec-tomtat").hidden = !nc; // Cơ bản: chỉ lá số, hồ sơ nhanh, 10 thẻ và vận hạn
     Array.prototype.forEach.call(document.querySelectorAll('[data-muc="tomtat"]'), function (a) { a.hidden = !nc; });
   }
   function veMucLucNgang() {
     var n = $("toc-ngang");
     if (n.getAttribute("data-xong")) return;
     n.setAttribute("data-xong", "1");
-    n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-tomtat" data-muc="tomtat">Tóm tắt</a>' +
+    n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-chude" data-muc="chude">10 chủ đề</a><a href="#sec-tomtat" data-muc="tomtat">Tóm tắt</a>' +
       '<a href="#sec-luan" data-tab="0">Đọc nhanh</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
   }
   function sauVe(moi) {
@@ -446,16 +448,43 @@
     veDauTrang();
     var d = TV.luanTongHop(tt.la);
     veTuKhoa(d); veThanh();
-    if (moi) { moGoc = false; hienTai = docForm(); boLoc(); }
+    if (moi) { moGoc = false; hienTai = docForm(); }
+    veThanhLa(); veChuDe(moi); apDungPhu();
     veTab0(); veTab1(); veTab2();
     if (!$("tra-cuu-khoi").hidden) veTraCuu();
-    if (tt.nangCao && !coDuLieu()) napDuLieu().then(function () { veTab0(); veTab1(); veTab2(); if (cungMo) moCung(cungMo); }).catch(function () {});
+    if (!coDuLieu()) napDuLieu().then(function () { veChuDe(); veTab0(); veTab1(); veTab2(); if (cungMo) moCung(cungMo); }).catch(function () {});
     capNhatLuuNut();
-    if (moi) { datTab(0); dongNgan(); setTimeout(function () { $("sec-laso").scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
+    if (moi) { tabHienTai = 0; datTab(0); dongNgan(); setTimeout(function () { $("sec-laso").scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
     else {
       datTab(tabHienTai);
       if (cungMo) { var c = cungMo; moCung(c); }
     }
+  }
+
+  /* ---------- Thanh tóm tắt, 10 thẻ, phụ tinh ---------- */
+  function veThanhLa() {
+    var x = hienTai || docForm(), noiSinh = $("kinh-do");
+    var p = [x.gioi === "nu" ? "Nữ" : "Nam", ("0" + x.ngay).slice(-2) + "/" + ("0" + x.thang).slice(-2) + "/" + x.nam + (x.lich === "am" ? " (âm lịch)" : ""),
+      x.gioChinh || "giờ " + (GIO_TEN[x.gio] || x.gio)];
+    if (x.ten) p.unshift(x.ten);
+    if (x.kinhDo && noiSinh.selectedIndex > 0) p.push(noiSinh.options[noiSinh.selectedIndex].text);
+    $("thanh-la-chu").textContent = p.join(" · ");
+  }
+  function veChuDe(moi) {
+    var tt = G().trangThai;
+    var mo = moi ? [] : Array.prototype.map.call(document.querySelectorAll(".cd-the[open]"), function (e) { return e.getAttribute("data-cd"); });
+    $("ho-so").innerHTML = TV.htmlHoSo(tt.la);
+    $("cd-luoi").innerHTML = TV.htmlChuDe(tt.la, tt.van, tt.nangCao, mo);
+  }
+  var phuAn = false;
+  function datAnPhu(v) {
+    phuAn = v; $("luoi").classList.toggle("an-phu", v);
+    $("an-phu").setAttribute("aria-pressed", String(v));
+    $("an-phu-chu").textContent = v ? "Hiện phụ tinh" : "Ẩn phụ tinh";
+  }
+  function apDungPhu() {
+    var luu = null; try { luu = localStorage.getItem(KHOA_PHU); } catch (e) { }
+    datAnPhu(luu === null ? !nangCao() && !G().trangThai.bang : luu === "1");
   }
 
   /* ---------- Lá số đã lưu (localStorage, chỉ trên máy này) ---------- */
@@ -534,36 +563,6 @@
     $("dsla-xoa-het").addEventListener("click", function () { var b = this; xacNhan(b, function () { ghiDs([]); veDsLa(); capNhatLuuNut(); }, "Bấm lần nữa để xóa hết"); });
   }
 
-  /* ---------- Hỏi theo nhu cầu ---------- */
-  var NHU_CAU = { "cong-viec": ["Công việc", "Quan Lộc"], "tinh-cam": ["Tình cảm", "Phu Thê"], "tai-chinh": ["Tài chính", "Tài Bạch"], "nam-nay": ["Năm nay", ""] };
-  function boLoc() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-nhu-cau]"), function (b) { b.setAttribute("aria-pressed", "false"); });
-    Array.prototype.forEach.call(document.querySelectorAll(".cung-the"), function (e) { e.hidden = false; e.style.order = ""; });
-    $("loc-cung").hidden = true;
-  }
-  function hoiNhuCau(ma) {
-    var tt = G().trangThai, la = tt.la;
-    if (!la) return;
-    boLoc();
-    var x = NHU_CAU[ma];
-    document.querySelector('[data-nhu-cau="' + ma + '"]').setAttribute("aria-pressed", "true");
-    var i = x[1] ? chiSoCung(x[1]) : tt.van.luuNien;
-    G().chonCung(i);
-    var bao = $("nhu-cau-bao");
-    bao.innerHTML = 'Đã mở phần <b>' + esc(x[0]) + '</b> bên dưới. <a href="#sec-luan">Xem phần luận</a>';
-    bao.hidden = false;
-    if (ma === "nam-nay") { datTab(2); return; }
-    var nhom = [i, (i + 4) % 12, (i + 8) % 12, (i + 6) % 12].map(function (k) { return la.cung[k].ten; });
-    Array.prototype.forEach.call(document.querySelectorAll(".cung-the"), function (e) {
-      var k = nhom.indexOf(e.getAttribute("data-cung"));
-      e.hidden = k < 0; e.style.order = k < 0 ? "" : k;
-    });
-    var o = $("loc-cung");
-    o.innerHTML = "Đang xem nhóm <b>" + esc(x[0]) + "</b>: cung " + esc(nhom.join(", ")) + ' (tam phương tứ chính). <button type="button" class="nut-chu" data-bo-loc>Xem đủ các cung</button>';
-    o.hidden = false;
-    datTab(1);
-  }
-
   /* ---------- Khởi tạo ---------- */
   function khoiTao() {
     var moPhieu = function () { moNgan($("ngan-phieu")); };
@@ -573,10 +572,8 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-dong]"), function (b) { b.addEventListener("click", function () { dongNgan(); }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ngan) dongNgan(); });
     document.addEventListener("click", function (e) {
-      var t = e.target.closest && e.target.closest("[data-nhu-cau], [data-bo-loc], [data-bat-nang-cao], [data-nang-cao]");
+      var t = e.target.closest && e.target.closest("[data-bat-nang-cao], [data-nang-cao]");
       if (!t) return;
-      if (t.hasAttribute("data-nhu-cau")) { hoiNhuCau(t.getAttribute("data-nhu-cau")); return; }
-      if (t.hasAttribute("data-bo-loc")) { boLoc(); return; }
       var i = t.getAttribute("data-nang-cao"), sao = t.getAttribute("data-ten-sao");
       document.querySelector('[data-chedo="nangcao"]').click();
       if (i !== null) napDuLieu().then(function () { G().chonCung(+i); moYNghia("sao", +i, sao); });
@@ -635,19 +632,14 @@
     }
 
     // Ẩn hiện phụ tinh
-    var an = false; try { an = localStorage.getItem(KHOA_PHU) === "1"; } catch (e) { }
-    var datAn = function (v) {
-      an = v; $("luoi").classList.toggle("an-phu", v);
-      $("an-phu").setAttribute("aria-pressed", String(v));
-      $("an-phu-chu").textContent = v ? "Hiện phụ tinh" : "Ẩn phụ tinh";
-      try { localStorage.setItem(KHOA_PHU, v ? "1" : "0"); } catch (e) { }
-    };
-    $("an-phu").addEventListener("click", function () { datAn(!an); });
-    datAn(an);
+    var luuAn = function (v) { datAnPhu(v); try { localStorage.setItem(KHOA_PHU, v ? "1" : "0"); } catch (e) { } };
+    $("an-phu").addEventListener("click", function () { luuAn(!phuAn); });
+    // Xem thêm bàng tinh thì phải hiện phụ tinh.
+    $("bang-phu").addEventListener("click", function () { if (G().trangThai.bang) datAnPhu(false); else apDungPhu(); });
     if ("ResizeObserver" in window) new ResizeObserver(function () { if (G().trangThai.la && !$("luoi").hidden) G().veLien(); }).observe($("luoi"));
 
     // Mục lục tự đánh dấu mục đang xem
-    var muc = ["sec-laso", "sec-tomtat", "sec-luan"], hien = {};
+    var muc = ["sec-laso", "sec-chude", "sec-tomtat", "sec-luan"], hien = {};
     var chonMuc = function (id) {
       var ten = id.replace("sec-", "");
       Array.prototype.forEach.call(document.querySelectorAll("[data-muc]"), function (a) { a.classList.toggle("dang", a.getAttribute("data-muc") === ten); });

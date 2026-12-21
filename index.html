@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="css/giaodien.css?v=38">
+<link rel="stylesheet" href="css/giaodien.css?v=39">
 <!-- Lớp tiện ích Tailwind 3.4.17 đã dựng sẵn; thêm lớp mới vào HTML hoặc JS thì viết thêm quy tắc vào giaodien.css. -->
 <link rel="stylesheet" href="css/tw.css">
 </head>
@@ -56,6 +56,7 @@
     <nav class="sticky top-[118px] max-h-[calc(100vh-140px)] overflow-y-auto pb-6">
       <h2>Mục lục</h2>
       <a href="#sec-laso" data-muc="laso">Lá số 12 cung</a>
+      <a href="#sec-chude" data-muc="chude">10 chủ đề đời sống</a>
       <a href="#sec-tomtat" data-muc="tomtat">Tóm tắt nhanh</a>
       <a href="#sec-luan" data-muc="luan">Luận giải</a>
       <div class="nho">
@@ -83,6 +84,7 @@
 
     <!-- Lá số và Inspector -->
     <section id="sec-laso" hidden aria-label="Lá số">
+      <div class="thanh-la the-goc"><p id="thanh-la-chu"></p><button type="button" class="nut-xem" data-mo-phieu>Đổi lá số</button></div>
       <div class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div id="han-khoi" class="flex flex-wrap items-center gap-3" hidden>
           <div class="chon-nam">
@@ -98,14 +100,6 @@
           <span id="an-phu-chu">Ẩn phụ tinh</span>
         </button>
       </div>
-      <div class="nhu-cau" role="group" aria-label="Hỏi theo nhu cầu">
-        <span>Bạn muốn xem gì?</span>
-        <button type="button" data-nhu-cau="cong-viec" aria-pressed="false">Công việc</button>
-        <button type="button" data-nhu-cau="tinh-cam" aria-pressed="false">Tình cảm</button>
-        <button type="button" data-nhu-cau="tai-chinh" aria-pressed="false">Tài chính</button>
-        <button type="button" data-nhu-cau="nam-nay" aria-pressed="false">Năm nay cần chú ý gì</button>
-      </div>
-      <p id="nhu-cau-bao" class="hp-ghi" role="status" hidden></p>
       <p id="hp-dang" class="hp-dang" hidden></p>
       <div id="canh-gio" class="the-goc canh-gio" hidden role="status"></div>
       <div class="grid gap-5 lg:grid-cols-12">
@@ -122,6 +116,14 @@
       </div>
     </section>
 
+    <!-- Hồ sơ nhanh và 10 thẻ chủ đề -->
+    <section id="sec-chude" class="mt-6" hidden aria-label="Mười chủ đề đời sống">
+      <article class="the-goc ho-so"><h3>Hồ sơ nhanh 30 giây</h3><div id="ho-so" class="ho-so-luoi"></div></article>
+      <h3 class="cd-tieu">Bạn muốn xem gì?</h3>
+      <div id="cd-luoi" class="cd-luoi"></div>
+      <p class="cd-ghi">Đây là luận theo bài giảng để đối chiếu, không phải sự thật đã định. Sức khỏe, pháp lý, tài chính: hãy hỏi người có chuyên môn.</p>
+    </section>
+
     <!-- Tóm tắt nhanh -->
     <section id="sec-tomtat" class="mt-6" hidden aria-label="Tóm tắt nhanh">
       <div class="grid gap-4 lg:grid-cols-3">
@@ -135,7 +137,7 @@
           <p class="ghi-nho">Các nhãn lấy từ chính lá số: bản mệnh, cục, sao ở Mệnh và Thân, gốc Thái Tuế.</p>
         </article>
         <article class="the-goc bento-the" id="bento-thanh">
-          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Độ sáng các khía cạnh</div>
+          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Độ sáng sao theo mảng (không phải điểm tốt xấu)</div>
           <div id="thanh-dai" class="thanh-dai"></div>
           <p class="ghi-nho">Đây là độ sáng trung bình của sao ở từng cung, không phải điểm tốt hay xấu. Cung vô chính diệu mượn sao ở cung đối diện.</p>
         </article>
@@ -302,7 +304,8 @@
 <script src="js/luan-tonghop.js"></script>
 <script src="js/luan-van.js"></script>
 <script src="js/tong-cung.js?v=3"></script>
+<script src="js/chu-de.js?v=1"></script>
 <script src="js/giaodien.js?v=7"></script>
-<script src="js/giaodien-moi.js?v=10"></script>
+<script src="js/giaodien-moi.js?v=11"></script>
 </body>
 </html>
