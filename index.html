@@ -27,7 +27,7 @@
     }
   };
 </script>
-<link rel="stylesheet" href="css/giaodien.css?v=2">
+<link rel="stylesheet" href="css/giaodien.css?v=3">
 </head>
 <body class="font-sans text-muc antialiased">
 <a href="#sec-laso" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Bỏ qua tới lá số</a>
@@ -70,6 +70,7 @@
         <div class="nho" id="toc-cung" aria-label="Đến một cung"></div>
         <button type="button" class="muc con" data-tab="2">Vận hạn &amp; lưu niên</button>
         <button type="button" class="muc con" data-tab="3">Tổng kết &amp; lời khuyên</button>
+        <button type="button" class="muc con" data-tab="4">Tra cứu, nguyên tắc đọc</button>
       </div>
     </nav>
   </aside>
@@ -101,6 +102,13 @@
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
           <span id="an-phu-chu">Ẩn phụ tinh</span>
         </button>
+      </div>
+      <div class="nhu-cau" role="group" aria-label="Hỏi theo nhu cầu">
+        <span>Bạn muốn xem gì?</span>
+        <button type="button" data-nhu-cau="cong-viec" aria-pressed="false">Công việc</button>
+        <button type="button" data-nhu-cau="tinh-cam" aria-pressed="false">Tình cảm</button>
+        <button type="button" data-nhu-cau="tai-chinh" aria-pressed="false">Tài chính</button>
+        <button type="button" data-nhu-cau="nam-nay" aria-pressed="false">Năm nay cần chú ý gì</button>
       </div>
       <div id="canh-gio" class="the-goc canh-gio" hidden role="status"></div>
       <div class="grid gap-5 lg:grid-cols-12">
@@ -144,6 +152,7 @@
         <button type="button" role="tab" id="tab-n1" aria-controls="tab-1" aria-selected="false" data-tab="1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>12 cung</button>
         <button type="button" role="tab" id="tab-n2" aria-controls="tab-2" aria-selected="false" data-tab="2" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Vận hạn</button>
         <button type="button" role="tab" id="tab-n3" aria-controls="tab-3" aria-selected="false" data-tab="3" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Lời khuyên</button>
+        <button type="button" role="tab" id="tab-n4" aria-controls="tab-4" aria-selected="false" data-tab="4" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg>Tra cứu</button>
       </div>
       <div class="mt-5">
         <div id="tab-0" role="tabpanel" aria-labelledby="tab-n0" tabindex="0">
@@ -154,6 +163,7 @@
           </details>
         </div>
         <div id="tab-1" role="tabpanel" aria-labelledby="tab-n1" tabindex="0" hidden>
+          <p id="loc-cung" class="loc-cung" hidden></p>
           <div id="cung-luoi" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
         </div>
         <div id="tab-2" role="tabpanel" aria-labelledby="tab-n2" tabindex="0" hidden>
@@ -170,6 +180,9 @@
         </div>
         <div id="tab-3" role="tabpanel" aria-labelledby="tab-n3" tabindex="0" hidden>
           <div id="loi-khuyen" class="grid gap-4 md:grid-cols-2"></div>
+        </div>
+        <div id="tab-4" role="tabpanel" aria-labelledby="tab-n4" tabindex="0" hidden>
+          <div id="tra-cuu" class="the-goc p-4"></div>
         </div>
       </div>
     </section>
@@ -281,8 +294,6 @@
 <script src="js/luan-tonghop.js"></script>
 <script src="js/luan-van.js"></script>
 <script src="js/giaodien.js?v=2"></script>
-<script src="js/luan-lql.js?v=2"></script>
-<script src="js/luan-nhhx.js?v=3"></script>
-<script src="js/giaodien-moi.js?v=3"></script>
+<script src="js/giaodien-moi.js?v=5"></script>
 </body>
 </html>

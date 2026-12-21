@@ -40,7 +40,7 @@
   }
   function tomTatCung(ten) {
     var id = idLuan(ten), s = id && $(id), tom = "", nen = "";
-    if (!s || s.hidden || !s.firstElementChild) return { tom: "", nen: "" };
+    if (!s || s.hidden || !s.firstElementChild) return { tom: "", nen: "", rui: "" };
     var kqm = mucTheo(s, "KẾT QUẢ"), kli = kqm && kqm.querySelector("li, p");
     if (kli) tom = kli.textContent.trim();
     var m = mucTheo(s, "LÀ GÌ"), p = m && m.querySelector("p");
@@ -48,9 +48,29 @@
     if (!tom) { var g = s.querySelector(".lm-ghi p, .lm-mo p, .lm-muc p"); if (g) tom = g.textContent.trim(); }
     var n = mucTheo(s, "NÊN LÀM"), li = n && n.querySelector("li, p");
     if (li) nen = li.textContent.trim();
-    return { tom: tom, nen: nen };
+    var rui = "", ds = s.querySelectorAll(".lm-muc li, .lm-muc p, .lm-ghi p");
+    for (var k = 0; k < ds.length && !rui; k++) {
+      var cha = ds[k].closest(".lm-muc"), h4 = cha && cha.querySelector("h4"), chu = ds[k].textContent.trim();
+      if (h4 && /NÊN|VÌ SAO|NÂNG CAO/.test(h4.textContent.toUpperCase())) continue;
+      if (chu !== tom && NGAI.test(chu)) rui = chu;
+    }
+    return { tom: tom, nen: nen, rui: rui };
   }
+  var NGAI = /(cần cẩn|cẩn thận|cẩn trọng|dễ (?!thành|được|có quý|đạt|kiếm|gặp may|hòa|gần|huy động|tìm|thích)|(?<!không )khó |vướng|hao |trục trặc|thiệt|xung đột|áp lực|vất vả|đề phòng)/i;
   function hanhCua(t) { var m = /(Kim|Mộc|Thủy|Hỏa|Thổ)/.exec(t || ""); return m ? m[1] : ""; }
+
+  /* ---------- Nạp chậm dữ liệu lớn: chỉ khi xem Nâng cao hoặc Tra cứu ---------- */
+  var dangNap = null;
+  function coDuLieu() { return !!(TV.lqlCung && TV.nhHanXau); }
+  function napTep(src) {
+    return new Promise(function (ok, loi) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { s.remove(); loi(new Error(src)); }; document.head.appendChild(s); });
+  }
+  function napDuLieu() {
+    if (coDuLieu()) return Promise.resolve();
+    if (!dangNap) dangNap = napTep("js/luan-lql.js?v=3").then(function () { return napTep("js/luan-nhhx.js?v=3"); }).catch(function (e) { dangNap = null; throw e; });
+    return dangNap;
+  }
+  function nangCao() { return G().trangThai.nangCao; }
 
   /* ---------- Kiến thức bổ sung (bài giảng Lê Quang Lăng, js/luan-lql.js) ---------- */
   function lqlHtml(ds, moSan) {
@@ -81,12 +101,12 @@
   }
   var LOP_HAN = { dv: "đại vận", tv: "tiểu vận", ln: "lưu niên", tt: "Lưu Thái Tuế" };
   function nhHan(i, lop) {
-    if (!TV.nhHanXau) return "";
+    if (!TV.nhHanXau || !nangCao()) return "";
     var tt = G().trangThai;
     return nhGap("Biểu hiện khi " + LOP_HAN[lop] + " đi qua cung này và cách giữ mình", TV.nhHanXau(tt.la, i, lop, tt.nangCao), CANH_BAO_LUAN + " Gặp hạn không có nghĩa việc xấu chắc chắn xảy ra.", 12);
   }
   function nhCungKhoi(i) {
-    if (!TV.nhSucKhoe) return "";
+    if (!TV.nhSucKhoe || !nangCao()) return "";
     var tt = G().trangThai, han = [];
     ["dv", "tv", "ln", "tt"].forEach(function (l) { han = han.concat(TV.nhHanXau(tt.la, i, l, tt.nangCao)); });
     var h = nhGap("Sức khỏe cần chú ý theo sao trong cung này", TV.nhSucKhoe(tt.la, i, tt.nangCao), CANH_BAO_SK, 12) +
@@ -108,7 +128,7 @@
     return h;
   }
   function lqlKhoiCung(i) {
-    if (!TV.lqlCung || i < 0) return "";
+    if (!TV.lqlCung || i < 0 || !nangCao()) return "";
     var tt = G().trangThai, ds = TV.lqlCung(tt.la, i, tt.nangCao);
     if (!ds.length) return skCung(i) + nhCungKhoi(i);
     return '<section class="lql-khoi"><h3>Ý bổ sung theo sao trong cung này <small>' + ds.length + " mục</small></h3>" + lqlHtml(ds, 2) + "</section>" + skCung(i) + nhCungKhoi(i);
@@ -155,10 +175,12 @@
     } else {
       var s = c.sao.concat(c.phu).filter(function (x) { return x.ten === gt; })[0] || { ten: gt, doSang: "" };
       var hh = TV.hanhSao ? TV.hanhSao(gt) : "";
-      var ds = TV.lqlCung ? TV.lqlCung(la, i, tt.nangCao).filter(function (e) { return e.s && e.s.indexOf(gt) >= 0; }) : [];
+      if (tt.nangCao && !coDuLieu()) { napDuLieu().then(function () { moYNghia(loai, i, gt); }); }
+      var ds = tt.nangCao && TV.lqlCung ? TV.lqlCung(la, i, true).filter(function (e) { return e.s && e.s.indexOf(gt) >= 0; }) : [];
       h = dau(gt, "Ở cung " + c.ten + " · " + c.can + " " + c.chi + (hh ? " · hành " + hh : "") + (s.doSang ? " · " + (TEN_SANG_NGAN[s.doSang] || s.doSang) : "")) +
         (ds.length ? '<div class="ct-the"><h4><i></i>Ý nghĩa của sao này <small>' + ds.length + ' mục</small></h4><div class="lql-khoi">' + lqlHtml(ds, 2) + "</div></div>"
-          : '<div class="ct-the"><p class="ct-tom">Chưa có lời giải riêng cho sao này ở cung ' + esc(c.ten) + '. Bấm "Về cung" rồi "Xem luận giải chi tiết" để đọc cả cung.</p></div>') + "</div>";
+          : tt.nangCao ? '<div class="ct-the"><p class="ct-tom">' + (coDuLieu() ? "Chưa có lời giải riêng cho sao này ở cung " + esc(c.ten) + "." : "Đang tải…") + "</p></div>"
+          : theYNghia("Cung " + c.ten, "<p class=\"ct-tom\">" + esc(tomTatCung(c.ten).tom) + '</p><button type="button" class="nut-xem" data-nang-cao="' + i + '" data-ten-sao="' + esc(gt) + '">Đọc ý nghĩa riêng của sao này (Nâng cao) ›</button>')) + "</div>";
     }
     kh.innerHTML = h; kh.hidden = false; cuonToiKhung();
   }
@@ -223,7 +245,7 @@
   /* ---------- Tab ---------- */
   function datTab(n, tuBanPhim) {
     tabHienTai = n;
-    for (var k = 0; k < 4; k++) {
+    for (var k = 0; k < 5; k++) {
       var on = k === n;
       $("tab-" + k).hidden = !on;
       var nut = $("tab-n" + k);
@@ -234,6 +256,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("#toc [data-tab]"), function (b) { b.classList.toggle("dang", +b.getAttribute("data-tab") === n); });
     Array.prototype.forEach.call(document.querySelectorAll("#toc-ngang [data-tab]"), function (b) { b.classList.toggle("dang", +b.getAttribute("data-tab") === n); });
     if (n === 2) canGiuaVanHienTai();
+    if (n === 4 && G().trangThai.la) veTraCuu();
   }
 
   /* ---------- Đầu trang: tóm tắt đương số ---------- */
@@ -289,9 +312,20 @@
   }
   function veTab0() {
     var tt = G().trangThai, d = TV.luanTongHop(tt.la), b = d.bo, g = d.thienThoi;
-    var h = "";
+    var h = "", day = $("tq-day-noi");
+    if (!day.querySelector("#luan-tong")) { day.appendChild($("luan-tong")); day.appendChild($("luan-hoa")); }
+    if (!tt.nangCao) {
+      // Cơ bản: bốn thẻ tóm tắt, mỗi thẻ vài ý khớp đúng sao trong lá số.
+      h += khoi("Điểm sáng", "sao", "", (b.ten ? [b.manh] : []).concat(g.loi, d.diemTua).slice(0, 4));
+      h += khoi("Thử thách", "nui", "son", (b.ten ? [b.vuong] : []).concat(d.deY).slice(0, 4));
+      h += khoi("Bộ sao chính" + (b.ten ? " · " + b.ten : ""), "saoLon", "xanh", (b.ten ? [b.la, b.nen] : [b.la]));
+      h += khoi("Mệnh và Thân", "nguoi", "", d.menhThan.concat(d.theTamHop || []).slice(0, 3));
+      h += '<p class="goi-nang-cao md:col-span-2">Đối chiếu ngoại hình, bộ cách, sức khỏe và biểu hiện vận hạn nằm ở chế độ <button type="button" class="nut-chu" data-bat-nang-cao>Nâng cao</button>.</p>';
+      $("tq-luoi").innerHTML = h;
+      return;
+    }
     if (TV.lqlNoiBat) {
-      var nb = TV.lqlNoiBat(tt.la, tt.nangCao), thay = {}, ln = [];
+      var nb = TV.lqlNoiBat(tt.la, true), thay = {}, ln = [];
       nb.forEach(function (x) { var k = x.cung + "|" + x.e.t; if (!thay[k] && ln.length < 14) { thay[k] = 1; ln.push(x); } });
       if (ln.length) h += '<section class="khoi md:col-span-2 lql-noibat"><h3><span class="bieu-tuong">' + IC.sao + "</span>Điểm đáng chú ý trong lá số của bạn</h3><ul>" +
         ln.map(function (x) { return '<li><button type="button" class="lql-lien" data-xem-cung="' + esc(x.cung) + '">' + esc(x.cung) + "</button> " + esc(x.e.t) + "</li>"; }).join("") + "</ul></section>";
@@ -303,13 +337,21 @@
     h += khoi("Mệnh và Thân", "nguoi", "", d.menhThan.concat(d.theTamHop || []));
     h += khoi("Đất dụng võ, hòa hợp", "la", "luc", d.diaLoi.concat(d.nhanHoa));
     h += khoi("Thế đứng và nhịp phát triển", "chi", "", g.nen.concat(d.vong ? [d.vong] : []));
-    if (TV.lqlChung) {
-      var ch = TV.lqlChung(tt.nangCao);
-      if (ch.length) h += '<section class="khoi md:col-span-2 lql-khoi lql-chung"><h3><span class="bieu-tuong">' + IC.la + "</span>Nguyên tắc đọc lá số <small>" + ch.length + " mục</small></h3>" + lqlHtml(ch, 0) + "</section>";
-    }
     $("tq-luoi").innerHTML = h;
-    var day = $("tq-day-noi");
-    if (!day.querySelector("#luan-tong")) { day.appendChild($("luan-tong")); day.appendChild($("luan-hoa")); }
+  }
+
+  /* ---------- Tab 5: tra cứu giáo trình ---------- */
+  function veTraCuu() {
+    var o = $("tra-cuu");
+    var dau = '<p class="lql-canh">Đây là kiến thức chung của giáo trình để tra cứu, không phải lời luận riêng cho lá số của bạn.</p>';
+    if (!coDuLieu()) {
+      o.innerHTML = dau + "<p>Đang tải…</p>";
+      napDuLieu().then(veTraCuu).catch(function () { o.innerHTML = dau + "<p>Chưa tải được dữ liệu, hãy kiểm tra mạng rồi mở lại mục này.</p>"; });
+      return;
+    }
+    var nc = nangCao();
+    var nhom = function (ti, ds) { return ds.length ? '<details class="lql-sk tra-nhom"><summary>' + esc(ti) + " <small>" + ds.length + " mục</small></summary>" + lqlHtml(ds, 0) + "</details>" : ""; };
+    o.innerHTML = dau + nhom("Nguyên tắc đọc lá số", TV.lqlChung(nc)) + nhom("Quy tắc xem vận hạn", TV.lqlVan(nc)) + nhom("Lý thuyết theo cung", TV.lqlLyThuyet(nc));
   }
 
   /* ---------- Tab 2: 12 cung ---------- */
@@ -318,14 +360,18 @@
     if (!c.sao.length) return '<span class="vcd">Vô chính diệu</span>';
     return c.sao.map(function (s) { return '<span class="t hh-' + (hs[s.ten] || "x") + (hs[s.ten] ? "" : "") + ' hh">' + esc(s.ten) + ' <em class="sang s-' + esc(s.doSang) + '">' + esc(s.doSang) + "</em></span>"; }).join("");
   }
-  function soLql(i) { var tt = G().trangThai; return TV.lqlCung ? TV.lqlCung(tt.la, i, tt.nangCao).length : 0; }
+  function soLql(i) { var tt = G().trangThai; return tt.nangCao && TV.lqlCung ? TV.lqlCung(tt.la, i, true).length : 0; }
+  function baDong(t) {
+    var d = function (nhan, chu, thay, lop) { return '<div class="' + lop + '"><dt>' + nhan + "</dt><dd>" + esc(chu || thay) + "</dd></div>"; };
+    return '<dl class="ba-dong">' + d("Ý nghĩa chính", t.tom, "Phần luận của cung này đang được soạn.", "y") + d("Rủi ro dễ gặp", t.rui, "Phần luận chưa nêu rủi ro riêng cho cung này.", "r") + d("Một việc nên làm", t.nen, "Xem chi tiết để chọn việc phù hợp.", "n") + "</dl>";
+  }
   function veTab1() {
     var la = G().trangThai.la, h = "";
     DS_CUNG.forEach(function (ten) {
-      var i = chiSoCung(ten), c = la.cung[i], tom = tomTatCung(ten).tom;
+      var i = chiSoCung(ten), c = la.cung[i];
       var nhan = ten === "Thân" ? "Cung Thân" : "Cung " + ten;
       h += '<article class="cung-the" data-cung="' + esc(ten) + '"><h3 data-chon-cung="' + i + '" title="Xem trên lá số">' + esc(nhan) + "<small>" + esc(ten === "Thân" ? "cư " + c.ten + " · " + c.chi : c.can + " " + c.chi) + "</small></h3>" +
-        '<div class="cung-sao">' + saoCung(c) + '</div><p class="cung-tom">' + esc(tom || "Phần luận của cung này đang được soạn.") + "</p>" +
+        '<div class="cung-sao">' + saoCung(c) + "</div>" + baDong(tomTatCung(ten)) +
         '<footer><button type="button" class="nut-xem" data-xem-cung="' + esc(ten) + '">Xem chi tiết ' + IC.mui + "</button>" + (soLql(i) ? '<span class="lql-dem">+' + soLql(i) + " ý bổ sung</span>" : "") + "</footer></article>";
     });
     $("cung-luoi").innerHTML = h;
@@ -345,6 +391,21 @@
   function canGiuaVanHienTai() {
     var cha = $("dong-thoi-gian"), nut = cha && cha.querySelector(".dv-nut.dang");
     if (cha && nut) cha.scrollLeft = nut.offsetLeft - (cha.clientWidth - nut.offsetWidth) / 2;
+  }
+  // Sao lưu rơi vào cung Mệnh hoặc cung lưu niên, và ba việc nên ưu tiên trong năm.
+  function trongTamNam(kq, v, l) {
+    var luu = Object.keys(v.sao).filter(function (k) { return k.indexOf("L.") === 0 && (v.sao[k] === l.raw.menh || v.sao[k] === v.luuNien); })
+      .map(function (k) { return k + " ở cung " + l.cung[v.sao[k]].ten; });
+    var viec = [], thay = {};
+    var them = function (ds) { (ds || []).forEach(function (x) { if (x && x[0] && !thay[x[0]] && viec.length < 3) { thay[x[0]] = 1; viec.push(x[0]); } }); };
+    if (kq.luuNien) them(kq.luuNien.anToan);
+    if (kq.daiVan) them(kq.daiVan.ghi);
+    them(kq.songSat);
+    if (kq.luuNien) them(kq.luuNien.tua);
+    if (kq.daiVan) them(kq.daiVan.tua);
+    them(kq.tieuVan.them);
+    return (luu.length ? '<p class="nam-luu"><b>Sao lưu đáng chú ý:</b> ' + esc(luu.join("; ")) + ".</p>" : "") +
+      (viec.length ? '<div class="nam-viec"><b>Việc nên ưu tiên hoặc phòng tránh trong năm</b><ol>' + viec.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" : "");
   }
   function veTab2() {
     var tt = G().trangThai, l = tt.la, v = tt.van, namAm = l.amLich.y, CHI = G().CHI;
@@ -368,10 +429,11 @@
         ox("Tiểu vận", tv.ten, tv.sao.join(", ")) +
         (ln ? ox("Lưu niên", ln.ten, "kết quả của năm") : "") +
         ox("Lưu Thái Tuế", l.cung[v.cungLuuThaiTue] ? l.cung[v.cungLuuThaiTue].ten : "", "") + "</div>" +
-        '<p class="nam-cau">' + esc(tv.cau[0]) + (ln ? " " + esc(ln.ketQua[0]) : "") + "</p></div>";
+        '<p class="nam-cau">' + esc(tv.cau[0]) + (ln ? " " + esc(ln.ketQua[0]) : "") + "</p>" + trongTamNam(kq, v, l) + "</div>";
     }
-    var vl = $("vh-lql"), skv = G().trangThai.nangCao && TV.lqlSucKhoeVan ? lqlSucKhoeHtml(TV.lqlSucKhoeVan(), "Luận về hạn nặng và sức khỏe theo bài giảng") : "";
-    if (vl && TV.lqlVan) { var qv = TV.lqlVan(G().trangThai.nangCao); vl.innerHTML = qv.length ? '<section class="khoi lql-khoi"><h3><span class="bieu-tuong">' + IC.la + "</span>Quy tắc xem hạn bổ sung <small>" + qv.length + " mục</small></h3>" + lqlHtml(qv, 0) + "</section>" : ""; if (skv) vl.innerHTML += '<section class="khoi lql-khoi">' + skv + "</section>"; }
+    var nc = tt.nangCao;
+    $("dong-thoi-gian").parentNode.hidden = !nc; $("vh-lql").hidden = !nc; $("vh-day").hidden = !nc;
+    $("vh-lql").innerHTML = nc && TV.lqlSucKhoeVan ? '<section class="khoi lql-khoi">' + lqlSucKhoeHtml(TV.lqlSucKhoeVan(), "Luận về hạn nặng và sức khỏe theo bài giảng") + "</section>" : "";
     var vd = $("vh-day");
     if (!vd.querySelector("#luan-van")) vd.appendChild($("luan-van"));
     canGiuaVanHienTai();
@@ -414,7 +476,7 @@
     if (n.getAttribute("data-xong")) return;
     n.setAttribute("data-xong", "1");
     n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-tomtat" data-muc="tomtat">Tóm tắt</a>' +
-      '<a href="#sec-luan" data-tab="0">Tổng quan</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a><a href="#sec-luan" data-tab="3">Lời khuyên</a>';
+      '<a href="#sec-luan" data-tab="0">Tổng quan</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a><a href="#sec-luan" data-tab="3">Lời khuyên</a><a href="#sec-luan" data-tab="4">Tra cứu</a>';
   }
   function sauVe(moi) {
     var tt = G().trangThai;
@@ -425,7 +487,8 @@
     var d = TV.luanTongHop(tt.la);
     veTuKhoa(d); veThanh();
     veTab0(); veTab1(); veTab2(); veTab3();
-    if (moi) hienTai = docForm();
+    if (moi) { hienTai = docForm(); boLoc(); }
+    if (tt.nangCao && !coDuLieu()) napDuLieu().then(function () { veTab0(); veTab1(); veTab2(); if (cungMo) moCung(cungMo); }).catch(function () {});
     capNhatLuuNut();
     if (moi) { datTab(0); dongNgan(); setTimeout(function () { $("sec-laso").scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
     else {
@@ -507,6 +570,33 @@
     $("dsla-xoa-het").addEventListener("click", function () { var b = this; xacNhan(b, function () { ghiDs([]); veDsLa(); capNhatLuuNut(); }, "Bấm lần nữa để xóa hết"); });
   }
 
+  /* ---------- Hỏi theo nhu cầu ---------- */
+  var NHU_CAU = { "cong-viec": ["Công việc", "Quan Lộc"], "tinh-cam": ["Tình cảm", "Phu Thê"], "tai-chinh": ["Tài chính", "Tài Bạch"], "nam-nay": ["Năm nay", ""] };
+  function boLoc() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-nhu-cau]"), function (b) { b.setAttribute("aria-pressed", "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".cung-the"), function (e) { e.hidden = false; e.style.order = ""; });
+    $("loc-cung").hidden = true;
+  }
+  function hoiNhuCau(ma) {
+    var tt = G().trangThai, la = tt.la;
+    if (!la) return;
+    boLoc();
+    var x = NHU_CAU[ma];
+    document.querySelector('[data-nhu-cau="' + ma + '"]').setAttribute("aria-pressed", "true");
+    var i = x[1] ? chiSoCung(x[1]) : tt.van.luuNien;
+    G().chonCung(i);
+    if (ma === "nam-nay") { datTab(2); cuonToi($("sec-luan")); return; }
+    var nhom = [i, (i + 4) % 12, (i + 8) % 12, (i + 6) % 12].map(function (k) { return la.cung[k].ten; });
+    Array.prototype.forEach.call(document.querySelectorAll(".cung-the"), function (e) {
+      var k = nhom.indexOf(e.getAttribute("data-cung"));
+      e.hidden = k < 0; e.style.order = k < 0 ? "" : k;
+    });
+    var o = $("loc-cung");
+    o.innerHTML = "Đang xem nhóm <b>" + esc(x[0]) + "</b>: cung " + esc(nhom.join(", ")) + ' (tam phương tứ chính). <button type="button" class="nut-chu" data-bo-loc>Xem đủ các cung</button>';
+    o.hidden = false;
+    datTab(1); cuonToi($("sec-luan"));
+  }
+
   /* ---------- Khởi tạo ---------- */
   function khoiTao() {
     var moPhieu = function () { moNgan($("ngan-phieu")); };
@@ -515,6 +605,15 @@
     $("lop-phu").addEventListener("click", function () { dongNgan(); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-dong]"), function (b) { b.addEventListener("click", function () { dongNgan(); }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ngan) dongNgan(); });
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-nhu-cau], [data-bo-loc], [data-bat-nang-cao], [data-nang-cao]");
+      if (!t) return;
+      if (t.hasAttribute("data-nhu-cau")) { hoiNhuCau(t.getAttribute("data-nhu-cau")); return; }
+      if (t.hasAttribute("data-bo-loc")) { boLoc(); return; }
+      var i = t.getAttribute("data-nang-cao"), sao = t.getAttribute("data-ten-sao");
+      document.querySelector('[data-chedo="nangcao"]').click();
+      if (i !== null) napDuLieu().then(function () { G().chonCung(+i); moYNghia("sao", +i, sao); });
+    });
     $("cung-truoc").addEventListener("click", function () { cungKe(-1); });
     $("cung-sau").addEventListener("click", function () { cungKe(1); });
 
@@ -523,8 +622,8 @@
       b.addEventListener("click", function () { datTab(+b.getAttribute("data-tab")); });
       b.addEventListener("keydown", function (e) {
         var k = +b.getAttribute("data-tab");
-        if (e.key === "ArrowRight") { e.preventDefault(); datTab((k + 1) % 4, true); }
-        if (e.key === "ArrowLeft") { e.preventDefault(); datTab((k + 3) % 4, true); }
+        if (e.key === "ArrowRight") { e.preventDefault(); datTab((k + 1) % 5, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); datTab((k + 4) % 5, true); }
       });
     });
     // Mục lục (dọc và ngang)

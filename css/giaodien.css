@@ -528,3 +528,20 @@ input[type=radio], input[type=checkbox] { accent-color: var(--son); }
 .cg-cot ul{margin:.4rem 0 .6rem 1.1rem;list-style:disc}
 .cg-gio{font-weight:700}
 .cg-gio small{font-weight:400;color:#7a705f}
+
+/* Hỏi theo nhu cầu, thẻ cung ba dòng, trọng tâm năm */
+.nhu-cau{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1rem;font-size:.85rem}
+.nhu-cau span{color:#7a705f}
+.nhu-cau button{border:1px solid #e5dccb;background:#fffdf8;border-radius:999px;padding:.4rem .9rem;font-weight:600;cursor:pointer}
+.nhu-cau button[aria-pressed="true"]{background:#b83b2b;border-color:#b83b2b;color:#fff}
+.loc-cung{margin-bottom:.75rem;font-size:.9rem}
+.ba-dong{display:grid;gap:8px;font-size:13.5px;color:var(--chu-2)}
+.ba-dong dt{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--chu-3)}
+.ba-dong .r dt{color:var(--son)}
+.ba-dong .n dt{color:var(--loc)}
+.cung-the[hidden]{display:none}
+.nam-luu,.nam-viec{margin-top:.75rem;font-size:13.5px}
+.nam-viec ol{margin:.3rem 0 0 1.2rem;list-style:decimal}
+.goi-nang-cao{font-size:13px;color:var(--chu-3)}
+.goi-nang-cao .nut-chu{text-decoration:underline}
+.tra-nhom{margin-bottom:.6rem}

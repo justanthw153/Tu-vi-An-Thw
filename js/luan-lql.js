@@ -41,6 +41,8 @@
   };
   TV.lqlChung = function (nangCao) { return DS.filter(function (e) { return !e.sk && !e.h && !e.s.length && !e.c.length && (!e.n || nangCao); }); };
   TV.lqlVan = function (nangCao) { return DS.filter(function (e) { return !e.sk && e.h && (!e.n || nangCao); }); };
+  // Lý thuyết theo cung không gắn sao: chỉ để tra cứu, không đổ lên lá số.
+  TV.lqlLyThuyet = function (nangCao) { return DS.filter(function (e) { return !e.sk && !e.h && !e.s.length && e.c.length && (!e.n || nangCao); }); };
   // Luận về sức khỏe và tuổi thọ theo bài giảng: tách riêng để hiển thị có cảnh báo.
   TV.lqlSucKhoe = function (la, i) {
     var c = la.cung[i], co = tenTrongCung(c), ra = [];
