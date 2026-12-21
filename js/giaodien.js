@@ -298,7 +298,6 @@
     var sat = phu.filter(function (s) { return SAT.indexOf(s.ten) >= 0; });
     var khac = phu.filter(function (s) { return CAT.indexOf(s.ten) < 0 && SAT.indexOf(s.ten) < 0; });
 
-    var tt = TV.ui ? TV.ui.tomTatCung(c.ten, c.laThan && c.ten !== "Mệnh" ? false : true) : { tom: "", nen: "" };
     var chip = function (x, cls) { return '<button type="button" class="lien-chip ' + cls + '" data-chon="' + x + '">' + esc(ten(x)) + " · " + CHI[x] + "</button>"; };
     var html = '<div class="ct"><div class="ct-dau"><div><h3>' + esc(c.ten) + (c.laThan ? '<span class="dau-son">Thân</span>' : "") + "</h3><p>" +
       esc(c.can + " " + c.chi) + " · đại vận " + c.daiVan + " · tiểu hạn " + esc(c.tieuHan) + "</p></div></div>";
@@ -330,9 +329,8 @@
     if (!trangThai.nangCao && v) {
       html += '<div class="ct-the"><h4><i></i>Theo năm xem</h4><dl class="so-lieu"><dt>Nguyệt hạn</dt><dd>tháng ' + v.thangTaiCung[i] + "</dd></dl></div>";
     }
-    html += '<div class="ct-the"><h4><i></i>Luận đầy đủ</h4>';
-    if (tt.nen && trangThai.nangCao) html += '<p class="loi-khuyen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>' + esc(tt.nen) + "</span></p>";
-    html += '<p class="ghi-luan mt-3"><button type="button" class="nut-xem" data-xem-cung="' + esc(c.ten) + '">Xem luận giải chi tiết ›</button></p></div></div>';
+    html += '<div class="ct-the"><h4><i></i>Đọc thêm</h4>';
+    html += '<p class="ghi-luan mt-3"><button type="button" class="nut-xem" data-xem-cung="' + esc(c.ten) + '">Xem căn cứ tử vi ›</button></p></div></div>';
     var ct = $("chi-tiet");
     ct.innerHTML = html; ct.hidden = false;
   }

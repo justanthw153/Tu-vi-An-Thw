@@ -93,7 +93,8 @@ kiem("Thái Âm hãm ở Tài Bạch: nói kỷ luật tích lũy", /kỷ luật
 kiem("Thái Dương hãm có Lộc Tồn: nêu điểm đỡ", /Lộc Tồn đi cùng/.test(cungTen(la, "Quan Lộc").manh.join()));
 const dt = cungTen(la, "Điền Trạch");
 kiem("Vũ Khúc Kỵ ở Điền: mua dễ bán khó, giấy tờ", /mua dễ bán khó/.test(dt.than.join()) && /giấy tờ/.test(dt.than.join()));
-kiem("bốn thẻ Tổng quan", TV.tongQuan4(la).length === 4 && TV.tongQuan4(la).every((t) => t.y.length >= 2 && t.goiY));
+kiem("bốn thẻ Tổng quan", TV.tongQuan4(la).length === 4 && TV.tongQuan4(la).every((t) => t.y.length >= 1 && t.y.length <= 3 && t.y.every(Boolean)));
+kiem("tổng hợp cung trả đủ trường dữ liệu", ["tomTat", "nenLam", "canTranh", "chiTiet", "maNguon"].every((k) => k in TV.tongCung(la, 0)));
 let cau = "", thieu = 0, soLa2 = 0;
 for (let y = 1950; y < 2010; y += 7) for (let m = 1; m <= 12; m++) for (const gioiTinh of ["nam", "nu"]) {
   const l = TV.anLaSo({ duong: { y, m, d: 1 + ((y + m) % 28), h: (y + m * 5) % 23 }, gioiTinh });

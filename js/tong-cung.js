@@ -116,48 +116,54 @@ window.TV = window.TV || {};
     var manh = chon(m), than = chon(t, manh);
     if (than.length < 2) than = than.concat(xep(t).filter(function (x) { return than.indexOf(x) < 0 && x.chinh; })).slice(0, 2);
     g = xep(g);
-    return {
+    var ma = [], nguon = TV.LUAN_MENH_DATA && TV.LUAN_MENH_DATA.SAO;
+    if (nguon) ds.forEach(function (s) { var x = nguon[s.ten]; if (x) (x.ketQua || []).concat(x.nenLam || []).forEach(function (u) { String(u[1] || "").split(", ").forEach(function (k) { if (k && ma.indexOf(k) < 0 && ma.length < 10) ma.push(k); }); }); });
+    var ra = {
       ten: c.ten, linhVuc: LINH_VUC[c.ten] || "",
       manh: manh.map(function (x) { return x.chu; }), than: than.map(function (x) { return x.chu; }),
       goiY: goi || (c.ten === "Tật Ách" ? "Giữ nếp ngủ, vận động và khám định kỳ; lá số chỉ là xu hướng." : (g[0] ? g[0].chu : ""))
     };
+    ra.tomTat = ra.manh[0] || ""; ra.canTranh = ra.than[0] || ""; ra.nenLam = ra.goiY;
+    ra.chiTiet = { manh: ra.manh, than: ra.than }; ra.maNguon = ma;
+    return ra;
   }
 
-  // Bốn thẻ Tổng quan cho người mới
-  function tongQuan(la) {
+  // Bốn thẻ cho màn hình đầu: người thế nào, điểm mạnh, điểm mù, trọng tâm năm
+  function tongQuan(la, van) {
     var idx = function (ten) { for (var i = 0; i < 12; i++) if (la.cung[i].ten === ten) return i; return 0; };
-    var iThan = TV.CHI.indexOf(la.than), C = {};
-    var doc = function (ten) { return C[ten] || (C[ten] = tongCung(la, idx(ten))); };
-    var y = function (ten, loai, k) { var v = doc(ten)[loai][k || 0]; return v ? [ten, loai, v] : null; };
-    var hoa = TV.TU_HOA[la.raw.can];
-    // Cung cần để ý nhất ngoài Tật Ách: Kỵ 3 điểm, mỗi sát tinh 1, Tuần/Triệt 1
-    var diem = la.cung.map(function (c) {
-      var d = (c.tuan ? 1 : 0) + (c.triet ? 1 : 0);
-      c.phu.forEach(function (p) { if (SAT[p.ten]) d++; });
-      if (c.sao.concat(c.phu).some(function (s) { return s.ten === hoa[3]; })) d += 3;
-      return { ten: c.ten, d: d };
-    }).filter(function (x) { return x.ten !== "Tật Ách" && x.d > 0; }).sort(function (a, b) { return b.d - a.d; });
-    var than = la.cung[iThan].ten;
-    var the = function (id, ten, ds, nen) { return { id: id, ten: ten, y: ds.filter(Boolean), goiY: nen }; };
-    return [
-      the("tinh", "Tính cách và thế mạnh", [y("Mệnh", "manh"), y("Mệnh", "manh", 1), than !== "Mệnh" ? y(than, "manh") : null, y("Mệnh", "than")], doc("Mệnh").goiY),
-      the("viec", "Sự nghiệp và tiền bạc", [y("Quan Lộc", "manh"), y("Quan Lộc", "than"), y("Tài Bạch", "manh"), y("Tài Bạch", "than")], doc("Tài Bạch").goiY),
-      the("tinhcam", "Tình duyên và gia đạo", [y("Phu Thê", "manh"), y("Phu Thê", "than"), y("Tử Tức", "manh"), y("Phụ Mẫu", "than")], doc("Phu Thê").goiY),
-      the("luuy", "Điều cần lưu ý", [y("Tật Ách", "than")].concat(diem.slice(0, 2).map(function (x) { return y(x.ten, "than"); })), doc(diem[0] ? diem[0].ten : "Tật Ách").goiY)
+    var menh = tongCung(la, idx("Mệnh")), iThan = TV.CHI.indexOf(la.than), than = tongCung(la, iThan);
+    var khac = function (ds) { var ra = []; ds.forEach(function (x) { if (x && ra.indexOf(x) < 0 && ra.length < 3) ra.push(x); }); return ra; };
+    var cuThan = la.cung[iThan].ten;
+    var cauThan = cuThan === "Mệnh" ? menh.manh[1] : than.manh[0];
+    var nguoi = [menh.manh[0] + ".", (cuThan === "Mệnh" ? "Thân đồng cung Mệnh: " : "Càng về sau (Thân cư " + cuThan + "): ") + thuong(cauThan) + ".", "Đi kèm điều cần để ý: " + thuong(menh.than[0]) + "."];
+    var manh = khac([menh.manh[1], tongCung(la, idx("Quan Lộc")).manh[0], tongCung(la, idx("Tài Bạch")).manh[0], menh.manh[0]]);
+    var d = TV.luanTongHop ? TV.luanTongHop(la) : null;
+    var mu = khac((d ? d.deY.map(function (x) { return x[0]; }) : []).concat(menh.than, tongCung(la, idx("Tài Bạch")).than));
+    var the = [
+      { id: "nguoi", ten: "Bạn là người thế nào?", y: nguoi },
+      { id: "manh", ten: "Điểm mạnh nên phát huy", y: manh },
+      { id: "mu", ten: "Điểm mù cần tránh", y: mu }
     ];
+    var kq = TV.luanVan && van ? TV.luanVan(la, van) : null;
+    var nam = [];
+    if (kq && !kq.truocSinh) {
+      var viec = (kq.luuNien && kq.luuNien.anToan && kq.luuNien.anToan[0]) || (kq.daiVan && kq.daiVan.ghi && kq.daiVan.ghi[0]) || (kq.tieuVan.them && kq.tieuVan.them[0]);
+      nam = [kq.tieuVan.cau[0] + (viec ? " " + viec[0] : "")];
+    }
+    the.push({ id: "nam", ten: "Trọng tâm năm " + (kq ? kq.nam : ""), y: nam.length ? nam : ["Chọn năm xem để có phần trọng tâm."] });
+    return the;
   }
 
-  // Khối hiển thị dùng chung cho thẻ cung và bảng chi tiết. Lời lấy từ bảng ở trên, không có dữ liệu người nhập.
+  // Khối hiển thị dùng chung cho bảng chi tiết và ngăn kéo.
   function htmlCung(r) {
     var ds = function (nhan, a, lop) { return a.length ? '<div class="tc-muc ' + lop + '"><h5>' + nhan + "</h5><ul>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>" : ""; };
     return '<div class="tc">' + (r.linhVuc ? '<p class="tc-lv">Cung này nói về ' + r.linhVuc + ".</p>" : "") + ds("Điểm mạnh", r.manh, "tc-m") + ds("Cần thận trọng", r.than, "tc-t") +
       (r.goiY ? '<p class="tc-goi"><b>Gợi ý:</b> ' + r.goiY + "</p>" : "") + "</div>";
   }
-  function htmlTongQuan(la) {
-    return tongQuan(la).map(function (the) {
-      return '<section class="khoi tc-the"><h3>' + the.ten + "</h3><ul>" + the.y.map(function (x) {
-        return '<li class="' + (x[1] === "manh" ? "tc-m" : "tc-t") + '"><b>' + x[0] + "</b> " + x[2] + "</li>";
-      }).join("") + "</ul>" + (the.goiY ? '<p class="tc-goi"><b>Nên:</b> ' + the.goiY + "</p>" : "") + "</section>";
+  function htmlTongQuan(la, van) {
+    return tongQuan(la, van).map(function (the) {
+      var li = the.y.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      return '<section class="khoi tc-the tc-' + the.id + '"><h3>' + the.ten + "</h3><ul>" + li + "</ul></section>";
     }).join("");
   }
 
