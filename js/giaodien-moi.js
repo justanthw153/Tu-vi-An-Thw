@@ -372,6 +372,25 @@
     return (luu.length ? '<p class="nam-luu"><b>Sao lưu đáng chú ý:</b> ' + esc(luu.join("; ")) + ".</p>" : "") +
       (viec.length ? '<div class="nam-viec"><b>Việc nên ưu tiên hoặc phòng tránh trong năm</b><ol>' + viec.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" : "");
   }
+  // Bấm một thẻ đại vận: hiện phần luận của đúng chặng đó ngay dưới dải thẻ.
+  var dvChon = null;
+  function veChiTietDaiVan() {
+    var o = $("dv-chi-tiet"), tt = G().trangThai, l = tt.la;
+    Array.prototype.forEach.call(document.querySelectorAll(".dv-nut"), function (b) {
+      b.setAttribute("aria-expanded", String(+b.getAttribute("data-dai-van") === dvChon));
+    });
+    if (dvChon === null) { o.hidden = true; o.innerHTML = ""; return; }
+    var c = l.cung[dvChon], nam = l.amLich.y + c.daiVan - 1;
+    var kq = TV.luanVan(l, TV.anVan(l.raw, nam)), d = kq && kq.daiVan;
+    if (!d) { o.hidden = true; return; }
+    o.innerHTML = '<div class="ct"><div class="ct-dau"><div><h3>' + esc("Đại vận tại cung " + d.ten) + "</h3><p>" +
+      esc(d.tuTuoi + " đến " + d.denTuoi + " tuổi · " + d.tuNam + " đến " + d.denNam + " · " + d.chi) + "</p></div>" +
+      '<button type="button" class="nut-xem" data-dv-laso="' + dvChon + '">Xem cung trên lá số</button></div>' +
+      theYNghia("Ý nghĩa chặng vận 10 năm", danhSachText(d.dong)) +
+      theYNghia("Điều cần ghi nhớ", danhSachText(d.ghi)) + theYNghia("Điểm tựa", danhSachText(d.tua)) +
+      '<div class="lql-khoi">' + nhHan(dvChon, "dv") + "</div></div>";
+    o.hidden = false;
+  }
   function veTab2() {
     var tt = G().trangThai, l = tt.la, v = tt.van, namAm = l.amLich.y, CHI = G().CHI;
     var thu = []; for (var k = 0; k < 12; k++) thu.push(k);
@@ -397,6 +416,7 @@
         '<p class="nam-cau">' + esc(tv.cau[0]) + (ln ? " " + esc(ln.ketQua[0]) : "") + "</p>" + trongTamNam(kq, v, l) + "</div>";
     }
     var nc = tt.nangCao;
+    veChiTietDaiVan();
     $("dong-thoi-gian").parentNode.hidden = !nc; $("vh-lql").hidden = !nc; $("vh-day").hidden = !nc;
     $("vh-lql").innerHTML = nc && TV.lqlSucKhoeVan ? '<section class="khoi lql-khoi">' + lqlSucKhoeHtml(TV.lqlSucKhoeVan(), "Luận về hạn nặng và sức khỏe theo bài giảng") + "</section>" : "";
     canGiuaVanHienTai();
@@ -418,6 +438,7 @@
       '<a href="#sec-luan" data-tab="0">Đọc nhanh</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
   }
   function sauVe(moi) {
+    if (moi) dvChon = null;
     var tt = G().trangThai;
     if (!tt.la) return;
     hienLaSo(); veMucLucNgang();
@@ -582,13 +603,20 @@
     });
     // Mục lục (dọc và ngang)
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-tab], [data-den-cung], [data-xem-cung], [data-chon-cung], [data-dai-van], [data-them], a[href^='#luan-']") : null;
+      var t = e.target.closest ? e.target.closest("[data-tab], [data-den-cung], [data-xem-cung], [data-chon-cung], [data-dai-van], [data-dv-laso], [data-them], a[href^='#luan-']") : null;
       if (!t) return;
       var inTabBar = t.closest(".tab-bar");
       if (t.hasAttribute("data-den-cung")) { denTheCung(t.getAttribute("data-den-cung")); return; }
       if (t.hasAttribute("data-xem-cung")) { moCung(t.getAttribute("data-xem-cung")); return; }
       if (t.hasAttribute("data-chon-cung")) { G().chonCung(+t.getAttribute("data-chon-cung")); return; }
-      if (t.hasAttribute("data-dai-van")) { G().chonCung(+t.getAttribute("data-dai-van")); return; }
+      if (t.hasAttribute("data-dai-van")) {
+        var chon = +t.getAttribute("data-dai-van");
+        dvChon = dvChon === chon ? null : chon;
+        G().chonCung(chon); veChiTietDaiVan();
+        if (dvChon !== null) $("dv-chi-tiet").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      if (t.hasAttribute("data-dv-laso")) { G().chonCung(+t.getAttribute("data-dv-laso")); $("sec-laso").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
       if (t.hasAttribute("data-them")) { t.parentNode.classList.toggle("mo"); t.textContent = t.parentNode.classList.contains("mo") ? "Thu gọn" : "Xem thêm"; return; }
       if (t.matches("a[href^='#luan-']")) { e.preventDefault(); moMuc(t.getAttribute("href").slice(1)); return; }
       if (t.hasAttribute("data-tab") && !inTabBar) { e.preventDefault(); datTab(+t.getAttribute("data-tab")); $("sec-luan").scrollIntoView({ behavior: "smooth", block: "start" }); }

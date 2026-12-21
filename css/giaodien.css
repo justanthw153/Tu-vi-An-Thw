@@ -588,3 +588,5 @@ div.lql h5{margin:.6rem 0 .2rem;font-size:13.5px;font-weight:700}
 .tc-ma{margin-top:.4rem;font-size:11.5px;color:var(--chu-3)}
 @media (max-width:480px){.tab-phu{display:none}}
 @media print { .luoi-khung { overflow: visible; } .luoi.day { min-width: 0; } }
+.dv-nut[aria-expanded="true"] { border-color: var(--son); box-shadow: 0 0 0 2px var(--son); opacity: 1; }
+.dv-chi-tiet { margin: 4px 0 8px; padding: 12px; border-top: 1px solid var(--ke); }
