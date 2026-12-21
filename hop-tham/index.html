@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hợp Tham Tử Vi – Bát Tự | Mệnh Lý An Thư</title>
+<meta name="description" content="Đặt lá số Tử Vi và Bát Tự cạnh nhau theo quy trình 5 bước: chuẩn hóa dữ liệu, khung chiến lược, sa bàn chiến thuật, bảy phương diện bản mệnh và trục vận hạn.">
+<link rel="stylesheet" href="hoptham.css?v=1">
+</head>
+<body>
+<header></header>
+<main class="ht-main">
+  <form id="ht-form" class="ht-form" autocomplete="off">
+    <h1>Hợp tham Tử Vi và Bát Tự</h1>
+    <p class="ht-mota">Nhập một lần, app lập cả hai lá số và đặt cạnh nhau. Những chỗ hai môn khác nhau được giữ nguyên và ghi rõ, không ép về một kết luận. Nội dung chỉ là luận để tham khảo, thực tế quan trọng hơn.</p>
+    <div class="ht-luoi">
+      <label>Tên (tùy chọn)<input id="f-ten" type="text" maxlength="40"></label>
+      <label>Ngày<input id="f-d" type="number" min="1" max="31" required></label>
+      <label>Tháng<input id="f-m" type="number" min="1" max="12" required></label>
+      <label>Năm dương lịch<input id="f-y" type="number" min="1900" max="2100" required></label>
+      <label>Giờ (0 đến 23)<input id="f-h" type="number" min="0" max="23"></label>
+      <label>Phút<input id="f-mi" type="number" min="0" max="59" value="0"></label>
+      <label>Giới tính<select id="f-g"><option value="nu">Nữ</option><option value="nam">Nam</option></select></label>
+      <label>Nơi sinh (để tính giờ mặt trời thực)<select id="f-kd">
+        <option value="105.85">Hà Nội (105.85°)</option><option value="107.6">Huế (107.6°)</option><option value="108.2">Đà Nẵng (108.2°)</option><option value="106.7" selected>TP. Hồ Chí Minh (106.7°)</option><option value="105.78">Cần Thơ (105.78°)</option><option value="109.2">Quy Nhơn (109.2°)</option><option value="105.7">Vinh (105.7°)</option>
+      </select></label>
+      <label class="ht-chon"><input id="f-kg" type="checkbox"> Không rõ giờ sinh (chỉ luận Bát Tự ba trụ)</label>
+      <label>Cách xác định Dụng Thần<select id="f-tp"><option value="tb">Tử Bình: phù ức, điều hầu</option><option value="thay">Theo bài giảng: thừa, thiếu</option></select></label>
+    </div>
+    <button type="submit" class="ht-nut">Lập lá số và hợp tham</button>
+    <p id="ht-loi" class="ht-loi" role="alert"></p>
+  </form>
+  <nav id="ht-muc" class="ht-muc" hidden></nav>
+  <div id="ht-kq"></div>
+</main>
+<footer class="ht-chan">Mệnh Lý An Thư · Nội dung chỉ để tham khảo, không thay cho tư vấn y khoa, pháp lý hay tài chính.</footer>
+<script src="../shared/nav.js"></script>
+<script src="../battu/js/lich.js"></script>
+<script src="../battu/js/coso.js"></script>
+<script src="../battu/js/thansat.js"></script>
+<script src="../battu/js/trithuc.js"></script>
+<script src="../battu/js/laso.js"></script>
+<script src="../battu/js/luangiai.js"></script>
+<script src="../battu/js/hophon.js"></script>
+<script src="../battu/js/coban.js"></script>
+<script src="../js/lich.js"></script>
+<script src="../js/phutinh.js"></script>
+<script src="../js/hanh-sao.js"></script>
+<script src="../js/ansao.js"></script>
+<script src="../js/vanhan.js"></script>
+<script src="../js/bocuc.js"></script>
+<script src="../js/luan-menh.js"></script>
+<script src="../js/luan-than.js"></script>
+<script src="../js/luan-tat.js"></script>
+<script src="../js/luan-quan.js"></script>
+<script src="../js/luan-tai.js"></script>
+<script src="../js/luan-phu.js"></script>
+<script src="../js/luan-cung.js"></script>
+<script src="../js/luan-hoa.js"></script>
+<script src="../js/luan-tonghop.js"></script>
+<script src="../js/luan-van.js"></script>
+<script src="../js/luan-lql.js"></script>
+<script src="hoptham.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

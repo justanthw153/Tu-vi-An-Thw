@@ -67,11 +67,51 @@
     return '<details class="lql-sk"><summary>' + esc(tieuDe) + " <small>" + ds.length + ' mục · bấm để xem</small></summary><p class="lql-canh">' + esc(CANH_BAO_SK) + "</p>" + lqlHtml(ds, 0) + "</details>";
   }
   function skCung(i) { var tt = G().trangThai; return tt.nangCao && TV.lqlSucKhoe ? '<section class="lql-khoi">' + lqlSucKhoeHtml(TV.lqlSucKhoe(tt.la, i), "Luận về sức khỏe theo các sao trong cung này") + "</section>" : ""; }
+  /* ---------- Ngoại hình, bộ cách, sức khỏe, biểu hiện hạn (js/luan-nhhx.js) ---------- */
+  var CANH_BAO_LUAN = "Đây là luận theo bài giảng để bạn đối chiếu, không phải sự thật đã định. Lá số cho xu hướng; gen, môi trường, lối sống và lựa chọn của bạn quan trọng hơn.";
+  function nhDoi(ds, toiDa) {
+    var thay = {}, ra = [];
+    ds.forEach(function (e) { var k = e.t + "|" + e.y[0]; if (!thay[k] && ra.length < (toiDa || 99)) { thay[k] = 1; ra.push({ t: e.t, y: e.y, k: e.u, l: e.l === "trung" ? "" : e.l }); } });
+    return ra;
+  }
+  function nhGap(tieuDe, ds, canh, toiDa) {
+    var x = nhDoi(ds, toiDa);
+    if (!x.length) return "";
+    return '<details class="lql-sk"><summary>' + esc(tieuDe) + " <small>" + x.length + ' mục · bấm để xem</small></summary><p class="lql-canh">' + esc(canh) + "</p>" + lqlHtml(x, 0) + "</details>";
+  }
+  var LOP_HAN = { dv: "đại vận", tv: "tiểu vận", ln: "lưu niên", tt: "Lưu Thái Tuế" };
+  function nhHan(i, lop) {
+    if (!TV.nhHanXau) return "";
+    var tt = G().trangThai;
+    return nhGap("Biểu hiện khi " + LOP_HAN[lop] + " đi qua cung này và cách giữ mình", TV.nhHanXau(tt.la, i, lop, tt.nangCao), CANH_BAO_LUAN + " Gặp hạn không có nghĩa việc xấu chắc chắn xảy ra.", 12);
+  }
+  function nhCungKhoi(i) {
+    if (!TV.nhSucKhoe) return "";
+    var tt = G().trangThai, han = [];
+    ["dv", "tv", "ln", "tt"].forEach(function (l) { han = han.concat(TV.nhHanXau(tt.la, i, l, tt.nangCao)); });
+    var h = nhGap("Sức khỏe cần chú ý theo sao trong cung này", TV.nhSucKhoe(tt.la, i, tt.nangCao), CANH_BAO_SK, 12) +
+      nhGap("Khi vận hạn đi qua cung này: biểu hiện và cách giữ mình", han, CANH_BAO_LUAN, 14);
+    return h ? '<section class="lql-khoi">' + h + "</section>" : "";
+  }
+  function nhTongQuan() {
+    if (!TV.nhNgoaiHinh) return "";
+    var tt = G().trangThai, la = tt.la, h = "", tat = -1, menh = -1;
+    la.cung.forEach(function (c, i) { if (c.ten === "Tật Ách") tat = i; if (c.ten === "Mệnh") menh = i; });
+    var khung = function (bt, ti, ghi, noi) { return '<section class="khoi md:col-span-2 lql-khoi"><h3><span class="bieu-tuong">' + IC[bt] + "</span>" + esc(ti) + "</h3>" + (ghi ? '<p class="lql-canh">' + esc(ghi) + "</p>" : "") + noi + "</section>"; };
+    var nh = nhDoi(TV.nhNgoaiHinh(la, tt.nangCao).map(function (x) { return x.e; }), 14);
+    if (nh.length) h += khung("nguoi", "Đối chiếu ngoại hình, thần thái", "Đọc từng nét theo sao ở Mệnh, Thân rồi tự đánh dấu đúng hay chưa đúng. Nhiều nét lệch thì nên kiểm tra lại giờ sinh. " + CANH_BAO_LUAN, lqlHtml(nh, 3));
+    var bc = nhDoi(TV.nhBoCach(la, tt.nangCao), 14);
+    if (bc.length) h += khung("saoLon", "Đặc trưng các bộ cách trong lá số", "", lqlHtml(bc, 2));
+    var sk = TV.nhSucKhoe(la, menh, tt.nangCao).concat(tat >= 0 ? TV.nhSucKhoe(la, tat, tt.nangCao) : []);
+    var skh = nhGap("Sức khỏe cần chú ý (cung Mệnh và Tật Ách)", sk, CANH_BAO_SK, 14);
+    if (skh) h += khung("la", "Sức khỏe", "", skh);
+    return h;
+  }
   function lqlKhoiCung(i) {
     if (!TV.lqlCung || i < 0) return "";
     var tt = G().trangThai, ds = TV.lqlCung(tt.la, i, tt.nangCao);
-    if (!ds.length) return skCung(i);
-    return '<section class="lql-khoi"><h3>Ý bổ sung theo sao trong cung này <small>' + ds.length + " mục</small></h3>" + lqlHtml(ds, 2) + "</section>" + skCung(i);
+    if (!ds.length) return skCung(i) + nhCungKhoi(i);
+    return '<section class="lql-khoi"><h3>Ý bổ sung theo sao trong cung này <small>' + ds.length + " mục</small></h3>" + lqlHtml(ds, 2) + "</section>" + skCung(i) + nhCungKhoi(i);
   }
 
   /* ---------- Bấm trên lá số: ý nghĩa hiện ngay ở khung bên phải ---------- */
@@ -101,16 +141,16 @@
         var d = kq.daiVan;
         h = dau("Đại vận tại cung " + d.ten, d.tuTuoi + " đến " + d.denTuoi + " tuổi · " + d.tuNam + " đến " + d.denNam + " · " + d.chi) +
           theYNghia("Ý nghĩa chặng vận 10 năm", danhSachText(d.dong, 6)) +
-          theYNghia("Điều cần ghi nhớ", danhSachText(d.ghi)) + theYNghia("Điểm tựa", danhSachText(d.tua)) + "</div>";
+          theYNghia("Điều cần ghi nhớ", danhSachText(d.ghi)) + theYNghia("Điểm tựa", danhSachText(d.tua)) + '<div class="lql-khoi">' + nhHan(i, "dv") + "</div></div>";
       } else if (gt === "tv") {
         var v2 = kq.tieuVan;
         h = dau("Tiểu vận tại cung " + v2.ten, "Năm " + kq.nam + " · " + v2.chi + (v2.sao.length ? " · " + v2.sao.join(", ") : "")) +
-          theYNghia("Năm này xoay quanh", danhSachText([v2.cau])) + theYNghia("Thêm một lớp ý", danhSachText(v2.them)) + "</div>";
+          theYNghia("Năm này xoay quanh", danhSachText([v2.cau])) + theYNghia("Thêm một lớp ý", danhSachText(v2.them)) + '<div class="lql-khoi">' + nhHan(i, "tv") + "</div></div>";
       } else {
         var l2 = kq.luuNien;
         h = dau("Lưu niên tại cung " + l2.ten, "Năm " + kq.nam + " · " + l2.chi) +
           theYNghia("Kết quả của năm", danhSachText([l2.ketQua])) + theYNghia("Bối cảnh", danhSachText(l2.boiCanh)) +
-          theYNghia("Lưu ý trong năm", danhSachText(l2.dong)) + theYNghia("Điểm tựa", danhSachText(l2.tua)) + theYNghia("An toàn", danhSachText(l2.anToan)) + "</div>";
+          theYNghia("Lưu ý trong năm", danhSachText(l2.dong)) + theYNghia("Điểm tựa", danhSachText(l2.tua)) + theYNghia("An toàn", danhSachText(l2.anToan)) + '<div class="lql-khoi">' + nhHan(i, "ln") + nhHan(i, "tt") + "</div></div>";
       }
     } else {
       var s = c.sao.concat(c.phu).filter(function (x) { return x.ten === gt; })[0] || { ten: gt, doSang: "" };
@@ -256,6 +296,7 @@
       if (ln.length) h += '<section class="khoi md:col-span-2 lql-noibat"><h3><span class="bieu-tuong">' + IC.sao + "</span>Điểm đáng chú ý trong lá số của bạn</h3><ul>" +
         ln.map(function (x) { return '<li><button type="button" class="lql-lien" data-xem-cung="' + esc(x.cung) + '">' + esc(x.cung) + "</button> " + esc(x.e.t) + "</li>"; }).join("") + "</ul></section>";
     }
+    h += nhTongQuan();
     h += khoi("Điểm sáng tính cách", "sao", "", (b.ten ? [b.manh] : []).concat(g.loi, d.diemTua));
     h += khoi("Thử thách nội tâm", "nui", "son", (b.ten ? [b.vuong] : []).concat(d.deY));
     h += khoi("Luận giải bộ sao chính" + (b.ten ? " · " + b.ten : ""), "saoLon", "xanh", b.ten ? [b.la, b.manh, b.nen, b.mau, d.phaCach] : [b.la], true);
