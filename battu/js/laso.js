@@ -240,8 +240,10 @@
     }
     var anH = mod(dh - 1, 5), sinhT = mod(T - 1, 5);
     var benTa = (T === dh || T === anH); // hành thừa thuộc phe Nhật chủ (Tỷ Kiếp/Ấn) hay phe tiêu hao (Thực Thương/Tài/Quan Sát)
-    var thuaRo = pct0[T] >= 30 && (pct0[T] - pct0[xep[1]] >= 8); // “quá ư thừa mứa” – vượt hẳn các hành khác
-    if (!tuBinh && !cachDac && pct0[T] >= 30 && (thuaRo || dung === T || hy === T)) {
+    // Xét ngưỡng thừa mứa không tính chính Nhật chủ: bản thân Nhật chủ không phải phần “thừa” để thành kỵ thần.
+    var pT = T === dh ? nhom[0] : pct0[T];
+    var thuaRo = pT >= 30 && (pT - pct0[xep[1]] >= 8); // “quá ư thừa mứa” – vượt hẳn các hành khác
+    if (!tuBinh && !cachDac && pT >= 30 && (thuaRo || dung === T || hy === T)) {
       var tiet = mod(T + 1, 5), che = mod(T - 2, 5);
       // Chấm điểm theo 5 ví dụ của thầy (buổi 19, 24):
       //  + tiết (thông quan) được ưu tiên: Mộc nhiều Thổ ít → Hỏa; Thủy nhiều (Superman) → Mộc; Hỏa nhiều thiếu Kim → Thổ; Thủy (Ấn) nhiều → Mộc
@@ -267,7 +269,7 @@
       // Kỵ thần (buổi 24): hành thừa mứa; thêm hành sinh ra nó nếu đó không phải Nhật chủ/Ấn đang cần
       ky = [T];
       if (sinhT !== dung && sinhT !== hy && (benTa || (sinhT !== dh && sinhT !== anH))) ky.push(sinhT);
-      lyDo = cs.HANH[T] + ' là hành thừa nhất (' + pct0[T].toFixed(0) + '%) nên theo tiêu chuẩn thừa – thiếu của thầy, ' + cs.HANH[T] + ' là kỵ thần; dùng ' + cs.HANH[dung] + ' để ' + (dung === tiet ? 'hao bớt (tiết – thông quan)' : 'chế ngự') + ' ' + cs.HANH[T] + (mod(dung + 1, 5) === W ? ' và sinh cho ' + cs.HANH[W] + ' đang thiếu' : '') + (!benTa && (dung === dh || dung === anH) ? ', đồng thời nuôi Nhật chủ' : '') + ', ' + cs.HANH[hy] + ' làm hỷ.';
+      lyDo = cs.HANH[T] + ' là hành thừa nhất (' + pT.toFixed(0) + '%) nên theo tiêu chuẩn thừa – thiếu của thầy, ' + cs.HANH[T] + ' là kỵ thần; dùng ' + cs.HANH[dung] + ' để ' + (dung === tiet ? 'hao bớt (tiết – thông quan)' : 'chế ngự') + ' ' + cs.HANH[T] + (mod(dung + 1, 5) === W ? ' và sinh cho ' + cs.HANH[W] + ' đang thiếu' : '') + (!benTa && (dung === dh || dung === anH) ? ', đồng thời nuôi Nhật chủ' : '') + ', ' + cs.HANH[hy] + ' làm hỷ.';
     }
     // Tiêu chuẩn 1 của bài giảng (buổi 16, 19, 24): chọn theo tháng sinh – hành tiết chế sự chèn ép của mùa sinh lên Nhật chủ
     // (ví dụ của thầy: Canh/Tân sinh tháng Ngọ, Hỏa quá vượng khắc Kim → Nhâm/Quý Thủy là hỷ thần). Thêm điều hậu đông lạnh / hạ nóng.

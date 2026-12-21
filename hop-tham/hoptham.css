@@ -42,3 +42,9 @@ li{margin:3px 0}
 @media(max-width:720px){.ht-hai{grid-template-columns:1fr}.ht-luoi{grid-template-columns:1fr 1fr}.ht-luoi label:first-child{grid-column:1/-1}}
 
 @media print{.ht-form,.ht-muc,.ht-chan,.ht-nam{display:none!important}body{background:#fff}.ht-the,table{break-inside:avoid}.ht-hai{grid-template-columns:1fr}.ht-bang{display:table;overflow:visible;font-size:.8rem}.ht-buoc{break-inside:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.ht-luu-y{margin:0 0 12px;font-size:12.5px;opacity:.8}
+.ht-cc>summary,.ht-cancu>summary{cursor:pointer;font-weight:600;padding:6px 0}
+.ht-cancu{margin-top:16px}
+.ht-nhan.vua{background:#f6e7b8;color:#6b4e00}
+.ht-nhan.xau{background:#f3d0ca;color:#8a1f12}
+@media print{.ht-cc>summary,.ht-cancu>summary{display:none}}

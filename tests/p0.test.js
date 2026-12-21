@@ -40,7 +40,7 @@ const tb = BT.ls.lapLaSo(mauBT).dungThan;
 kiem("Bát Tự: dụng Kim, hỉ Thủy", tb.phep === "tb" && tb.dung === 3 && tb.hy === 4);
 kiem("Bát Tự: kỵ Thổ, Mộc, Hỏa", [...tb.ky].sort().join() === "0,1,2");
 kiem("Bát Tự: vẫn chọn được thừa, thiếu", BT.ls.lapLaSo({ ...mauBT, phep: "thay" }).dungThan.phep === "thay");
-kiem("Hợp Tham vẫn giữ riêng cách thừa, thiếu", BT.cs.HANH[r.cach.thay.dung[0]] === "Thổ");
+kiem("thừa, thiếu không tính Nhật chủ vào ngưỡng thừa mứa", r.cach.thay.dung[0] === 3 && /bỏ Nhật chủ ra/i.test(r.html));
 let lech = 0, soLa = 0;
 for (let y = 1960; y < 2010; y += 3) for (let m = 1; m <= 12; m += 2) {
   const ls = BT.ls.lapLaSo({ ...mauBT, y, m }), a = ls.dungThan, b = HT.truongPhuUc(ls);
