@@ -2,6 +2,12 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); }, KEY = "ml.hoptham.tp", cur = null;
   var MUC = [["b4", "Tóm tắt hợp tham"], ["b5", "Vận hạn"], ["ht-cancu", "Căn cứ tính toán"]];
+  if (!window.HT || !window.MLStore) {
+    $("ht-loi").textContent = "Không tải đủ mã của trang. Hãy tải lại trang.";
+    $("ht-form").addEventListener("submit", function (e) { e.preventDefault(); });
+    return;
+  }
+  var KHONG_LUU = "Trình duyệt không cho lưu: lá số và cách chọn Dụng Thần sẽ không được nhớ.";
   function doc() {
     var kg = $("f-kg").checked;
     return { ten: $("f-ten").value.trim(), d: +$("f-d").value, m: +$("f-m").value, y: +$("f-y").value, h: kg ? 12 : +($("f-h").value || 0), mi: kg ? 0 : +($("f-mi").value || 0),
@@ -9,7 +15,7 @@
   }
   function luu(i) {
     MLStore.datDang({ ten: i.ten, y: i.y, m: i.m, d: i.d, h: i.h, mi: i.mi, cx: !i.khongGio, gioi: i.gioi, kd: i.kinhDo, kg: i.khongGio, lich: "duong", am: null });
-    try { localStorage.setItem(KEY, i.tp); } catch (e) {}
+    try { localStorage.setItem(KEY, i.tp); } catch (e) { $("ht-loi").textContent = KHONG_LUU; if (window.console) console.warn(KHONG_LUU, e); }
   }
   function dien(x) {
     $("f-ten").value = x.ten || ""; $("f-d").value = x.d; $("f-m").value = x.m; $("f-y").value = x.y; $("f-h").value = x.kg ? "" : x.h; $("f-mi").value = x.kg ? 0 : x.mi;
@@ -23,13 +29,15 @@
     }).join("");
   }
   function nap() {
-    var tp = null; try { tp = localStorage.getItem(KEY); } catch (e) {}
+    var tp = null; try { tp = localStorage.getItem(KEY); } catch (e) { $("ht-loi").textContent = KHONG_LUU; if (window.console) console.warn(KHONG_LUU, e); }
     if (tp === "tb" || tp === "thay") $("f-tp").value = tp;
     veDs();
     var x = MLStore.moDau();
     if (x) { dien(x); $("ht-form").requestSubmit(); }
   }
   function hopLe(i) {
+    if (i.y && !(i.y >= 1900 && i.y <= 2100)) return "Năm sinh cần nằm trong khoảng 1900 đến 2100.";
+    if (!(i.kinhDo >= -180 && i.kinhDo <= 180)) return "Kinh độ nơi sinh cần nằm trong khoảng -180 đến 180.";
     var dt = new Date(Date.UTC(i.y, i.m - 1, i.d));
     if (!i.d || !i.m || !i.y || dt.getUTCMonth() !== i.m - 1 || dt.getUTCDate() !== i.d) return "Ngày tháng năm chưa hợp lệ.";
     if (!i.khongGio && ($("f-h").value === "" || i.h < 0 || i.h > 23)) return "Hãy nhập giờ sinh (0 đến 23) hoặc chọn không rõ giờ sinh.";
@@ -46,7 +54,7 @@
     var cc = mc.querySelector('[href="#ht-cancu"]'); cc.onclick = function () { $("ht-cancu").open = true; };
     var ni = $("ht-nam");
     if (ni) {
-      var doi = function (v) { v = Math.max(+ni.min, Math.min(2100, v)); ni.value = v; ve2(v); };
+      var doi = function (v) { var min = +ni.min || 1900; v = Math.max(min, Math.min(2100, v || min)); ni.value = v; ve2(v); };
       ni.addEventListener("change", function () { doi(+ni.value); });
       Array.prototype.forEach.call(document.querySelectorAll("[data-nam]"), function (b) { b.addEventListener("click", function () { doi(+ni.value + +b.getAttribute("data-nam")); }); });
     }
