@@ -95,6 +95,13 @@ const dt = cungTen(la, "Điền Trạch");
 kiem("Vũ Khúc Kỵ ở Điền: mua dễ bán khó, giấy tờ", /mua dễ bán khó/.test(dt.than.join()) && /giấy tờ/.test(dt.than.join()));
 kiem("bốn thẻ Tổng quan", TV.tongQuan4(la).length === 4 && TV.tongQuan4(la).every((t) => t.y.length >= 1 && t.y.length <= 3 && t.y.every(Boolean)));
 kiem("tổng hợp cung trả đủ trường dữ liệu", ["tomTat", "nenLam", "canTranh", "chiTiet", "maNguon"].every((k) => k in TV.tongCung(la, 0)));
+{
+  const l = TV.anLaSo({ duong: { y: 2002, m: 5, d: 12, h: 12 }, gioiTinh: "nu" }), n = l.cung.findIndex((c) => c.ten === "Nô Bộc");
+  const r = TV.tongCung(l, n);
+  kiem("Nô Bộc Mộc Dục có Thiên Riêu hãm: nêu sức hút và nguy cơ quấy rối", r.maNguon[0] === "QS-01" && /quấy rối/.test(r.canTranh));
+  const tre = TV.anLaSo({ duong: { y: new Date().getFullYear() - 10, m: 5, d: 12, h: 12 }, gioiTinh: "nu" });
+  kiem("lá số trẻ em không có lời về thể xác", tre.cung.every((_, i) => !/thể xác|gạ gẫm/.test(JSON.stringify(TV.tongCung(tre, i)))));
+}
 let cau = "", thieu = 0, soLa2 = 0;
 for (let y = 1950; y < 2010; y += 7) for (let m = 1; m <= 12; m++) for (const gioiTinh of ["nam", "nu"]) {
   const l = TV.anLaSo({ duong: { y, m, d: 1 + ((y + m) % 28), h: (y + m * 5) % 23 }, gioiTinh });

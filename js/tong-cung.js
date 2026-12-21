@@ -46,6 +46,16 @@ window.TV = window.TV || {};
   function thuong(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function xep(ds) { return ds.sort(function (a, b) { return b.w - a.w; }); }
 
+  var NB = {
+    manh: "Ra ngoài bạn rất có sức hút về ngoại hình, thể xác đối với người khác giới",
+    than: "Trong môi trường làm việc dễ bị để ý vì thân thể, dễ bị gạ gẫm, quấy rối",
+    goiY: "Từ chối dứt khoát ngay từ đầu, tránh ở riêng với người có ý đồ, giữ lại bằng chứng và báo cho người tin cậy. Lỗi thuộc về người gạ gẫm."
+  };
+  function sucHutNoBoc(la, c) {
+    if (c.ten !== "Nô Bộc" || c.truongSinh !== "Mộc Dục" || new Date().getFullYear() - la.amLich.y < 19) return false;
+    return c.phu.some(function (p) { return p.ten === "Thiên Riêu" && p.doSang === "H"; });
+  }
+
   function tongCung(la, i) {
     var c = la.cung[i], m = [], t = [], g = [];
     var them = function (kho, w, cd, chu, chinh) { kho.push({ w: w, cd: cd, chu: chu, chinh: !!chinh }); };
@@ -123,6 +133,13 @@ window.TV = window.TV || {};
       manh: manh.map(function (x) { return x.chu; }), than: than.map(function (x) { return x.chu; }),
       goiY: goi || (c.ten === "Tật Ách" ? "Giữ nếp ngủ, vận động và khám định kỳ; lá số chỉ là xu hướng." : (g[0] ? g[0].chu : ""))
     };
+    // QS-01: quan sát do người dùng app đối chiếu trên lá số thật, chưa có trong bài giảng.
+    // Chỉ hiện cho lá số người trưởng thành (chênh năm sinh từ 19 trở lên).
+    if (sucHutNoBoc(la, c)) {
+      ra.manh = [NB.manh].concat(ra.manh).slice(0, 2);
+      ra.than = [NB.than].concat(ra.than).slice(0, 2);
+      ra.goiY = NB.goiY; ma.unshift("QS-01");
+    }
     ra.tomTat = ra.manh[0] || ""; ra.canTranh = ra.than[0] || ""; ra.nenLam = ra.goiY;
     ra.chiTiet = { manh: ra.manh, than: ra.than }; ra.maNguon = ma;
     return ra;
@@ -138,7 +155,8 @@ window.TV = window.TV || {};
     var nguoi = [menh.manh[0] + ".", (cuThan === "Mệnh" ? "Thân đồng cung Mệnh: " : "Càng về sau (Thân cư " + cuThan + "): ") + thuong(cauThan) + ".", "Đi kèm điều cần để ý: " + thuong(menh.than[0]) + "."];
     var manh = khac([menh.manh[1], tongCung(la, idx("Quan Lộc")).manh[0], tongCung(la, idx("Tài Bạch")).manh[0], menh.manh[0]]);
     var d = TV.luanTongHop ? TV.luanTongHop(la) : null;
-    var mu = khac((d ? d.deY.map(function (x) { return x[0]; }) : []).concat(menh.than, tongCung(la, idx("Tài Bạch")).than));
+    var noBoc = la.cung[idx("Nô Bộc")];
+    var mu = khac((sucHutNoBoc(la, noBoc) ? [NB.than] : []).concat(d ? d.deY.map(function (x) { return x[0]; }) : []).concat(menh.than, tongCung(la, idx("Tài Bạch")).than));
     var the = [
       { id: "nguoi", ten: "Bạn là người thế nào?", y: nguoi },
       { id: "manh", ten: "Điểm mạnh nên phát huy", y: manh },
