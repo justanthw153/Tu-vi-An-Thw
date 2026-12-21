@@ -674,6 +674,8 @@
       ten: $("ten").value, lich: docLich(), ngay: $("ngay").value, thang: $("thang").value, nam: $("nam").value,
       nhuan: $("nhuan").checked, gio: $("gio").value, gioi: docGioi(), gioChinh: $("gio-chinh").value, kinhDo: $("kinh-do").value
     }));
+    MLStore.datDang(MLStore.tuTuVi({ ten: trangThai.ten, lich: docLich(), ngay: $("ngay").value, thang: $("thang").value, nam: $("nam").value,
+      nhuan: $("nhuan").checked, gio: $("gio").value, gioi: docGioi(), gioChinh: $("gio-chinh").value, kinhDo: $("kinh-do").value }));
   }
 
   function datCheDo(nc, ve) {

@@ -498,10 +498,10 @@
   }
 
   /* ---------- Lá số đã lưu (localStorage, chỉ trên máy này) ---------- */
-  var KHOA_DS = "tuvi.dsla", TOI_DA = 30, hienTai = null;
+  var TOI_DA = 50, hienTai = null;
   var GIO_TEN = { "0": "Tý sớm", "1": "Sửu", "3": "Dần", "5": "Mão", "7": "Thìn", "9": "Tỵ", "11": "Ngọ", "13": "Mùi", "15": "Thân", "17": "Dậu", "19": "Tuất", "21": "Hợi", "23": "Tý muộn" };
-  function docDs() { try { var a = JSON.parse(localStorage.getItem(KHOA_DS) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function ghiDs(a) { try { localStorage.setItem(KHOA_DS, JSON.stringify(a.slice(0, TOI_DA))); return true; } catch (e) { return false; } }
+  function docDs() { return MLStore.ds().map(MLStore.sangTuVi); }
+  function ghiDs(a) { return MLStore.ghi(a.slice(0, TOI_DA).map(MLStore.tuTuVi)); }
   function docForm() {
     var v = function (n) { var r = document.querySelector("input[name=" + n + "]:checked"); return r ? r.value : ""; };
     return { ten: $("ten").value.trim(), lich: v("lich"), ngay: $("ngay").value, thang: $("thang").value, nam: $("nam").value, nhuan: $("nhuan").checked, gio: $("gio").value, gioi: v("gioi"), gioChinh: $("gio-chinh").value, kinhDo: $("kinh-do").value };
@@ -543,7 +543,9 @@
   }
   function moLaDaLuu(id) {
     var x = docDs().filter(function (y) { return y.id === id; })[0];
-    if (!x) return;
+    if (x) dienVaLap(x);
+  }
+  function dienVaLap(x) {
     $("ten").value = x.ten || "";
     var rl = document.querySelector('input[name=lich][value="' + x.lich + '"]');
     if (rl) { rl.checked = true; rl.dispatchEvent(new Event("change", { bubbles: true })); }
@@ -551,6 +553,7 @@
     $("nhuan").checked = !!x.nhuan; $("gio").value = x.gio;
     $("gio-chinh").value = x.gioChinh || ""; $("kinh-do").value = x.kinhDo || "";
     var rg = document.querySelector('input[name=gioi][value="' + x.gioi + '"]'); if (rg) rg.checked = true;
+    if (x.gio === "") return;
     if ($("form").requestSubmit) $("form").requestSubmit(); else $("form").dispatchEvent(new Event("submit", { cancelable: true }));
   }
   function xacNhan(nut, lam, chuXacNhan) {
@@ -672,8 +675,15 @@
 
     veMucLucCung();
     // Lần đầu vào trang: mở sẵn biểu mẫu
-    var daLuu = null; try { daLuu = localStorage.getItem("tuvi.thongtin"); } catch (e) { }
-    if (!daLuu) setTimeout(moPhieu, 250);
+    // Mở đúng lá số đang xem (từ đường dẫn hoặc từ trang khác); chưa có thì mở sẵn biểu mẫu.
+    var dang = MLStore.moDau();
+    if (!dang) { setTimeout(moPhieu, 250); return; }
+    setTimeout(function () {
+      var f = MLStore.sangTuVi(dang);
+      if (f.gio !== "") { dienVaLap(f); return; }
+      $("ngay").value = f.ngay; $("thang").value = f.thang; $("nam").value = f.nam;
+      moPhieu(); $("loi").textContent = "Lá số đang xem chưa rõ giờ sinh. Tử Vi cần giờ để an sao."; $("loi").hidden = false;
+    }, 0);
   }
 
   khoiTaoDsLa();

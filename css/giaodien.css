@@ -545,3 +545,11 @@ input[type=radio], input[type=checkbox] { accent-color: var(--son); }
 .goi-nang-cao{font-size:13px;color:var(--chu-3)}
 .goi-nang-cao .nut-chu{text-decoration:underline}
 .tra-nhom{margin-bottom:.6rem}
+
+@media print{
+  header,.toc,.tab-bar,.ngan-keo,.lop-phu,.len-dau,.nhu-cau,#an-phu,#han-khoi button,#trong,.nut-xem,.xem-them,.goi-nang-cao,.cuoi{display:none!important}
+  body{background:#fff}
+  .chi-tiet{position:static;max-height:none;overflow:visible}
+  .khoi,.cung-the,.the-goc,.o,.nam-o{break-inside:avoid;box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

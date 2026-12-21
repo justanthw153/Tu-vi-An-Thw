@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hợp Tham Tử Vi – Bát Tự | Mệnh Lý An Thư</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Mệnh Lý An Thư">
+<meta property="og:url" content="https://justanthw153.github.io/Tu-vi-An-Thw/hop-tham/">
+<meta property="og:title" content="Hợp Tham Tử Vi và Bát Tự">
+<meta property="og:description" content="Đặt lá số Tử Vi và Bát Tự cạnh nhau, ghi rõ chỗ giống và khác.">
+<meta property="og:image" content="https://justanthw153.github.io/Tu-vi-An-Thw/hop-tham/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="description" content="Đặt lá số Tử Vi và Bát Tự cạnh nhau theo quy trình 5 bước: chuẩn hóa dữ liệu, khung chiến lược, sa bàn chiến thuật, bảy phương diện bản mệnh và trục vận hạn.">
-<link rel="stylesheet" href="hoptham.css?v=1">
+<link rel="stylesheet" href="hoptham.css?v=2">
 </head>
 <body>
 <header></header>
@@ -14,6 +23,7 @@
     <h1>Hợp tham Tử Vi và Bát Tự</h1>
     <p class="ht-mota">Nhập một lần, app lập cả hai lá số và đặt cạnh nhau. Những chỗ hai môn khác nhau được giữ nguyên và ghi rõ, không ép về một kết luận. Nội dung chỉ là luận để tham khảo, thực tế quan trọng hơn.</p>
     <div class="ht-luoi">
+      <label hidden>Lá số đã lưu<select id="f-luu-ds"></select></label>
       <label>Tên (tùy chọn)<input id="f-ten" type="text" maxlength="40"></label>
       <label>Ngày<input id="f-d" type="number" min="1" max="31" required></label>
       <label>Tháng<input id="f-m" type="number" min="1" max="12" required></label>
@@ -22,7 +32,7 @@
       <label>Phút<input id="f-mi" type="number" min="0" max="59" value="0"></label>
       <label>Giới tính<select id="f-g"><option value="nu">Nữ</option><option value="nam">Nam</option></select></label>
       <label>Nơi sinh (để tính giờ mặt trời thực)<select id="f-kd">
-        <option value="105.85">Hà Nội (105.85°)</option><option value="107.6">Huế (107.6°)</option><option value="108.2">Đà Nẵng (108.2°)</option><option value="106.7" selected>TP. Hồ Chí Minh (106.7°)</option><option value="105.78">Cần Thơ (105.78°)</option><option value="109.2">Quy Nhơn (109.2°)</option><option value="105.7">Vinh (105.7°)</option>
+        <option value="">Chưa chọn (không hiệu chỉnh)</option><option value="105.85">Hà Nội (105.85°)</option><option value="107.6">Huế (107.6°)</option><option value="108.2">Đà Nẵng (108.2°)</option><option value="106.7" selected>TP. Hồ Chí Minh (106.7°)</option><option value="105.78">Cần Thơ (105.78°)</option><option value="109.2">Quy Nhơn (109.2°)</option><option value="105.7">Vinh (105.7°)</option>
       </select></label>
       <label class="ht-chon"><input id="f-kg" type="checkbox"> Không rõ giờ sinh (chỉ luận Bát Tự ba trụ)</label>
       <label>Cách xác định Dụng Thần<select id="f-tp"><option value="tb">Tử Bình: phù ức, điều hầu</option><option value="thay">Theo bài giảng: thừa, thiếu</option></select><small>Mặc định là Tử Bình. Cách thừa, thiếu chỉ đếm hành nhiều, ít, chưa xét Thân vượng hay nhược, nên có thể ngược kết luận.</small></label>
@@ -34,7 +44,8 @@
   <div id="ht-kq"></div>
 </main>
 <footer class="ht-chan">Mệnh Lý An Thư · Nội dung chỉ để tham khảo, không thay cho tư vấn y khoa, pháp lý hay tài chính.</footer>
-<script src="../shared/nav.js"></script>
+<script src="../shared/nav.js?v=2"></script>
+<script src="../shared/store.js"></script>
 <script src="../battu/js/lich.js"></script>
 <script src="../battu/js/coso.js"></script>
 <script src="../battu/js/thansat.js"></script>
@@ -59,9 +70,9 @@
 <script src="../js/luan-hoa.js"></script>
 <script src="../js/luan-tonghop.js"></script>
 <script src="../js/luan-van.js"></script>
-<script src="../js/luan-lql.js"></script>
+
 <script src="../shared/gio.js"></script>
-<script src="hoptham.js?v=2"></script>
-<script src="app.js?v=1"></script>
+<script src="hoptham.js?v=3"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

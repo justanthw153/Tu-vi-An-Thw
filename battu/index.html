@@ -20,22 +20,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
-  --bg:#f6f1e7; --card:#fffdf8; --ink:#2a2420; --mute:#7a6f63; --line:#e4d9c6; --accent:#8b2e1f; --accent2:#b8862b;
+  --bg:#f8f4ec; --card:#fffdf8; --ink:#2b2620; --mute:#7a6f63; --line:#e5dccb; --accent:#b83b2b; --accent2:#b4833e;
   --moc:#2f7d4a; --hoa:#c2410c; --tho:#a16207; --kim:#64748b; --thuy:#1d4ed8;
   --moc-bg:#e3f2e7; --hoa-bg:#fde5d8; --tho-bg:#f6ecd0; --kim-bg:#eceff3; --thuy-bg:#dfe8fc;
   --ok:#15803d; --ok-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2; --mid:#a16207; --mid-bg:#fef3c7;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#17130f; --card:#211b16; --ink:#efe6d8; --mute:#a89c8c; --line:#3a3027; --accent:#e0805f; --accent2:#e3b765;
-  --moc:#6fcf8f; --hoa:#fb923c; --tho:#e2b54a; --kim:#b4bfcc; --thuy:#7aa2ff;
-  --moc-bg:#17301f; --hoa-bg:#3a1f12; --tho-bg:#33290f; --kim-bg:#272c33; --thuy-bg:#162345;
-  --ok:#4ade80; --ok-bg:#12301d; --bad:#f87171; --bad-bg:#3a1515; --mid:#facc15; --mid-bg:#332a0d;
-}}
-:root[data-theme="dark"]{
-  --bg:#17130f; --card:#211b16; --ink:#efe6d8; --mute:#a89c8c; --line:#3a3027; --accent:#e0805f; --accent2:#e3b765;
-  --moc:#6fcf8f; --hoa:#fb923c; --tho:#e2b54a; --kim:#b4bfcc; --thuy:#7aa2ff;
-  --moc-bg:#17301f; --hoa-bg:#3a1f12; --tho-bg:#33290f; --kim-bg:#272c33; --thuy-bg:#162345;
-  --ok:#4ade80; --ok-bg:#12301d; --bad:#f87171; --bad-bg:#3a1515; --mid:#facc15; --mid-bg:#332a0d;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -284,7 +272,6 @@ main,aside,.wrap>*,.tq-grid>*,.kv>*,.dt-grid>*{min-width:0}
 <body>
 <header>
   <h1><span>八字</span>Luận Giải Bát Tự An Thư</h1>
-  <button class="btn ghost" id="b-theme" title="Đổi giao diện sáng/tối">☾ / ☀</button>
 </header>
 <div class="wrap">
   <aside>
@@ -368,7 +355,8 @@ main,aside,.wrap>*,.tq-grid>*,.kv>*,.dt-grid>*{min-width:0}
   </main></div>
 </div>
 <footer>Kiến thức tổng hợp từ khóa Bát Tự BTK1 (25 buổi) và lý thuyết Tứ trụ cổ điển. Bát tự là công cụ nhận thức vận mệnh để sống thuận theo quy luật – không phải để phán định tốt xấu.</footer>
-<script src="../shared/nav.js"></script>
+<script src="../shared/nav.js?v=2"></script>
+<script src="../shared/store.js"></script>
 <script src="js/lich.js?v=26"></script>
 <script src="js/coso.js?v=26"></script>
 <script src="js/thansat.js?v=26"></script>
@@ -377,6 +365,6 @@ main,aside,.wrap>*,.tq-grid>*,.kv>*,.dt-grid>*{min-width:0}
 <script src="js/luangiai.js?v=29"></script>
 <script src="js/hophon.js?v=26"></script>
 <script src="js/coban.js?v=30"></script>
-<script src="js/app.js?v=26"></script>
+<script src="js/app.js?v=31"></script>
 </body>
 </html>

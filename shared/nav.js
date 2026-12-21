@@ -12,11 +12,23 @@
     ".ml-nav a{padding:4px 13px;border-radius:999px;color:#f1e7d3;text-decoration:none;white-space:nowrap}" +
     ".ml-nav a:hover{background:rgba(255,255,255,.14)}" +
     ".ml-nav a[aria-current=page]{background:#e6c27a;color:#2a2420;font-weight:700}" +
-    "@media(max-width:420px){.ml-dai b{display:none}.ml-dai{justify-content:center}}";
+    ".ml-phai{display:flex;gap:4px}.ml-phai button{padding:4px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:none;color:#f1e7d3;font:inherit;cursor:pointer;white-space:nowrap}" +
+    "@media(max-width:640px){.ml-dai b{display:none}.ml-dai{justify-content:center;flex-wrap:wrap}}" +
+    "@media print{.ml-dai{display:none!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var dai = document.createElement("div"); dai.className = "ml-dai";
   dai.innerHTML = "<b>Mệnh Lý An Thư</b><nav class=\"ml-nav\" aria-label=\"Chọn môn\">" +
-    muc.map(function (m, i) { return "<a href=\"" + m[1] + "\" title=\"" + m[2] + "\"" + (i === dang ? " aria-current=\"page\"" : "") + ">" + m[0] + "</a>"; }).join("") + "</nav>";
+    muc.map(function (m, i) { return "<a href=\"" + m[1] + "\" title=\"" + m[2] + "\"" + (i === dang ? " aria-current=\"page\"" : "") + ">" + m[0] + "</a>"; }).join("") + "</nav>" +
+    "<span class=\"ml-phai\"><button type=\"button\" data-ml=\"link\">Sao chép link lá số</button><button type=\"button\" data-ml=\"in\">In / PDF</button></span>";
+  dai.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ml]"); if (!b) return;
+    if (b.getAttribute("data-ml") === "in") { window.print(); return; }
+    var url = window.MLStore ? MLStore.lienKet() : "", cu = "Sao chép link lá số";
+    var bao = function (t) { b.textContent = t; setTimeout(function () { b.textContent = cu; }, 2500); };
+    if (!url) { bao("Hãy lập lá số trước"); return; }
+    var tay = function () { window.prompt("Sao chép đường dẫn này (ai có link sẽ thấy ngày giờ sinh):", url); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { bao("Đã sao chép (kèm ngày giờ sinh)"); }, tay); else tay();
+  });
   var h = document.querySelector("header");
   if (h) h.insertBefore(dai, h.firstChild); else document.body.insertBefore(dai, document.body.firstChild);
 })();

@@ -59,7 +59,7 @@
     if (inp.khongGio) {
       K.push({ ten: "2. Giờ mặt trời thực", tt: "canh", noi: ["Chưa có giờ sinh nên bỏ bước này."] });
     } else {
-      var n2 = ["Chênh lệch giờ mặt trời thực tại kinh độ " + inp.kinhDo + "° là " + (kq.hc >= 0 ? "+" : "") + kq.hc.toFixed(1) + " phút, giờ thực khoảng " + kq.gioThuc + " (giờ đồng hồ " + inp.h + ":" + ("0" + inp.mi).slice(-2) + ")."];
+      var n2 = [!inp.kinhDo ? "Chưa chọn nơi sinh nên chưa hiệu chỉnh; giờ đồng hồ " + inp.h + ":" + ("0" + inp.mi).slice(-2) + "." : "Chênh lệch giờ mặt trời thực tại kinh độ " + inp.kinhDo + "° là " + (kq.hc >= 0 ? "+" : "") + kq.hc.toFixed(1) + " phút, giờ thực khoảng " + kq.gioThuc + " (giờ đồng hồ " + inp.h + ":" + ("0" + inp.mi).slice(-2) + ")."];
       var tt2 = "ok";
       if (kq.doiGio) { tt2 = "canh"; n2.push("Sau hiệu chỉnh giờ mặt trời, canh giờ đổi: Tứ Trụ giờ " + tenTru(bt.tru[3]) + " thành " + tenTru(kq.btMT.tru[3]) + (kq.tvMT ? "; Mệnh Tử Vi từ " + kq.tv.menh + " thành " + kq.tvMT.menh : "") + ". Phần luận bên dưới dùng giờ đồng hồ, bạn nên đối chiếu biến cố quá khứ để chốt."); }
       else if (kq.cachRanh <= 15) { tt2 = "canh"; n2.push("Giờ sinh cách ranh giới canh giờ khoảng " + Math.round(kq.cachRanh) + " phút: nên xác nhận lại giờ sinh."); }

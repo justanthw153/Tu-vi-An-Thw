@@ -4,10 +4,9 @@
   var VI_TRI = ['Năm', 'Tháng', 'Ngày', 'Giờ'];
   var hienTai = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var KEY = 'battu.laso.v1';
-
-  function luuDS() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
-  function ghiDS(ds) { try { localStorage.setItem(KEY, JSON.stringify(ds)); } catch (e) { } }
+  // Danh sách lá số dùng chung với Tử Vi và Hợp Tham (shared/store.js).
+  function luuDS() { return MLStore.ds().map(function (x) { return { id: x.id, input: MLStore.sangBatTu(x) }; }); }
+  function ghiDS(ds) { MLStore.ghi(ds.map(function (e) { var x = MLStore.tuBatTu(e.input); if (e.id && String(e.id).indexOf('|') < 0) x.id = e.id; return x; })); }
 
   function docForm() {
     var lich = document.querySelector('input[name=lich]:checked').value;
@@ -98,6 +97,7 @@
   }
   function hienThi(ls) {
     hienTai = ls;
+    MLStore.datDang(MLStore.tuBatTu(ls.input));
     var inp = ls.input, info = thongTin(ls);
     $('ket-qua').innerHTML = '<section class="card" id="la-so"><div class="ls-head"><h2>Lá số Bát Tự</h2><div class="acts"><button class="btn ghost" id="b-luu">Lưu lá số</button><button class="btn ghost" id="b-in">In / PDF</button></div></div>' + info + '<div class="scroll-x">' + veBangTuTru(ls) + '</div></section>' + lg.tatCa(ls);
     $('toc').innerHTML = [['la-so', 'Lá số'], ['tong-quan', 'Tổng quan'], ['nhat-chu', 'Nhật chủ'], ['ngu-hanh', 'Ngũ hành'], ['dung-than', 'Dụng thần'], ['thap-than', 'Thập thần'], ['cach-cuc', 'Cấu trúc'], ['tu-tru', 'Tương tác'], ['than-sat', 'Thần sát'], ['hon-nhan', 'Hôn nhân'], ['su-nghiep', 'Sự nghiệp'], ['suc-khoe', 'Sức khỏe'], ['dai-van', 'Đại vận'], ['luu-nien', 'Lưu niên']]
@@ -259,13 +259,9 @@
       var t = e.target.closest('.cb-link'); if (!t) return;
       datCheDo(false); var d = $(t.dataset.toi); if (d) d.scrollIntoView();
     };
-    $('b-theme').onclick = function () {
-      var r = document.documentElement, cur = r.getAttribute('data-theme');
-      var next = cur === 'dark' ? 'light' : (cur === 'light' ? 'dark' : (matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark'));
-      r.setAttribute('data-theme', next); try { localStorage.setItem('battu.theme', next); } catch (e) { }
-    };
-    try { var th = localStorage.getItem('battu.theme'); if (th) document.documentElement.setAttribute('data-theme', th); } catch (e) { }
     capNhatLich(); veDS();
+    var dang = MLStore.moDau();
+    if (dang) { ganForm(MLStore.sangBatTu(dang)); $('form').requestSubmit(); }
   }
   document.addEventListener('DOMContentLoaded', init);
 })();

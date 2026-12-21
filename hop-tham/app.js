@@ -1,18 +1,33 @@
 // Nối biểu mẫu với HT. Chỉ lưu dữ liệu trong trình duyệt của người dùng (localStorage), không gửi đi đâu.
 (function () {
-  var $ = function (id) { return document.getElementById(id); }, KEY = "ml.hoptham", cur = null;
+  var $ = function (id) { return document.getElementById(id); }, KEY = "ml.hoptham.tp", cur = null;
   var MUC = ["Chuẩn hóa", "Dữ liệu nền", "Bát Tự", "Tử Vi", "Bảy phương diện", "Vận hạn"];
   function doc() {
     var kg = $("f-kg").checked;
     return { ten: $("f-ten").value.trim(), d: +$("f-d").value, m: +$("f-m").value, y: +$("f-y").value, h: kg ? 12 : +($("f-h").value || 0), mi: kg ? 0 : +($("f-mi").value || 0),
       gioi: $("f-g").value, kinhDo: +$("f-kd").value, khongGio: kg };
   }
-  function luu(i) { try { localStorage.setItem(KEY, JSON.stringify(i)); } catch (e) {} }
+  function luu(i) {
+    MLStore.datDang({ ten: i.ten, y: i.y, m: i.m, d: i.d, h: i.h, mi: i.mi, cx: !i.khongGio, gioi: i.gioi, kd: i.kinhDo, kg: i.khongGio, lich: "duong", am: null });
+    try { localStorage.setItem(KEY, i.tp); } catch (e) {}
+  }
+  function dien(x) {
+    $("f-ten").value = x.ten || ""; $("f-d").value = x.d; $("f-m").value = x.m; $("f-y").value = x.y; $("f-h").value = x.kg ? "" : x.h; $("f-mi").value = x.kg ? 0 : x.mi;
+    $("f-g").value = x.gioi; $("f-kd").value = x.kd ? String(x.kd) : ""; $("f-kg").checked = !!x.kg; $("f-h").disabled = $("f-mi").disabled = !!x.kg;
+  }
+  function veDs() {
+    var ds = MLStore.ds();
+    $("f-luu-ds").parentNode.hidden = !ds.length;
+    $("f-luu-ds").innerHTML = '<option value="">Chọn lá số đã lưu</option>' + ds.map(function (x, i) {
+      return '<option value="' + i + '">' + String(x.ten || "Không tên").replace(/[<>&"]/g, "") + " · " + x.d + "/" + x.m + "/" + x.y + " · " + (x.gioi === "nu" ? "Nữ" : "Nam") + "</option>";
+    }).join("");
+  }
   function nap() {
-    var s = null; try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
-    if (!s) return;
-    $("f-ten").value = s.ten || ""; $("f-d").value = s.d; $("f-m").value = s.m; $("f-y").value = s.y; $("f-h").value = s.khongGio ? "" : s.h; $("f-mi").value = s.mi;
-    $("f-g").value = s.gioi; $("f-kd").value = s.kinhDo; $("f-kg").checked = !!s.khongGio; if (s.tp) $("f-tp").value = s.tp;
+    var tp = null; try { tp = localStorage.getItem(KEY); } catch (e) {}
+    if (tp === "tb" || tp === "thay") $("f-tp").value = tp;
+    veDs();
+    var x = MLStore.moDau();
+    if (x) { dien(x); $("ht-form").requestSubmit(); }
   }
   function hopLe(i) {
     var dt = new Date(Date.UTC(i.y, i.m - 1, i.d));
@@ -41,5 +56,6 @@
   });
   $("f-tp").addEventListener("change", function () { if (cur) ve(cur.nam); });
   $("f-kg").addEventListener("change", function () { $("f-h").disabled = $("f-mi").disabled = this.checked; });
+  $("f-luu-ds").addEventListener("change", function () { var x = MLStore.ds()[+this.value]; if (this.value !== "" && x) { dien(x); $("ht-form").requestSubmit(); } });
   nap(); $("f-h").disabled = $("f-mi").disabled = $("f-kg").checked;
 })();
