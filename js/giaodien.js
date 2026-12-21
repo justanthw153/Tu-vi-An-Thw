@@ -609,6 +609,51 @@
     if (TV.ui) TV.ui.sauVe(false);
   }
 
+  // Giờ chính xác điền vào thì tự chọn canh giờ tương ứng.
+  function dienNoiSinh() {
+    $("kinh-do").innerHTML = '<option value="">Chưa chọn (không hiệu chỉnh)</option>' + MLGio.NOI.map(function (n) { return '<option value="' + n[0] + '">' + esc(n[1]) + " (" + n[0] + "°)</option>"; }).join("");
+  }
+  function canhTuGio(h) {
+    if (h === 23) return docLich() === "am" ? "0" : "23";
+    return String(h === 0 ? 0 : h % 2 ? h : h - 1);
+  }
+  function tuGioChinh() {
+    var v = $("gio-chinh").value;
+    if (v) $("gio").value = canhTuGio(+v.split(":")[0]);
+  }
+
+  // Thẻ cảnh báo khi giờ sinh sát ranh giới canh giờ: đặt hai lá số kề nhau để người xem tự đối chiếu.
+  function neMenh(la) {
+    var k = TV.luanMenh(la, null), nguon = k.cap || k.sao[0] || k.vcd;
+    return {
+      cung: la.menh,
+      sao: la.cung[la.raw.menh].sao.map(function (s) { return s.ten + " " + s.doSang; }).join(", ") || "vô chính diệu",
+      net: nguon && nguon.ketQua ? nguon.ketQua.slice(0, 3).map(function (x) { return x[0]; }) : []
+    };
+  }
+  function veCanhGio() {
+    var o = $("canh-gio"), v = $("gio-chinh").value;
+    o.hidden = true; o.innerHTML = "";
+    if (!v || !trangThai.la) return;
+    var hm = v.split(":"), d = trangThai.duong, kd = +$("kinh-do").value || 0, gioi = docGioi();
+    var g = MLGio.xet({ y: +d[2], m: +d[1], d: +d[0], h: +hm[0], mi: +hm[1], kinhDo: kd });
+    if (!g.sat) return;
+    var ten = function (t) { return TV.CHI[MLGio.chiGio(t.h * 60 + t.mi)]; };
+    var cot = function (t, nhan) {
+      var la = TV.anLaSo({ duong: { y: t.y, m: t.m, d: t.d, h: t.h }, gioiTinh: gioi }), x = neMenh(la);
+      var dang = la.raw.menh === trangThai.la.raw.menh;
+      var cungNgay = t.d === g.dongHo.d;
+      return '<div class="cg-cot' + (dang ? " dang" : "") + '"><p class="cg-gio">Giờ ' + ten(t) + " <small>" + esc(nhan) + (dang ? " · đang xem" : "") + "</small></p>" +
+        "<p>Mệnh ở cung <b>" + esc(x.cung) + "</b>: " + esc(x.sao) + "</p><ul>" + x.net.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
+        (dang ? "" : cungNgay ? '<button type="button" class="nut-phu" data-doi-canh="' + canhTuGio(t.h) + '">Xem lá số theo giờ ' + ten(t) + "</button>" : "<p><small>Canh giờ này thuộc ngày " + t.d + "/" + t.m + "/" + t.y + ": hãy lập lại với ngày đó.</small></p>") + "</div>";
+    };
+    var lyDo = kd ? "Giờ mặt trời thực khoảng " + g.gioThuc + " (" + (g.lech >= 0 ? "+" : "") + g.lech.toFixed(1) + " phút so với giờ đồng hồ " + v + ")" : "Giờ đồng hồ " + v + " (chưa chọn nơi sinh nên chưa hiệu chỉnh)";
+    var ranh = g.doi ? "hiệu chỉnh xong thì sang canh giờ khác" : "chỉ cách ranh giới canh giờ " + g.cachRanh.toFixed(1) + " phút";
+    o.innerHTML = '<p class="cg-dau">⚠ Giờ sinh sát ranh giới</p><p>' + esc(lyDo + ", " + ranh) + ". Hãy đối chiếu hai lá số dưới đây với chính mình (và hỏi lại người thân) để chốt giờ.</p>" +
+      '<div class="cg-hai">' + cot(g.dongHo, "theo giờ đồng hồ") + cot(g.khac, g.doi ? "theo giờ mặt trời" : "canh giờ kề bên") + "</div>";
+    o.hidden = false;
+  }
+
   function lap() {
     var p = docPhieu();
     if (p.loi) { baoLoi(p.loi); return; }
@@ -622,11 +667,12 @@
     trangThai.van = TV.anVan(trangThai.la.raw, trangThai.namXem);
     trangThai.moCung = { "luan-tong": true };
     veLuoi(); veHan(); veBoCuc(); veLuanTong(); veLuanVan(); veLuanMenh(); veLuanThan(); veLuanTat(); veLuanQuan(); veLuanTai(); veLuanPhu(); veCacCung();
+    veCanhGio();
     chonCung(trangThai.chon);
     if (TV.ui) TV.ui.sauVe(true);
     ghiKho(LUU_KHOA, JSON.stringify({
       ten: $("ten").value, lich: docLich(), ngay: $("ngay").value, thang: $("thang").value, nam: $("nam").value,
-      nhuan: $("nhuan").checked, gio: $("gio").value, gioi: docGioi()
+      nhuan: $("nhuan").checked, gio: $("gio").value, gioi: docGioi(), gioChinh: $("gio-chinh").value, kinhDo: $("kinh-do").value
     }));
   }
 
@@ -657,7 +703,16 @@
       e.preventDefault();
       moMucLuan(a.getAttribute("href").slice(1));
     });
-    dienGio();
+    dienGio(); dienNoiSinh();
+    $("gio-chinh").addEventListener("input", tuGioChinh);
+    $("gio").addEventListener("change", function () {
+      var v = $("gio-chinh").value;
+      if (v && canhTuGio(+v.split(":")[0]) !== $("gio").value) $("gio-chinh").value = "";
+    });
+    $("canh-gio").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-doi-canh]");
+      if (b) { $("gio").value = b.getAttribute("data-doi-canh"); lap(); }
+    });
     var luu = null;
     try { luu = JSON.parse(docKho(LUU_KHOA) || "null"); } catch (e) { }
     if (luu) {
@@ -667,6 +722,8 @@
       $("ngay").value = luu.ngay || ""; $("thang").value = luu.thang || ""; $("nam").value = luu.nam || "";
       $("nhuan").checked = !!luu.nhuan; $("gio").value = luu.gio || "";
       var g = document.querySelector('input[name=gioi][value="' + luu.gioi + '"]'); if (g) g.checked = true;
+      $("gio-chinh").value = luu.gioChinh || ""; $("kinh-do").value = luu.kinhDo || "";
+      $("gio-phu").open = !!(luu.gioChinh || luu.kinhDo);
     }
     document.querySelector(".nhuan").hidden = docLich() !== "am";
     Array.prototype.forEach.call(document.querySelectorAll("input[name=lich]"), function (r) {

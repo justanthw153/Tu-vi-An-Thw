@@ -441,7 +441,7 @@
   function ghiDs(a) { try { localStorage.setItem(KHOA_DS, JSON.stringify(a.slice(0, TOI_DA))); return true; } catch (e) { return false; } }
   function docForm() {
     var v = function (n) { var r = document.querySelector("input[name=" + n + "]:checked"); return r ? r.value : ""; };
-    return { ten: $("ten").value.trim(), lich: v("lich"), ngay: $("ngay").value, thang: $("thang").value, nam: $("nam").value, nhuan: $("nhuan").checked, gio: $("gio").value, gioi: v("gioi") };
+    return { ten: $("ten").value.trim(), lich: v("lich"), ngay: $("ngay").value, thang: $("thang").value, nam: $("nam").value, nhuan: $("nhuan").checked, gio: $("gio").value, gioi: v("gioi"), gioChinh: $("gio-chinh").value, kinhDo: $("kinh-do").value };
   }
   function khoaLa(x) { return [x.lich, x.ngay, x.thang, x.nam, x.nhuan ? 1 : 0, x.gio, x.gioi].join("|"); }
   function nhanLa(x) { return x.ten || "Lá số " + x.ngay + "/" + x.thang + "/" + x.nam; }
@@ -453,7 +453,7 @@
     ds.forEach(function (y) { if (khoaLa(y) === k) co = y; });
     var ten = $("ten").value.trim();
     if (co) { if (ten) co.ten = ten; co.luc = Date.now(); ds = [co].concat(ds.filter(function (y) { return y !== co; })); }
-    else ds.unshift({ id: "l" + Date.now().toString(36), ten: hienTai.ten, lich: hienTai.lich, ngay: hienTai.ngay, thang: hienTai.thang, nam: hienTai.nam, nhuan: hienTai.nhuan, gio: hienTai.gio, gioi: hienTai.gioi, luc: Date.now() });
+    else ds.unshift({ id: "l" + Date.now().toString(36), ten: hienTai.ten, lich: hienTai.lich, ngay: hienTai.ngay, thang: hienTai.thang, nam: hienTai.nam, nhuan: hienTai.nhuan, gio: hienTai.gio, gioi: hienTai.gioi, gioChinh: hienTai.gioChinh, kinhDo: hienTai.kinhDo, luc: Date.now() });
     if (!ghiDs(ds)) { $("luu-la-so-chu").textContent = "Không lưu được"; return; }
     veDsLa(); capNhatLuuNut();
   }
@@ -486,6 +486,7 @@
     if (rl) { rl.checked = true; rl.dispatchEvent(new Event("change", { bubbles: true })); }
     $("ngay").value = x.ngay; $("thang").value = x.thang; $("nam").value = x.nam;
     $("nhuan").checked = !!x.nhuan; $("gio").value = x.gio;
+    $("gio-chinh").value = x.gioChinh || ""; $("kinh-do").value = x.kinhDo || "";
     var rg = document.querySelector('input[name=gioi][value="' + x.gioi + '"]'); if (rg) rg.checked = true;
     if ($("form").requestSubmit) $("form").requestSubmit(); else $("form").dispatchEvent(new Event("submit", { cancelable: true }));
   }

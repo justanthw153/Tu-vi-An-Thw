@@ -515,3 +515,16 @@ input[type=radio], input[type=checkbox] { accent-color: var(--son); }
 .chi-tiet.nhay { animation: chiTietNhay .9s ease; }
 @keyframes chiTietNhay { 0% { box-shadow: 0 0 0 0 rgba(184, 59, 43, .45); } 100% { box-shadow: 0 0 0 14px rgba(184, 59, 43, 0); } }
 @media (prefers-reduced-motion: reduce) { .chi-tiet.nhay { animation: none; } }
+
+/* Giờ chính xác và cảnh báo sát ranh giờ */
+.gio-phu summary{cursor:pointer;font-size:.85rem;color:#7a705f}
+.gio-phu .hai-o{display:grid;grid-template-columns:1fr 1.4fr;gap:.6rem;margin-top:.5rem}
+.canh-gio{margin-bottom:1rem;padding:1rem;border-color:#b4833e;background:#fdf6e6}
+.canh-gio .cg-dau{font-weight:700;color:#b83b2b}
+.cg-hai{display:grid;gap:.75rem;margin-top:.75rem}
+@media (min-width:640px){.cg-hai{grid-template-columns:1fr 1fr}}
+.cg-cot{border:1px solid #e5dccb;border-radius:12px;padding:.75rem;background:#fffdf8;font-size:.9rem}
+.cg-cot.dang{border-color:#b83b2b}
+.cg-cot ul{margin:.4rem 0 .6rem 1.1rem;list-style:disc}
+.cg-gio{font-weight:700}
+.cg-gio small{font-weight:400;color:#7a705f}

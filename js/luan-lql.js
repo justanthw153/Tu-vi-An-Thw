@@ -13,6 +13,15 @@
     if (c.triet) r["Triệt"] = 1;
     return r;
   }
+  // Mục nói riêng cho một hành của bản mệnh hay cục thì chỉ hiện khi đúng hành đó.
+  function hopHanh(e, la) {
+    var dung = function (re, hanh) {
+      var m, co = false, trung = false;
+      while ((m = re.exec(e.t))) { co = true; if (m[1] === hanh) trung = true; }
+      return !co || trung;
+    };
+    return dung(/[Mm]ệnh (Kim|Mộc|Thủy|Hỏa|Thổ)/g, la.banMenh.hanh) && dung(/[Cc]ục (Kim|Mộc|Thủy|Hỏa|Thổ)/g, la.cuc.hanh);
+  }
   function khop(e, c, co, la) {
     if (e.h) return false;
     if (e.x && e.x.indexOf(c.chi) < 0) return false;
@@ -25,8 +34,9 @@
   // Các mục áp cho một cung của lá số. Sắp xếp: ghi chú cung, rồi mục nhiều sao nhất (cụ thể nhất) lên trước.
   TV.lqlCung = function (la, i, nangCao) {
     var c = la.cung[i], co = tenTrongCung(c), ra = [];
-    DS.forEach(function (e) { if (!e.sk && (!e.n || nangCao) && (e.s.length || e.c.length) && khop(e, c, co, la)) ra.push(e); });
-    ra.sort(function (a, b) { return (a.s.length ? 1 : 0) - (b.s.length ? 1 : 0) || b.s.length - a.s.length; });
+    // Chỉ lấy mục thật sự khớp sao trong cung; lý thuyết chung không gắn sao thuộc phần Tra cứu.
+    DS.forEach(function (e) { if (!e.sk && (!e.n || nangCao) && e.s.length && khop(e, c, co, la) && hopHanh(e, la)) ra.push(e); });
+    ra.sort(function (a, b) { return b.s.length - a.s.length; });
     return ra;
   };
   TV.lqlChung = function (nangCao) { return DS.filter(function (e) { return !e.sk && !e.h && !e.s.length && !e.c.length && (!e.n || nangCao); }); };

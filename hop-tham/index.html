@@ -25,7 +25,7 @@
         <option value="105.85">Hà Nội (105.85°)</option><option value="107.6">Huế (107.6°)</option><option value="108.2">Đà Nẵng (108.2°)</option><option value="106.7" selected>TP. Hồ Chí Minh (106.7°)</option><option value="105.78">Cần Thơ (105.78°)</option><option value="109.2">Quy Nhơn (109.2°)</option><option value="105.7">Vinh (105.7°)</option>
       </select></label>
       <label class="ht-chon"><input id="f-kg" type="checkbox"> Không rõ giờ sinh (chỉ luận Bát Tự ba trụ)</label>
-      <label>Cách xác định Dụng Thần<select id="f-tp"><option value="tb">Tử Bình: phù ức, điều hầu</option><option value="thay">Theo bài giảng: thừa, thiếu</option></select></label>
+      <label>Cách xác định Dụng Thần<select id="f-tp"><option value="tb">Tử Bình: phù ức, điều hầu</option><option value="thay">Theo bài giảng: thừa, thiếu</option></select><small>Mặc định là Tử Bình. Cách thừa, thiếu chỉ đếm hành nhiều, ít, chưa xét Thân vượng hay nhược, nên có thể ngược kết luận.</small></label>
     </div>
     <button type="submit" class="ht-nut">Lập lá số và hợp tham</button>
     <p id="ht-loi" class="ht-loi" role="alert"></p>
@@ -60,7 +60,8 @@
 <script src="../js/luan-tonghop.js"></script>
 <script src="../js/luan-van.js"></script>
 <script src="../js/luan-lql.js"></script>
-<script src="hoptham.js?v=1"></script>
+<script src="../shared/gio.js"></script>
+<script src="hoptham.js?v=2"></script>
 <script src="app.js?v=1"></script>
 </body>
 </html>
