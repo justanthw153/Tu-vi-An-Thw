@@ -1,8 +1,8 @@
 // Kiểm tra các lỗi logic đã sửa, trên lá số mẫu ẩn danh: nữ, 15/03/2002 15:05, Đà Nẵng.
 // Chạy: deno run -A tests/p0.test.js
 globalThis.window = globalThis;
-const goc = new URL("../", import.meta.url);
-async function nap(p) { (0, eval)(await Deno.readTextFile(new URL(p, goc))); }
+const goc_ = new URL("../", import.meta.url);
+async function nap(p) { (0, eval)(await Deno.readTextFile(new URL(p, goc_))); }
 for (const f of ["lich", "coso", "thansat", "trithuc", "laso", "luangiai", "hophon", "coban"]) await nap("battu/js/" + f + ".js");
 for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "luan-menh", "luan-than", "luan-tat", "luan-quan", "luan-tai", "luan-phu", "luan-cung", "luan-hoa", "luan-tonghop", "luan-van", "luan-lql"]) await nap("js/" + f + ".js");
 await nap("shared/gio.js");
@@ -21,7 +21,7 @@ for (let y = 0; y < 3; y++) {
 const tieuDeMenh = TV.lqlCung(la, la.raw.menh, true).map((e) => e.t).join(" | ");
 kiem("không lọt mục tứ mộ hành Thủy", !/Thổ chế hóa chính tinh Thủy/.test(tieuDeMenh));
 kiem("không lọt mục Mệnh Thổ, Mệnh Kim", !/Mệnh Thổ|Mệnh Kim/.test(tieuDeMenh));
-kiem("không còn file js/luan-lql thiếu đuôi", !(await Deno.stat(new URL("js/luan-lql", goc)).then(() => true, () => false)));
+kiem("không còn file js/luan-lql thiếu đuôi", !(await Deno.stat(new URL("js/luan-lql", goc_)).then(() => true, () => false)));
 
 // Hợp Tham, Tử Bình
 const kq = HT.tinh(mau);
@@ -45,6 +45,28 @@ kiem("MLGio bật cảnh báo", g.sat && g.cachRanh <= 15 && g.gioThuc === "15:0
 kiem("canh đối chiếu là giờ Mùi", MLGio.chiGio(g.khac.h * 60 + g.khac.mi) === 7);
 const g2 = MLGio.xet({ y: 2002, m: 3, d: 15, h: 16, mi: 0, kinhDo: 108.2 });
 kiem("giữa canh giờ thì không cảnh báo", !g2.sat);
+
+// Kho lá số chung và link chia sẻ
+globalThis.localStorage = (() => { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; })();
+await nap("shared/store.js");
+const x = MLStore.tuDuongDan("?d=15&m=3&y=2002&h=15&mi=5&g=nu&kd=108.2");
+kiem("đọc link", x && x.h === 15 && x.mi === 5 && x.kd === 108.2 && x.gioi === "nu");
+kiem("link đi rồi về", MLStore.tham(x) === "?d=15&m=3&y=2002&h=15&mi=5&g=nu&kd=108.2");
+kiem("link sai thì bỏ", MLStore.tuDuongDan("?d=31&m=2&y=2002&g=nu") === null && MLStore.tuDuongDan("?d=1") === null);
+const tvForm = MLStore.sangTuVi(x), bt = MLStore.sangBatTu(x);
+kiem("chuyển sang trang Tử Vi", tvForm.gio === "15" && tvForm.gioChinh === "15:05" && tvForm.kinhDo === "108.2");
+kiem("chuyển sang trang Bát Tự", bt.h === 15 && bt.mi === 5 && bt.gioiTinh === "nu");
+MLStore.ghi([x]); MLStore.ghi([MLStore.tuBatTu(bt), ...MLStore.ds()]);
+kiem("lưu từ hai trang không trùng", MLStore.ds().length === 1);
+const chiCanh = MLStore.sangBatTu(MLStore.tuTuVi({ lich: "duong", ngay: 15, thang: 3, nam: 2002, gio: "15", gioi: "nu" }));
+kiem("chỉ biết canh giờ thì lấy giữa canh", chiCanh.h === 16 && !MLGio.xet({ y: 2002, m: 3, d: 15, h: chiCanh.h, mi: chiCanh.mi, kinhDo: 108.2 }).sat);
+
+// Tùy chọn học phái
+const goc = TV.TU_HOA[8].join();
+TV.datTuHoa(false, true); kiem("dị bản Nhâm", TV.TU_HOA[8][2] === "Thiên Phủ");
+TV.datTuHoa(false, false); kiem("trả về bảng mặc định", TV.TU_HOA[8].join() === goc);
+kiem("không còn gọi Tailwind CDN", !/cdn\.tailwindcss/.test(await Deno.readTextFile(new URL("index.html", goc_))));
+kiem("dữ liệu lớn không nạp cùng trang", !/<script src="js\/luan-(lql|nhhx)/.test(await Deno.readTextFile(new URL("index.html", goc_))));
 
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

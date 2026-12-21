@@ -15,7 +15,8 @@
     ["15", "Thân · 15h đến 17h"], ["17", "Dậu · 17h đến 19h"], ["19", "Tuất · 19h đến 21h"], ["21", "Hợi · 21h đến 23h"],
     ["23", "Tý muộn · 23h đến 24h"]
   ];
-  var LUU_KHOA = "tuvi.thongtin", KHOA_CHE_DO = "tuvi.chedo";
+  var LUU_KHOA = "tuvi.thongtin", KHOA_CHE_DO = "tuvi.chedo", KHOA_HP = "tuvi.hocphai";
+  var HP = { "hp-nhuan": "thangGoc", "hp-ty": "sau", "hp-canh": "", "hp-nham": "" };
 
   var trangThai = { la: null, van: null, chon: null, nangCao: false, ten: "", namXem: new Date().getFullYear(), moCung: { "luan-menh": true } };
 
@@ -131,6 +132,14 @@
     });
   }
 
+  // Lai Nhân Cung (khái niệm của Tứ Hóa phái): cung có thiên can trùng can năm sinh, không tính Tý, Sửu.
+  function laLaiNhan(i) { var l = trangThai.la; return i > 1 && TV.CAN.indexOf(l.cung[i].can) === l.raw.can; }
+  // Cung Dương nhận phần lớn lực của Tuần, Triệt khi tuổi Dương, và ngược lại (một thuyết, 70/30).
+  function cuongDo(i) {
+    var chinh = i % 2 === trangThai.la.raw.can % 2;
+    return "khoảng " + (chinh ? "70% (cung chính)" : "30% (cung phó)") + ": tuổi " + (trangThai.la.raw.can % 2 ? "Âm" : "Dương") + ", cung " + (i % 2 ? "Âm" : "Dương");
+  }
+
   function veO(i) {
     var c = trangThai.la.cung[i], v = trangThai.van;
     var chinh = c.sao.length ? c.sao.map(function (s) {
@@ -158,6 +167,7 @@
     if (c.tuan) cuoi += '<span class="tt">Tuần</span>';
     if (c.triet) cuoi += '<span class="tt">Triệt</span>';
     if (trangThai.nangCao) cuoi += "<span>" + esc(c.truongSinh) + "</span>";
+    if (trangThai.nangCao && laLaiNhan(i)) cuoi += '<span class="tt ln-nhan" title="Cung có thiên can trùng can năm sinh">Lai Nhân</span>';
     var dau = esc(c.ten) + (c.laThan ? '<span class="dau-son">Thân</span>' : "");
     var nhan = c.ten + ", " + c.can + " " + c.chi + (c.sao.length ? ", " + c.sao.map(function (s) { return s.ten; }).join(", ") : ", vô chính diệu");
     return '<button type="button" class="o" data-i="' + i + '" aria-label="' + esc(nhan) + '"' +
@@ -299,12 +309,14 @@
       '<div class="lien-nhom"><small>Xung chiếu</small>' + chip(m12(i + 6), "xung") + "</div>";
     if (cat.length) html += '<div class="lien-nhom"><small>Hỗ trợ</small></div>' + nhomSao(cat);
     if (sat.length) html += '<div class="lien-nhom"><small>Cần lưu ý</small></div>' + nhomSao(sat);
-    if (c.tuan || c.triet) html += '<div class="lien-nhom"><small>Tuần, Triệt</small></div><div class="nhom-sao"><span>' + [c.tuan ? "Tuần" : "", c.triet ? "Triệt" : ""].filter(Boolean).join(", ") + "</span></div>";
+    if (c.tuan || c.triet) html += '<div class="lien-nhom"><small>Tuần, Triệt</small></div><div class="nhom-sao"><span>' + [c.tuan ? "Tuần" : "", c.triet ? "Triệt" : ""].filter(Boolean).join(", ") + "</span></div>" +
+      '<p class="ct-tom">Lực tác động ở cung này ' + cuongDo(i) + ". Đây là một thuyết trong tài liệu tổng hợp, các phái chưa thống nhất.</p>";
     if (!cat.length && !sat.length && !c.tuan && !c.triet) html += '<p class="ct-tom">Chưa có sao hỗ trợ hay sao cần lưu ý nổi bật ở cung này.</p>';
     html += "</div></div>";
     if (trangThai.nangCao) {
       var nc = "";
       if (khac.length) nc += '<div class="lien-nhom"><small>Sao khác</small></div>' + nhomSao(khac);
+      if (laLaiNhan(i)) nc += '<p class="ct-tom"><b>Lai Nhân Cung</b> (theo Tứ Hóa phái): cung có thiên can trùng can năm sinh, được xem là gốc của bốn Hóa.</p>';
       nc += '<div class="lien-nhom"><small>Trường sinh</small></div><div class="nhom-sao"><span>' + esc(c.truongSinh) + "</span></div>";
       if (v) {
         var luu = saoLuuTai(i);
@@ -640,7 +652,7 @@
     if (!g.sat) return;
     var ten = function (t) { return TV.CHI[MLGio.chiGio(t.h * 60 + t.mi)]; };
     var cot = function (t, nhan) {
-      var la = TV.anLaSo({ duong: { y: t.y, m: t.m, d: t.d, h: t.h }, gioiTinh: gioi }), x = neMenh(la);
+      var la = TV.anLaSo(theoQuyUoc({ duong: { y: t.y, m: t.m, d: t.d, h: t.h }, gioiTinh: gioi })), x = neMenh(la);
       var dang = la.raw.menh === trangThai.la.raw.menh;
       var cungNgay = t.d === g.dongHo.d;
       return '<div class="cg-cot' + (dang ? " dang" : "") + '"><p class="cg-gio">Giờ ' + ten(t) + " <small>" + esc(nhan) + (dang ? " · đang xem" : "") + "</small></p>" +
@@ -654,13 +666,29 @@
     o.hidden = false;
   }
 
+  // Tùy chọn học phái chỉ có tác dụng ở Nâng cao; Cơ bản luôn dùng quy ước mặc định.
+  function quyUoc(id) { return trangThai.nangCao ? $(id).value : HP[id]; }
+  function theoQuyUoc(input) {
+    TV.datTuHoa(!!quyUoc("hp-canh"), !!quyUoc("hp-nham"));
+    input.thangNhuan = quyUoc("hp-nhuan");
+    if (input.duong) input.duong.tyMuon = quyUoc("hp-ty");
+    return input;
+  }
+  function veQuyUoc() {
+    var khac = Object.keys(HP).filter(function (id) { return quyUoc(id) !== HP[id]; }).map(function (id) { return $(id).options[$(id).selectedIndex].text; });
+    $("hp-dang").hidden = !khac.length;
+    $("hp-dang").textContent = khac.length ? "Đang dùng quy ước khác mặc định: " + khac.join("; ") + "." : "";
+  }
+
   function lap() {
     var p = docPhieu();
     if (p.loi) { baoLoi(p.loi); return; }
     baoLoi("");
     trangThai.ten = $("ten").value.trim();
     trangThai.duong = p.duong;
-    trangThai.la = TV.anLaSo(p.input);
+    trangThai.la = TV.anLaSo(theoQuyUoc(p.input));
+    trangThai.input = p.input;
+    veQuyUoc();
     trangThai.chon = trangThai.la.raw.menh;
     var namAm = trangThai.la.amLich.y;
     if (trangThai.namXem < namAm) trangThai.namXem = new Date().getFullYear();
@@ -684,7 +712,12 @@
       b.setAttribute("aria-pressed", String((b.getAttribute("data-chedo") === "nangcao") === nc));
     });
     ghiKho(KHOA_CHE_DO, nc ? "nangcao" : "coban");
-    if (ve && trangThai.la) capNhatVan();
+    $("hoc-phai").hidden = !nc;
+    if (ve && trangThai.la) {
+      // Đổi chế độ có thể đổi quy ước, nên an lại lá số.
+      trangThai.la = TV.anLaSo(theoQuyUoc(trangThai.input));
+      veQuyUoc(); capNhatVan(); veBoCuc(); veCanhGio();
+    }
   }
 
   function khoiTao() {
@@ -734,6 +767,14 @@
     $("form").addEventListener("submit", function (e) { e.preventDefault(); lap(); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-chedo]"), function (b) {
       b.addEventListener("click", function () { datCheDo(b.getAttribute("data-chedo") === "nangcao", true); });
+    });
+    var hp = null; try { hp = JSON.parse(docKho(KHOA_HP) || "null"); } catch (e) { }
+    Object.keys(HP).forEach(function (id) {
+      if (hp && hp[id] !== undefined) $(id).value = hp[id];
+      $(id).addEventListener("change", function () {
+        var v = {}; Object.keys(HP).forEach(function (k) { v[k] = $(k).value; });
+        ghiKho(KHOA_HP, JSON.stringify(v));
+      });
     });
     datCheDo(docKho(KHOA_CHE_DO) === "nangcao", false);
     var doiNam = function (n) { if (!trangThai.la) return; var y = n; if (!(y >= 1900 && y <= 2200)) return; trangThai.namXem = y; capNhatVan(); };

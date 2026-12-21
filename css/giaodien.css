@@ -553,3 +553,5 @@ input[type=radio], input[type=checkbox] { accent-color: var(--son); }
   .khoi,.cung-the,.the-goc,.o,.nam-o{break-inside:avoid;box-shadow:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.hp-dang{margin-bottom:.75rem;font-size:13px;color:#b83b2b}
+.gio-phu label{display:block;margin-top:.5rem}

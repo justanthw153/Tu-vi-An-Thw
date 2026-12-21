@@ -33,6 +33,12 @@ window.TV = TV;
     ["Phá Quân", "Cự Môn", "Thái Âm", "Tham Lang"]
   ];
   var TEN_HOA = ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"];
+  // Dị bản can Canh và Nhâm [Tổng hợp]; mặc định là bảng ở trên. Sửa ngay trên mảng để mọi nơi đọc cùng một bảng.
+  var TU_HOA_GOC = { 6: TU_HOA[6].slice(), 8: TU_HOA[8].slice() };
+  var DI_BAN = { 6: ["Thái Dương", "Vũ Khúc", "Thiên Đồng", "Thái Âm"], 8: ["Thiên Lương", "Tử Vi", "Thiên Phủ", "Vũ Khúc"] };
+  TV.datTuHoa = function (canh, nham) {
+    [[6, canh], [8, nham]].forEach(function (x) { (x[1] ? DI_BAN : TU_HOA_GOC)[x[0]].forEach(function (s, i) { TU_HOA[x[0]][i] = s; }); });
+  };
 
   var VONG_BAC_SI = ["Bác Sĩ", "Lực Sĩ", "Thanh Long", "Tiểu Hao", "Tướng Quân", "Tấu Thư",
     "Phi Liêm", "Hỉ Thần", "Bệnh Phù", "Đại Hao", "Phục Binh", "Quan Phủ"];
