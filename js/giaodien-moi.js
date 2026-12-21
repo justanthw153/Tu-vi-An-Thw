@@ -43,7 +43,7 @@
   }
   function napDuLieu() {
     if (coDuLieu()) return Promise.resolve();
-    if (!dangNap) dangNap = napTep("js/luan-lql.js?v=3").then(function () { return napTep("js/luan-nhhx.js?v=3"); }).catch(function (e) { dangNap = null; throw e; });
+    if (!dangNap) dangNap = napTep("js/luan-lql.js?v=4").then(function () { return napTep("js/luan-nhhx.js?v=3"); }).catch(function (e) { dangNap = null; throw e; });
     return dangNap;
   }
   function nangCao() { return G().trangThai.nangCao; }
