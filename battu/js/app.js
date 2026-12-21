@@ -234,7 +234,21 @@
     $('h-gio').disabled = $('h-phut').disabled = $('h-khonggio').checked;
   }
 
+  // Cách chọn dụng thần, dùng chung khóa với trang Hợp Tham
+  var KEY_PHEP = 'ml.hoptham.tp';
+  function initPhep() {
+    var o = $('f-phep'), cu = null;
+    try { cu = localStorage.getItem(KEY_PHEP); } catch (e) { }
+    o.value = cu === 'thay' ? 'thay' : 'tb'; BT.ls.phep = o.value;
+    o.onchange = function () {
+      BT.ls.phep = o.value;
+      try { localStorage.setItem(KEY_PHEP, o.value); } catch (e) { }
+      if (hienTai) $('form').requestSubmit();
+    };
+  }
+
   function init() {
+    initPhep();
     var nam = new Date().getFullYear();
     document.querySelectorAll('input[name=lich], #f-khonggio, #f-gmt, input[name=hlich], #h-khonggio').forEach(function (e) { e.onchange = capNhatLich; });
     $('form-hk').onsubmit = xemHopKhac;

@@ -70,6 +70,7 @@
     ls.thangLenh = mB;
     tinhNguHanh(ls);
     tinhVuongSuy(ls);
+    ls.phepChon = inp.phep || BT.ls.phep || 'tb';
     tinhDungThan(ls);
     tinhDaiVan(ls);
     tinhTuongTac(ls);
@@ -220,12 +221,27 @@
     // Ví dụ “Superman” của thầy: Quý Thủy nhược theo tháng nhưng Thủy quá nhiều → dụng Mộc, Tỷ Kiếp là kỵ.
     // Ví dụ Giáp Mộc của thầy: Hỏa thừa, thiếu Kim → Thổ (vừa hao Hỏa vừa sinh Kim).
     var thuaMua = null, pct0 = ls.nguHanh.pct;
+    // Hai cách chọn dụng thần: 'tb' = Tử Bình phù ức, điều hậu (mặc định, khớp trang Hợp Tham); 'thay' = thừa, thiếu.
+    // Thân trung hòa thì phù ức không kết luận được nên vẫn dùng thừa, thiếu.
+    var phep = ls.phepChon;
+    var tuBinh = phep !== 'thay' && /nhược|vượng/.test(vs.muc);
     var xep = [0, 1, 2, 3, 4].sort(function (a, b) { return pct0[b] - pct0[a]; });
     var T = xep[0], W = xep[4];
+    var hyThem = null;
+    if (tuBinh) {
+      var theoSuc = function (a, b) { return pct0[b] - pct0[a]; };
+      if (/nhược/.test(vs.muc)) {
+        dung = H(4); hy = H(0); ky = [H(3), H(1), H(2)].sort(theoSuc);
+        lyDo = vs.muc + ': theo Tử Bình (phù ức) lấy Ấn (' + cs.HANH[H(4)] + ') sinh thân làm dụng thần, Tỷ Kiếp (' + cs.HANH[H(0)] + ') trợ thân làm hỷ; hành khắc, tiết, hao là kỵ.';
+      } else {
+        dung = H(3); hy = H(1); hyThem = H(2); ky = [H(4), H(0)].sort(theoSuc);
+        lyDo = vs.muc + ': theo Tử Bình (phù ức) lấy Quan Sát (' + cs.HANH[H(3)] + ') chế thân làm dụng thần, Thực Thương (' + cs.HANH[H(1)] + ') và Tài (' + cs.HANH[H(2)] + ') làm hỷ; thêm Ấn, Tỷ Kiếp là kỵ.';
+      }
+    }
     var anH = mod(dh - 1, 5), sinhT = mod(T - 1, 5);
     var benTa = (T === dh || T === anH); // hành thừa thuộc phe Nhật chủ (Tỷ Kiếp/Ấn) hay phe tiêu hao (Thực Thương/Tài/Quan Sát)
     var thuaRo = pct0[T] >= 30 && (pct0[T] - pct0[xep[1]] >= 8); // “quá ư thừa mứa” – vượt hẳn các hành khác
-    if (!cachDac && pct0[T] >= 30 && (thuaRo || dung === T || hy === T)) {
+    if (!tuBinh && !cachDac && pct0[T] >= 30 && (thuaRo || dung === T || hy === T)) {
       var tiet = mod(T + 1, 5), che = mod(T - 2, 5);
       // Chấm điểm theo 5 ví dụ của thầy (buổi 19, 24):
       //  + tiết (thông quan) được ưu tiên: Mộc nhiều Thổ ít → Hỏa; Thủy nhiều (Superman) → Mộc; Hỏa nhiều thiếu Kim → Thổ; Thủy (Ấn) nhiều → Mộc
@@ -257,12 +273,13 @@
     // (ví dụ của thầy: Canh/Tân sinh tháng Ngọ, Hỏa quá vượng khắc Kim → Nhâm/Quý Thủy là hỷ thần). Thêm điều hậu đông lạnh / hạ nóng.
     var mB = ls.tru[1].chi, dieuHau = null;
     var dongLanh = [11, 0, 1].indexOf(mB) >= 0, haNong = [5, 6, 7].indexOf(mB) >= 0;
+    var nguongHoa = tuBinh ? 10 : 12; // ngưỡng điều hậu mùa đông, theo đúng trang Hợp Tham
     var pct = ls.nguHanh.pct;
     var MUA_TEN = ['xuân', 'hạ', 'thu', 'đông'], muaIdx = Math.floor(mod(mB - 2, 12) / 3), mh = [0, 1, 3, 4][muaIdx];
-    if (mod(mh - dh, 5) === 3) { // hành của mùa khắc Nhật chủ
+    if (!tuBinh && mod(mh - dh, 5) === 3) { // hành của mùa khắc Nhật chủ
       var cheMua = mod(mh - 2, 5);
       dieuHau = { hanh: cheMua, theoThang: true, mua: mh, ghiChu: 'Theo tháng sinh (tiêu chuẩn 1 của bài giảng): sinh mùa ' + MUA_TEN[muaIdx] + ', ' + cs.HANH[mh] + ' đang vượng và khắc ' + cs.HANH[dh] + ' – dùng ' + cs.HANH[cheMua] + ' để chế bớt ' + cs.HANH[mh] + '. (Ví dụ của thầy: Canh/Tân sinh tháng Ngọ thì Nhâm, Quý Thủy là hỷ thần, vì tuy Kim cần Hỏa tôi luyện nhưng quá nhiều Hỏa sẽ làm hỏng Kim.)' };
-    } else if (dongLanh && pct[1] < 12) dieuHau = { hanh: 1, ghiChu: 'Theo tháng sinh: sinh mùa đông, khí lạnh ẩm – cần Hỏa sưởi ấm. Hỏa giúp tinh thần ấm áp, có động lực.' };
+    } else if (dongLanh && pct[1] < nguongHoa) dieuHau = { hanh: 1, ghiChu: 'Theo tháng sinh: sinh mùa đông, khí lạnh ẩm – cần Hỏa sưởi ấm. Hỏa giúp tinh thần ấm áp, có động lực.' };
     else if (haNong && pct[4] < 12) dieuHau = { hanh: 4, ghiChu: 'Theo tháng sinh: sinh mùa hạ, khí nóng khô – cần Thủy làm mát. Thủy giúp bình tĩnh, linh hoạt, giảm nóng vội.' };
     if (dieuHau && ky.indexOf(dieuHau.hanh) >= 0) {
       if (dieuHau.hanh === T && thuaMua) {
@@ -279,6 +296,7 @@
     if (!ky.length) ky = [T];
     var hanhTot = [dung, hy];
     if (dieuHau && hanhTot.indexOf(dieuHau.hanh) < 0 && ky.indexOf(dieuHau.hanh) < 0) hanhTot.push(dieuHau.hanh);
+    if (hyThem !== null && hanhTot.indexOf(hyThem) < 0 && ky.indexOf(hyThem) < 0) hanhTot.push(hyThem);
     // Hành cầu nối – thông quan (buổi 5, 19, 24: “ngũ hành trung gian”): khi dụng thần và hỷ thần khắc nhau
     // (ví dụ Mộc khắc Thổ), hành đứng giữa vòng tương sinh nối hai bên (Mộc sinh Hỏa, Hỏa sinh Thổ) nên cũng có ích.
     var cauNoi = null;
@@ -294,7 +312,7 @@
       cauNoi = { hanh: cn.hanh, tu: cn.tu, den: cn.den, laKy: true };
     }
     var trung = [0, 1, 2, 3, 4].filter(function (x) { return hanhTot.indexOf(x) < 0 && ky.indexOf(x) < 0; });
-    ls.dungThan = { dung: dung, hy: hy, ky: ky, nhan: trung, dieuHau: dieuHau, cauNoi: cauNoi, cachDac: cachDac, lyDo: lyDo, tot: hanhTot, thuaMua: thuaMua, ghiChuCoDien: ghiChuCoDien };
+    ls.dungThan = { dung: dung, hy: hy, ky: ky, nhan: trung, dieuHau: dieuHau, cauNoi: cauNoi, cachDac: cachDac, lyDo: lyDo, phep: tuBinh ? 'tb' : 'thay', trungHoa: phep !== 'thay' && !tuBinh, tot: hanhTot, thuaMua: thuaMua, ghiChuCoDien: ghiChuCoDien };
   }
 
   // Đánh giá một hành với lá số: +2 dụng, +1.5 hỷ/điều hậu, 0 nhàn, -1.5 kỵ
@@ -383,6 +401,7 @@
   }
 
   BT.ls = {
+    phep: 'tb',
     lapLaSo: lapLaSo, taoTru: taoTru, diemHanh: diemHanh, tuongTacVoiLaSo: tuongTacVoiLaSo,
     truNam: truNam, daiVanTaiNam: daiVanTaiNam, TEN_TIET: TEN_TIET
   };

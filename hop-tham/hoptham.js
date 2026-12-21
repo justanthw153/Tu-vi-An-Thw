@@ -21,7 +21,7 @@
   function dinhDang(d) { var p = function (n) { return (n < 10 ? "0" : "") + n; }; return p(d.getUTCDate()) + "/" + p(d.getUTCMonth() + 1) + "/" + d.getUTCFullYear() + " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()); }
 
   function lapBT(inp, matTroi) {
-    return BT.ls.lapLaSo({ y: inp.y, m: inp.m, d: inp.d, h: inp.h, mi: inp.mi, tz: 7, gioiTinh: inp.gioi, kinhDo: inp.kinhDo, gioMatTroi: !!matTroi, tyMuon: "sau", ten: inp.ten, khongGio: !!inp.khongGio });
+    return BT.ls.lapLaSo({ y: inp.y, m: inp.m, d: inp.d, h: inp.h, mi: inp.mi, tz: 7, gioiTinh: inp.gioi, kinhDo: inp.kinhDo, gioMatTroi: !!matTroi, tyMuon: "sau", ten: inp.ten, khongGio: !!inp.khongGio, phep: "thay" });
   }
   function lapTV(y, m, d, h, gioi) { return TV.anLaSo({ duong: { y: y, m: m, d: d, h: h }, gioiTinh: gioi }); }
 

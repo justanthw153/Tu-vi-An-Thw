@@ -188,7 +188,12 @@
         : 'Bài giảng mô tả: khi ngũ hành Nhật can yếu xuống thì <b>độ năng động giảm, sự thụ động trong suy nghĩ – tinh thần tăng lên</b>. Người Nhật chủ yếu thường lúc mới bước ra đời gặp nhiều thứ chưa ổn, nhờ trưởng bối, anh em và việc học mà vững dần.') + '</div>';
     // Bước 4: ai đang làm mất cân bằng
     var b4, b5, b6;
-    if (dt.thuaMua) {
+    if (dt.phep === 'tb') {
+      var phuThan = vs.score < 46;
+      b4 = phuThan ? 'Phe làm mình tốn sức (Thực Thương, Tài, Quan Sát) đang lấn phe giúp mình (Ấn, Tỷ Kiếp).' : 'Phe giúp mình (Ấn, Tỷ Kiếp) đang mạnh hơn mức cần.';
+      b5 = dt.lyDo + (dt.dieuHau ? ' ' + dt.dieuHau.ghiChu : '');
+      b6 = 'Kỵ thần là ' + dt.ky.map(function (x) { return tagHanh(x); }).join(', ') + ' – ' + (phuThan ? 'những hành khắc, tiết, hao Nhật chủ.' : 'những hành làm Nhật chủ càng thừa sức.');
+    } else if (dt.thuaMua) {
       var tm = dt.thuaMua, pT = ls.nguHanh.pct;
       b4 = 'Xét theo sức (bước 3) thì Nhật chủ ' + (vs.score < 46 ? 'hơi yếu' : 'không yếu') + ', nhưng nhìn bảng ngũ hành thì ' + tagHanh(tm.T) + ' lại là hành <b>thừa nhất</b> (' + pT[tm.T].toFixed(0) + '%), còn ' + tagHanh(tm.W) + ' yếu nhất (' + pT[tm.W].toFixed(0) + '%). Nếu chỉ theo phép phù ức (yếu thì bồi, mạnh thì tiết – chế) sẽ chọn ' + cs.HANH[tm.phuUcDung] + '/' + cs.HANH[tm.phuUcHy] +
         ([tm.phuUcDung, tm.phuUcHy].some(function (x) { return x === tm.T || x === mod(tm.T - 1, 5); }) ? ' – tức là đổ thêm vào chính hành đang thừa.' : ' – chưa phải lựa chọn tối ưu theo tiêu chuẩn thừa – thiếu của thầy (xem bước 5).');
@@ -228,7 +233,9 @@
     }
     h += '<div class="buoc"><h4>Bước 4 – Điều gì đang làm lá số mất cân bằng?</h4>' + p(b4) + '</div>';
     h += '<div class="buoc"><h4>Bước 5 – Chọn dụng thần: ' + tagHanh(dt.dung) + ', hỷ thần: ' + tagHanh(dt.hy) + '</h4>' + p(b5) + '</div>';
-    h += '<div class="buoc"><h4>Bước 6 – Kỵ thần</h4>' + p(b6 + ' Bài giảng: hành nào <b>thừa mứa</b> đến mức phá cân bằng các hành khác thì thành kỵ thần – kể cả Quan Sát, Ấn… vốn là thần tốt.') + '</div>';
+    h += '<div class="buoc"><h4>Bước 6 – Kỵ thần</h4>' + p(b6 + (dt.phep === 'tb' ? '' : ' Bài giảng: hành nào <b>thừa mứa</b> đến mức phá cân bằng các hành khác thì thành kỵ thần – kể cả Quan Sát, Ấn… vốn là thần tốt.')) + '</div>';
+    if (dt.phep === 'tb') h += p('<small class="mota">Đang dùng cách Tử Bình (phù ức, điều hậu), chưa xét thông quan và bệnh dược. Bài giảng còn có cách đếm thừa, thiếu, có thể cho kết quả ngược lại; đổi ở “Tùy chọn nâng cao” trong phần nhập thông tin.</small>');
+    else if (dt.trungHoa) h += p('<small class="mota">Thân trung hòa nên phù ức chưa kết luận được; phần này tạm dùng cách thừa, thiếu.</small>');
     // 3 tiêu chuẩn chọn hỷ thần của bài giảng (buổi 16, 19)
     var tc1 = dt.dieuHau ? dt.dieuHau.ghiChu : 'Mùa sinh không chèn ép Nhật chủ đáng kể – tiêu chuẩn này không đòi hỏi thêm hành nào.';
     var nghe = [
@@ -240,7 +247,7 @@
     h += '<div class="buoc"><h4>Bước 7 – Đối chiếu 3 tiêu chuẩn chọn hỷ thần của thầy (buổi 16, 19)</h4>' +
       p('Thầy nói chọn hỷ thần “không đơn giản”, có <b>3 tiêu chuẩn</b>, và một lá số thường có <b>2–3 hỷ thần</b>, nên mỗi người xem có thể nói khác nhau – quan trọng là hiểu tác dụng của từng hành:') +
       '<ol class="dk-list"><li><b>Theo tháng sinh</b> – chọn hành làm dịu sức ép của mùa sinh lên Nhật chủ: ' + tc1 + '</li>' +
-      '<li><b>Theo thừa – thiếu</b> – chọn hành vừa làm hao hành thừa vừa bù hành thiếu (ví dụ của thầy: Giáp Mộc, Hỏa nhiều, thiếu Kim → Thổ là hỷ thần vì Thổ hút bớt Hỏa và sinh Kim): kết quả là các bước 4–5 ở trên → ' + tagHanh(dt.dung) + ', ' + tagHanh(dt.hy) + '.</li>' +
+      '<li><b>Theo thừa – thiếu</b> – chọn hành vừa làm hao hành thừa vừa bù hành thiếu (ví dụ của thầy: Giáp Mộc, Hỏa nhiều, thiếu Kim → Thổ là hỷ thần vì Thổ hút bớt Hỏa và sinh Kim): ' + (dt.phep === 'tb' ? 'đây là cách thứ hai, lá số này đang đọc theo Tử Bình ở các bước trên.' : 'kết quả là các bước 4–5 ở trên → ' + tagHanh(dt.dung) + ', ' + tagHanh(dt.hy) + '.') + '</li>' +
       '<li><b>Theo công việc hiện tại</b> – mỗi hoàn cảnh cần một nhóm thập thần khác nhau:<ul>' +
       nghe.map(function (n) { return '<li>' + n[0] + ': cần ' + n[2] + ' → ' + n[1].map(function (g) { return tagHanh(H(g)); }).join(' + ') + '</li>'; }).join('') +
       '</ul></li></ol>' +
@@ -327,7 +334,7 @@
     else doi.push('Bạn được lệnh tháng nên sức khá vững, trừ khi vận gặp quá nhiều Tài hoặc Quan Sát.');
     if (vs.thauCan && vs.thauCan.length) doi.push('Bạn có thấu căn ở chi ngày ' + cs.CHI[ls.tru[2].chi] + ': năm hoặc vận xung (nặng nhất), hình, hại chữ này sẽ làm sức giảm.');
     if (nhuoc) doi.push('Nhược không có nghĩa là xấu: người có Ấn hoặc Tỷ Kiếp thường nhờ trưởng bối, anh em, việc học mà vững dần theo thời gian.');
-    doi.push('Nhược không tự động cần thêm Ấn, vượng cũng không tự động cần tiết bớt: chọn dụng thần còn phải xem hành nào đang thừa, hành nào thiếu, như đã giải thích ở trên.');
+    if (ls.dungThan.phep !== 'tb') doi.push('Nhược không tự động cần thêm Ấn, vượng cũng không tự động cần tiết bớt: chọn dụng thần còn phải xem hành nào đang thừa, hành nào thiếu, như đã giải thích ở trên.');
     return o + li(doi);
   }
   // Kỵ thần: vì sao kỵ, biểu hiện, giai đoạn cần để ý và cách điều hòa

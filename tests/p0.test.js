@@ -34,6 +34,22 @@ kiem("bước 4 không khuyên tăng hành kỵ", !/(Hành nên tăng|cần nh�
 console.log("Dụng theo cách thừa, thiếu:", appThay, "| score", kq.bt.vuongSuy.score.toFixed(1), kq.bt.vuongSuy.muc);
 kiem("không còn điểm cộng trừ cơ học", !/nhiều thử thách rõ|thuận lợi rõ/.test(r.html));
 
+// Trang Bát Tự mặc định Tử Bình, khớp Hợp Tham
+const mauBT = { y: 2002, m: 3, d: 15, h: 15, mi: 5, tz: 7, gioiTinh: "nu", tyMuon: "sau" };
+const tb = BT.ls.lapLaSo(mauBT).dungThan;
+kiem("Bát Tự: dụng Kim, hỉ Thủy", tb.phep === "tb" && tb.dung === 3 && tb.hy === 4);
+kiem("Bát Tự: kỵ Thổ, Mộc, Hỏa", [...tb.ky].sort().join() === "0,1,2");
+kiem("Bát Tự: vẫn chọn được thừa, thiếu", BT.ls.lapLaSo({ ...mauBT, phep: "thay" }).dungThan.phep === "thay");
+kiem("Hợp Tham vẫn giữ riêng cách thừa, thiếu", BT.cs.HANH[r.cach.thay.dung[0]] === "Thổ");
+let lech = 0, soLa = 0;
+for (let y = 1960; y < 2010; y += 3) for (let m = 1; m <= 12; m += 2) {
+  const ls = BT.ls.lapLaSo({ ...mauBT, y, m }), a = ls.dungThan, b = HT.truongPhuUc(ls);
+  if (a.phep !== "tb") continue;
+  soLa++;
+  if (a.dung !== b.dung[0] || !b.hy.includes(a.hy) || [...a.ky].some((k) => !b.ky.includes(k))) lech++;
+}
+kiem("hai trang cùng kết quả Tử Bình trên " + soLa + " lá", soLa > 50 && lech === 0);
+
 // Sát ranh giờ
 kiem("cachRanh <= 15", kq.cachRanh <= 15);
 kiem("có cảnh báo ở bước chuẩn hóa", kq.kiem.some((k) => /Giờ mặt trời/.test(k.ten) && k.tt === "canh"));
