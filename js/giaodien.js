@@ -128,7 +128,7 @@
   function phuHienThi(c) {
     return c.phu.filter(function (s) {
       if (laHoa(s.ten)) return false;
-      return trangThai.nangCao || CAT.indexOf(s.ten) >= 0 || SAT.indexOf(s.ten) >= 0;
+      return trangThai.nangCao || trangThai.bang || CAT.indexOf(s.ten) >= 0 || SAT.indexOf(s.ten) >= 0;
     });
   }
 
@@ -302,7 +302,7 @@
     var chip = function (x, cls) { return '<button type="button" class="lien-chip ' + cls + '" data-chon="' + x + '">' + esc(ten(x)) + " · " + CHI[x] + "</button>"; };
     var html = '<div class="ct"><div class="ct-dau"><div><h3>' + esc(c.ten) + (c.laThan ? '<span class="dau-son">Thân</span>' : "") + "</h3><p>" +
       esc(c.can + " " + c.chi) + " · đại vận " + c.daiVan + " · tiểu hạn " + esc(c.tieuHan) + "</p></div></div>";
-    if (tt.tom) html += '<div class="ct-the"><h4><i></i>Tổng quan cung</h4><p class="ct-tom">' + esc(tt.tom) + "</p></div>";
+    html += '<div class="ct-the"><h4><i></i>Tổng hợp cung</h4>' + TV.htmlTongCung(TV.tongCung(l, i)) + "</div>";
     html += '<div class="ct-the"><h4><i></i>Sao chính</h4>' + chinh + "</div>";
     html += '<div class="ct-the"><h4><i></i>Tương tác</h4><div class="grid gap-2">' +
       '<div class="lien-nhom"><small>Tam hợp</small>' + chip(m12(i + 4), "tam") + chip(m12(i + 8), "tam") + "</div>" +
@@ -324,11 +324,14 @@
         nc += '<dl class="so-lieu"><dt>Tên theo đại vận</dt><dd>' + esc(v.tenDaiVan[i]) + "</dd><dt>Tên theo tiểu vận</dt><dd>" + esc(v.tenTieuVan[i]) + "</dd><dt>Nguyệt hạn</dt><dd>tháng " + v.thangTaiCung[i] + "</dd></dl>";
       }
       html += '<div class="ct-the"><h4><i></i>Nâng cao</h4><div class="grid gap-2">' + nc + "</div></div>";
-    } else if (v) {
+    } else if (khac.length) {
+      html += '<details class="ct-the ct-bang"><summary>Xem thêm bàng tinh (' + khac.length + ")</summary>" + nhomSao(khac) + "</details>";
+    }
+    if (!trangThai.nangCao && v) {
       html += '<div class="ct-the"><h4><i></i>Theo năm xem</h4><dl class="so-lieu"><dt>Nguyệt hạn</dt><dd>tháng ' + v.thangTaiCung[i] + "</dd></dl></div>";
     }
-    html += '<div class="ct-the"><h4><i></i>Lời khuyên ngắn</h4>';
-    if (tt.nen) html += '<p class="loi-khuyen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>' + esc(tt.nen) + "</span></p>";
+    html += '<div class="ct-the"><h4><i></i>Luận đầy đủ</h4>';
+    if (tt.nen && trangThai.nangCao) html += '<p class="loi-khuyen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>' + esc(tt.nen) + "</span></p>";
     html += '<p class="ghi-luan mt-3"><button type="button" class="nut-xem" data-xem-cung="' + esc(c.ten) + '">Xem luận giải chi tiết ›</button></p></div></div>';
     var ct = $("chi-tiet");
     ct.innerHTML = html; ct.hidden = false;
@@ -708,6 +711,7 @@
 
   function datCheDo(nc, ve) {
     trangThai.nangCao = nc;
+    $("bang-phu").hidden = nc; // Nâng cao đã hiện đủ mọi sao
     Array.prototype.forEach.call(document.querySelectorAll("[data-chedo]"), function (b) {
       b.setAttribute("aria-pressed", String((b.getAttribute("data-chedo") === "nangcao") === nc));
     });
@@ -765,6 +769,14 @@
       r.addEventListener("change", function () { dienGio(); document.querySelector(".nhuan").hidden = docLich() !== "am"; });
     });
     $("form").addEventListener("submit", function (e) { e.preventDefault(); lap(); });
+    $("bang-phu").addEventListener("click", function () {
+      trangThai.bang = !trangThai.bang;
+      this.setAttribute("aria-pressed", String(trangThai.bang));
+      this.textContent = trangThai.bang ? "Thu gọn bàng tinh" : "Xem thêm bàng tinh";
+      if (!trangThai.la) return;
+      veLuoi();
+      if (trangThai.chon !== null) chonCung(trangThai.chon);
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-chedo]"), function (b) {
       b.addEventListener("click", function () { datCheDo(b.getAttribute("data-chedo") === "nangcao", true); });
     });

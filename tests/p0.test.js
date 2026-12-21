@@ -84,5 +84,24 @@ TV.datTuHoa(false, false); kiem("trả về bảng mặc định", TV.TU_HOA[8].
 kiem("không còn gọi Tailwind CDN", !/cdn\.tailwindcss/.test(await Deno.readTextFile(new URL("index.html", goc_))));
 kiem("dữ liệu lớn không nạp cùng trang", !/<script src="js\/luan-(lql|nhhx)/.test(await Deno.readTextFile(new URL("index.html", goc_))));
 
+// Tổng hợp cung: 2 mạnh, 2 thận trọng, 1 gợi ý
+await nap("js/tong-cung.js");
+const cungTen = (l, t) => TV.tongCung(l, l.cung.findIndex((c) => c.ten === t));
+const du = [...Array(12).keys()].every((i) => { const x = TV.tongCung(la, i); return x.manh.length === 2 && x.than.length === 2 && x.goiY; });
+kiem("lá mẫu: cung nào cũng đủ 2 mạnh, 2 thận trọng, 1 gợi ý", du);
+kiem("Thái Âm hãm ở Tài Bạch: nói kỷ luật tích lũy", /kỷ luật tích lũy/.test(cungTen(la, "Tài Bạch").than.join()));
+kiem("Thái Dương hãm có Lộc Tồn: nêu điểm đỡ", /Lộc Tồn đi cùng/.test(cungTen(la, "Quan Lộc").manh.join()));
+const dt = cungTen(la, "Điền Trạch");
+kiem("Vũ Khúc Kỵ ở Điền: mua dễ bán khó, giấy tờ", /mua dễ bán khó/.test(dt.than.join()) && /giấy tờ/.test(dt.than.join()));
+kiem("bốn thẻ Tổng quan", TV.tongQuan4(la).length === 4 && TV.tongQuan4(la).every((t) => t.y.length >= 2 && t.goiY));
+let cau = "", thieu = 0, soLa2 = 0;
+for (let y = 1950; y < 2010; y += 7) for (let m = 1; m <= 12; m++) for (const gioiTinh of ["nam", "nu"]) {
+  const l = TV.anLaSo({ duong: { y, m, d: 1 + ((y + m) % 28), h: (y + m * 5) % 23 }, gioiTinh });
+  soLa2++;
+  for (let i = 0; i < 12; i++) { const x = TV.tongCung(l, i); if (!x.manh.length || !x.than.length || !x.goiY) thieu++; cau += x.manh.join(" ") + " " + x.than.join(" ") + " " + x.goiY + " "; }
+}
+kiem("không cung nào trống trên " + soLa2 + " lá (" + thieu + " cung thiếu)", thieu === 0);
+kiem("không có lời phán cứng, hù dọa", !/yểu|khắc chồng|khắc vợ|phá sản|nghèo|mất nhà|chết|ly hôn|undefined/i.test(cau));
+
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

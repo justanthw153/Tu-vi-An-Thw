@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="css/giaodien.css?v=33">
+<link rel="stylesheet" href="css/giaodien.css?v=35">
 <!-- Lớp tiện ích Tailwind 3.4.17 đã dựng sẵn; thêm lớp mới vào HTML hoặc JS thì viết thêm quy tắc vào giaodien.css. -->
 <link rel="stylesheet" href="css/tw.css">
 </head>
@@ -92,7 +92,8 @@
           </div>
           <div id="han" class="han-chips"></div>
         </div>
-        <button type="button" id="an-phu" class="nut-phu ml-auto" aria-pressed="false">
+        <button type="button" id="bang-phu" class="nut-phu ml-auto" aria-pressed="false">Xem thêm bàng tinh</button>
+        <button type="button" id="an-phu" class="nut-phu" aria-pressed="false">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
           <span id="an-phu-chu">Ẩn phụ tinh</span>
         </button>
@@ -206,6 +207,7 @@
 
 <footer class="cuoi mx-auto max-w-[1500px] border-t border-ke px-4 py-5 lg:px-6">
   <p>Bàn sao an theo Tử Vi Việt Nam, kiểu phổ biến. Lịch âm tính theo múi giờ Việt Nam. Thông tin nhập chỉ xử lý trên máy của bạn.</p>
+  <p>Nguồn quy tắc: an sao theo bảng Phổ biến của tuvi.cohoc.net (riêng Mệnh chủ, nguyệt hạn, lưu niên theo bài giảng Tử Vi Nam phái); Tứ Hóa mặc định theo bài giảng. Phần tổng hợp mỗi cung xếp theo thứ tự: chính tinh và tam phương, Tứ Hóa và Tuần Triệt, lục cát lục sát, bàng tinh. Phần mềm khác có thể dùng quy ước khác.</p>
 </footer>
 
 <button type="button" id="len-dau" class="len-dau" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
@@ -250,8 +252,9 @@
         <summary>Tùy chọn học phái <small>chỉ áp dụng ở Nâng cao</small></summary>
         <label>Tháng nhuận <select id="hp-nhuan"><option value="thangGoc">Tính như tháng gốc (mặc định)</option><option value="chia15">Chia đôi ở ngày 15</option></select></label>
         <label>Giờ Tý muộn (23h) <select id="hp-ty"><option value="sau">Tính sang ngày sau (mặc định)</option><option value="cungNgay">Giữ ngày hôm đó</option></select></label>
-        <label>Tứ Hóa can Canh <select id="hp-canh"><option value="">Âm Khoa, Đồng Kỵ (mặc định)</option><option value="1">Dị bản: Đồng Khoa, Âm Kỵ</option></select></label>
-        <label>Tứ Hóa can Nhâm <select id="hp-nham"><option value="">Tả Phù Khoa (mặc định)</option><option value="1">Dị bản: Thiên Phủ Khoa</option></select></label>
+        <label>Tứ Hóa can Canh <select id="hp-canh"><option value="">Âm Khoa, Đồng Kỵ (mặc định, Nam phái)</option><option value="1">Dị bản theo tài liệu Toàn Thư: Đồng Khoa, Âm Kỵ</option></select></label>
+        <label>Tứ Hóa can Nhâm <select id="hp-nham"><option value="">Tả Phù Khoa (mặc định, Nam phái)</option><option value="1">Dị bản theo tài liệu Toàn Thư: Thiên Phủ Khoa</option></select></label>
+        <p class="hp-ghi">Tuần, Triệt: ứng dụng hiểu là làm giảm và làm chậm. Với sao hãm, giảm cũng có nghĩa là bớt bất lợi. Không tính thành cách phản vi kỳ.</p>
       </details>
       <fieldset class="chon">
         <legend>Giới tính</legend>
@@ -296,7 +299,8 @@
 <script src="js/luan-hoa.js"></script>
 <script src="js/luan-tonghop.js"></script>
 <script src="js/luan-van.js"></script>
-<script src="js/giaodien.js?v=4"></script>
-<script src="js/giaodien-moi.js?v=6"></script>
+<script src="js/tong-cung.js?v=1"></script>
+<script src="js/giaodien.js?v=5"></script>
+<script src="js/giaodien-moi.js?v=7"></script>
 </body>
 </html>

@@ -559,3 +559,17 @@ input[type=radio], input[type=checkbox] { accent-color: var(--son); }
 .gio-phu label{display:block;margin-top:.5rem}
 /* Điện thoại hẹp: bỏ biểu tượng để tên app không bị cắt chữ */
 @media(max-width:430px){.thuong-hieu svg{display:none}.thuong-hieu h1{font-size:17px}}
+/* Tổng hợp cung: điểm mạnh, cần thận trọng, gợi ý */
+.tc h5{margin:.55rem 0 .15rem;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#3f6b3f}
+.tc .tc-t h5{color:#b83b2b}
+.tc ul{margin:0;padding-left:1.1rem;list-style:disc}
+.tc li{font-size:13.5px;line-height:1.5}
+.tc-lv{font-size:12px;color:var(--chu-3)}
+.tc-goi{margin-top:.55rem;font-size:13.5px;line-height:1.5}
+.khoi.tc-the li:nth-child(n+3){display:list-item}
+.khoi.tc-the li.tc-t::before{background:var(--son)}
+.khoi.tc-the li b{display:inline-block;margin-right:4px;font-size:11.5px;color:var(--chu-3)}
+.ct-bang summary{cursor:pointer;font-weight:600;font-size:13px}
+.hp-ghi{margin-top:.5rem;font-size:12px;color:var(--chu-3)}
+.o.truoc{box-shadow:inset 0 0 0 2px rgba(180,131,62,.45)}
+#bang-phu{font-size:12.5px}
