@@ -51,7 +51,7 @@ window.TV = window.TV || {};
     if (!ban.length) ban = ["Bài giảng chưa có mục riêng cho sao này ở cung " + tenCung + ", nên dưới đây là tính chất chung của sao."].concat(R.manh.slice(0, 2).map(function (s) { return "Mặt mạnh: " + cham(s); }), R.than.slice(0, 2).map(function (s) { return "Cần thận trọng: " + cham(s); }));
     them("Với sao này, bạn ra sao", "What", ban.concat(S.combo));
 
-    them("Phụ tinh và sao đi cùng nói thêm", "What", S.phu.filter(function (s) { return !trungY(s, ban); }));
+    them("Phụ tinh và sao đi cùng nói thêm", "What", S.phu.filter(function (s) { return !trungY(s, ban); }).slice(0, nangCao ? 14 : 7));
 
     // 4. Người xung quanh cung này
     var nguoi = S.nguoi.slice();

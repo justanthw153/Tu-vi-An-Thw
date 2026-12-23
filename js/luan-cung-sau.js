@@ -248,6 +248,96 @@ window.TV = window.TV || {};
     }
   };
   var SAT_NHE = { "Đà La": "Đà La thuộc lục sát, vào Mệnh, Tài, Quan, Điền thì dễ làm chậm trễ, trì trệ và hao tổn; cần xét kỹ miếu hãm. Nên thận trọng, tránh đầu tư liều lĩnh, học thêm kiến thức tài chính, hỏi người có kinh nghiệm và giữ sức khỏe để bền sức." };
+  // ===== Phụ tinh còn lại: tính chất chung (sổ tay 18, 29–32) =====
+  var PHU_Y = {
+    "Phi Liêm": "Phi Liêm: nhanh, lưu động, bấp bênh, hành tung bất định, hay đi một mình; gần Thiên Mã nhưng nhanh hơn.",
+    "Bát Tọa": "Bát Tọa thuộc nhóm lục cát, đi cặp với Tam Thai và chậm hơn Tam Thai.",
+    "Tam Thai": "Tam Thai thuộc nhóm lục cát, đi cặp với Bát Tọa và mềm hơn Bát Tọa.",
+    "Tấu Thư": "Tấu Thư là văn tinh như Xương, Khúc: hợp học, viết, trình bày, văn nghệ, thi cử. Còn có cách xem cho rằng Tấu Thư là phúc ấm, thư thái, cởi mở, biệt tài ăn nói, hòa nhã.",
+    "Phá Toái": "Phá Toái là hung tinh nhỏ: phá ngang, bồng bột, nhỏ mà dai dẳng. Bạn năng động nhưng cả thèm chóng chán, dễ bỏ ngang, thích được khen; điểm tốt là tỉ mỉ, phân tích giỏi, có sáng kiến độc đáo.",
+    "Tướng Quân": "Tướng Quân có uy, thẳng thắn, bộc trực, dám đi đầu sóng ngọn gió, khó khuất phục; đi cùng tự ái cao và hơi bướng.",
+    "Đại Hao": "Đại Hao thuộc lục bại tinh: chi ra thu vào liên tục, hay có thay đổi lớn, hợp việc chế biến, sản xuất, vận chuyển. Cái nết có chỗ chưa ổn, nhẹ hơn sát tinh.",
+    "Tiểu Hao": "Tiểu Hao thuộc lục bại tinh: chi ra thu vào liên tục, thay đổi từ từ, hợp việc chế biến, sản xuất, vận chuyển. Cái nết có chỗ chưa ổn, nhẹ hơn sát tinh.",
+    "Đẩu Quân": "Đẩu Quân khó tính, giữ tiền, khá keo, quản tiền kỹ, cứng đầu.",
+    "Thanh Long": "Thanh Long là việc vui, điều mới, mua sắm; người điềm đạm, sạch sẽ, ngăn nắp, tươm tất, nho nhã.",
+    "Thiên Khốc": "Thiên Khốc thuộc lục bại tinh: hay buồn khó nói, thuyết phục bằng cảm xúc; hay nhất ở Tý, Ngọ vì học được cách hy sinh, thành công về sau.",
+    "Thiên Hư": "Thiên Hư thuộc lục bại tinh: hay buồn khó nói, thuyết phục bằng cảm xúc; hay nhất ở Tý, Ngọ vì học được cách hy sinh, thành công về sau.",
+    "Lưu Hà": "Lưu Hà là tiểu sát tinh (thiên sát, đi cặp với Kiếp Sát); gặp Quốc Ấn thì thành dấu ấn, bạn giữ nhiều kỷ niệm.",
+    "Quan Phủ": "Quan Phủ gần Thái Tuế: liên quan kiện tụng, kiểm tra, phân xử nên lưu kỹ giấy tờ; chỉ khi có thêm sát tinh mới dính kiện cáo. Kín tiếng, hơi u uất, khó gần.",
+    "Quan Phù": "Quan Phù: khép kín, nguyên tắc, cố chấp, coi trọng truyền thống; bên cạnh đó là công bằng, hợp thế win-win, có lợi thế thương lượng.",
+    "Thiên Trù": "Thiên Trù (bếp) đáp ứng ngay điều đang thiếu: đồ ăn đa dạng, dồi dào trước mắt, để lâu thì hỏng nên chia sẻ; cũng là nơi tụ họp.",
+    "Phục Binh": "Phục Binh: bằng mặt không bằng lòng; bất bình thì không nói thẳng mà đi nói với người thứ ba; hay bỏ sót, bỏ lơ; có kiểu sắp đặt gài người; tính quân đội, hợp phục chế, sửa đồ. Hành Hỏa, nóng.",
+    "Thiên Hỉ": "Thiên Hỉ cùng Đào Hoa, Hồng Loan thuộc bộ dễ được thích, dễ thu hút.",
+    "Hồng Loan": "Hồng Loan cùng Đào Hoa là bộ dễ được thích, dễ thu hút; Đào Hoa là hứa hẹn nên dễ chạy theo lời hứa không thật.",
+    "Đào Hoa": "Đào Hoa dễ được thích, thu hút; Đào Hoa là hứa hẹn nên dễ chạy theo lời hứa không thật.",
+    "Văn Tinh": "Văn Tinh là văn tinh: hợp học, viết, trình bày, văn nghệ, thi cử.",
+    "Phượng Các": "Phượng Các là cát tinh, đi cùng Giải Thần.",
+    "Giải Thần": "Giải Thần là cát tinh, đi cùng Phượng Các, có tính giải bớt điều hung.",
+    "Bệnh Phù": "Bệnh Phù: nói về sức khỏe, tật xấu; chậm chạp, hay lo, dễ rối, trục trặc; nhưng cũng là kiên trì, sống chung với rủi ro. Bạn hay ôm chuyện người khác, dọn hậu quả cho người, ôm thiệt.",
+    "Trực Phù": "Trực Phù: nhẹ nhàng, nhu thuận, giữ bình an; bạn hay ôm chuyện người khác, dọn hậu quả cho người, ôm thiệt. Nhưng cũng đa nghi, do dự, bị động, thấy tận mắt mới tin, dễ lỡ cơ hội.",
+    "Đường Phù": "Đường Phù thẳng thắn, đối với Đà La là trầm và che giấu.",
+    "Hỉ Thần": "Hỉ Thần là niềm vui nhỏ, may mắn, nhẹ nhàng, uyển chuyển; bạn đổi một phần tiền lấy giá trị tinh thần.",
+    "Ân Quang": "Ân Quang mềm, nhu hòa, có tâm cứu giúp, thích việc phúc thiện, biết sợ nhân quả nên hàm dưỡng; thích bảo bọc người xung quanh.",
+    "Thiên Quý": "Thiên Quý mềm, nhu hòa, có tâm cứu giúp, thích việc phúc thiện, biết sợ nhân quả nên hàm dưỡng; thích bảo bọc người xung quanh.",
+    "Thiên Phúc": "Thiên Phúc mềm, nhu hòa, có tâm cứu giúp, thích việc phúc thiện, biết sợ nhân quả nên hàm dưỡng. Có quan niệm rằng Thiên Phúc cho khả năng cảm điều vô hình.",
+    "Quốc Ấn": "Quốc Ấn là quyền sinh sát, quyết định; cùng Tướng Quân, Thiên Hình, Phục Binh thành bộ gợi quân đội, dịch vụ cộng đồng.",
+    "Bác Sĩ": "Bác Sĩ nghĩa là bác học: trí tuệ, kiến thức uyên thâm, theo hướng đầu tư bền; chữ này không chỉ nói người làm nghề y. Nên đi với Lộc Tồn để có người có tiền và người có kiến thức tá trợ nhau.",
+    "Hoa Cái": "Hoa Cái: linh tính, dự cảm; thiên về truyền đạo, phụng sự.",
+    "Thiên Tài": "Thiên Tài là nhân: nơi có Thiên Tài là nguyên nhân của chuyện ở cung này. Hành Thổ, trung tinh.",
+    "Thiên Thọ": "Thiên Thọ là quả: nơi có Thiên Thọ là kết quả phải trả hoặc được nhận. Hành Thổ, trung tinh; giảm hủy diệt, giảm chống phá.",
+    "Thiếu Dương": "Thiếu Dương: thông minh, sức trẻ, nhưng dễ nông nổi; đi với Thiên Không thì như lưng trời gãy cánh.",
+    "Thiên Không": "Thiên Không không phải sao xấu: vui, hoạt bát, lanh, nhưng thích trên cơ, ranh mãnh, cố quá thì gãy, cố biết điều không nên biết. Chú ý chừng mực.",
+    "Kiếp Sát": "Kiếp Sát: rất thông minh nhưng hay chèn ép người; cần cẩn thận chuyện bị lấy mất đồ.",
+    "Tang Môn": "Tang Môn: lo âu, nặng tình cảm, lan man, tiếc chuyện cũ, tự gieo nhận thức tiêu cực, nản chí, giữ buồn trong lòng. Tích đủ bất mãn thì bứt phá mạnh, phấn đấu vì sĩ diện.",
+    "Thiếu Âm": "Thiếu Âm: âm thầm, nhẫn nhịn, có khi yếu, do dự; bù lại có chiều sâu nội tâm, thu phục lòng người tốt.",
+    "Thiên La": "Thiên La (cùng Địa Võng) mang tính ám, tính tù: ràng buộc. Thiên La hành Kim, lộ hơn Địa Võng.",
+    "Tử Phù": "Tử Phù: hay thiệt thòi, ngang tàng, sẵn sàng đối đầu, nhưng cũng tự khép mình.",
+    "Nguyệt Đức": "Nguyệt Đức là đức của người mẹ, thuộc nhóm đức tinh: chuẩn mực ngầm, khác với luật lệ của vòng Thái Tuế.",
+    "Tuế Phá": "Tuế Phá: chống đối, đi ngược số đông, đập cũ xây mới, bảo vệ kẻ yếu; phá vì bất mãn.",
+    "Thai Phụ": "Thai Phụ thuộc nhóm vinh dự cùng Ân Quang, Thiên Quý: được thừa nhận sau một thắng lợi (giải thưởng, giấy khen, bằng cấp), gần như không có nghĩa xấu. Giấy tờ nhỏ, ngầm hiểu, như chỗ dựa."
+  };
+  var PHU_Y2 = {
+    "Bạch Hổ": "Bạch Hổ: uy quyền, gánh vác, giản dị, thẳng, thích điều hành; hành Kim, nói to, và hay lạnh lùng kiểu \"làm hết sức rồi, không cần thì tôi đi\". Thuộc lục bại tinh.",
+    "Thái Tuế": "Thái Tuế: chính danh, cái tôi, lập trường, lý lẽ; khí chất trầm tĩnh, ít nhiều khó tính. Bạn đúng trong một tập thể nào đó, ra ngoài tập thể thì chưa chắc đúng.",
+    "Điếu Khách": "Điếu Khách: năng động, cởi mở, tiếp thu nhanh cả tốt lẫn xấu, sĩ diện; hợp thương mại, marketing, truyền thông, nhưng dễ sa đà ăn chơi.",
+    "Long Đức": "Long Đức: đức quân tử, sòng phẳng, trọng đạo nghĩa, công bằng; là cách người trên đối đãi người dưới, điềm đạm, thấu hiểu.",
+    "Thiên Đức": "Thiên Đức: đức lớn của người gánh trọng trách; chuẩn mực ngầm của bạn.",
+    "Phúc Đức": "Sao Phúc Đức (vòng Thái Tuế): nhân ái, nuôi dưỡng, nghĩ đến hậu quả; cân bằng lại Thiếu Dương và Tử Phù.",
+    "Thiên Giải": "Thiên Giải giảm hủy diệt, giảm chống phá, giúp mềm lại và giảm tai họa.",
+    "Địa Giải": "Địa Giải là tâm địa hiền, giảm hủy diệt, giảm chống phá.",
+    "Phong Cáo": "Phong Cáo là vinh dự, được thừa nhận: giấy tờ lớn, công khai, hiệu lực cao, như ngọn cờ hay cáo thị; gần như không có nghĩa xấu.",
+    "Cô Thần": "Cô Thần ở cung nào thì người ở cung đó dễ tổn thương, và bạn tự cô lập về tinh thần: vẫn giao tiếp nhưng khó chia sẻ.",
+    "Quả Tú": "Quả Tú ở cung nào thì người ở cung đó dễ tổn thương, và bạn tự cô lập về tinh thần: vẫn giao tiếp nhưng khó chia sẻ.",
+    "Thiên Y": "Thiên Y gắn với y, dược, chữa trị, phác đồ; quần áo, thời trang; sưu tầm đồ lạ.",
+    "Thiên Riêu": "Thiên Riêu: tiềm thức mạnh, nhạy với cảm xúc người khác, nhưng dễ mơ hồ, nghĩ quẩn, diễn tả lan man, hay đa sầu. Gắn với y, dược, thời trang cùng Thiên Y.",
+    "Địa Võng": "Địa Võng (cùng Thiên La) mang tính ám, tính tù, ràng buộc; Địa Võng hành Thổ, ẩn và thâm trầm hơn Thiên La.",
+    "Thiên Thương": "Thiên Thương: sổ tay chưa có bài riêng về sao này, nên app chỉ ghi nhận sự có mặt.",
+    "Thiên Sứ": "Thiên Sứ: sổ tay chưa có bài riêng về sao này, nên app chỉ ghi nhận sự có mặt."
+  };
+  Object.keys(PHU_Y2).forEach(function (k) { PHU_Y[k] = PHU_Y2[k]; });
+  Object.keys(PHU_Y).forEach(function (k) { if (!NHAN_PHU[k]) NHAN_PHU[k] = [PHU_Y[k]]; });
+  ["Thiên Phúc", "Thiên Quan"].forEach(function (k) { /* câu tâm linh nằm ở Nâng cao */ });
+  NHAN_PHU["Thiên Phúc"] = ["Thiên Phúc mềm, nhu hòa, có tâm cứu giúp, thích việc phúc thiện, biết sợ nhân quả nên hàm dưỡng.", ["Có quan niệm rằng Thiên Phúc cho khả năng cảm điều vô hình.", 1]];
+  NHAN_PHU["Hoa Cái"] = ["Hoa Cái: linh tính, dự cảm.", ["Có quan niệm rằng Hoa Cái thiên về truyền đạo, phụng sự.", 1]];
+  // Phá Toái theo cung (Nam Việt), Quan Phù ở Điền
+  var PT = { "Tài Bạch": "chi vặt mà mất nhiều; nên chia nhỏ tiền", "Quan Lộc": "đang làm dễ bỏ ngang không báo trước", "Phu Thê": "hay cãi vì chuyện nhỏ, có người chen vào", "Điền Trạch": "nhà phải sửa liên tục, hàng xóm kiếm chuyện", "Nô Bộc": "có người bám theo làm phiền", "Tật Ách": "có tật nhỏ khó dứt", "Phúc Đức": "họ hàng dễ ly tán", "Huynh Đệ": "hay chấp nhặt" };
+  Object.keys(PT).forEach(function (cg) { (PHU_CUNG[cg] = PHU_CUNG[cg] || {})["Phá Toái"] = ["Phá Toái ở " + cg + ": " + PT[cg] + "."]; });
+  PHU_CUNG["Điền Trạch"]["Quan Phù"] = ["Quan Phù ở Điền: công bằng, win-win, nhưng cũng là chuyện phân chia, tranh chấp tài sản; nên giữ kỹ giấy tờ."];
+  PHU_CUNG["Phụ Mẫu"] = PHU_CUNG["Phụ Mẫu"] || {};
+  PHU_CUNG["Phụ Mẫu"]["Địa Giải"] = ["Địa Giải ở Phụ Mẫu: người đi trước của bạn có tâm địa hiền, và nếu có Thiên Thọ thì vẫn là người hiền."];
+  // sao đi cùng nhau (đối chiếu chéo trong cùng cung)
+  var CHEO = [
+    [["Phượng Các", "Thiên Tướng"], "Phượng Các cùng Thiên Tướng: bạn cảm nhận được trạng thái người khác qua hình tướng của họ."],
+    [["Phượng Các", "Thái Âm"], "Phượng Các cùng Thái Âm: quan hệ với mẹ tốt."],
+    [["Đào Hoa", "Thiên Không"], "Đào Hoa cùng Thiên Không: bạn biết người ta thích mình và biết đòi thứ mình muốn."],
+    [["Liêm Trinh", "Thiên Không"], "Liêm Trinh cùng Thiên Không: bạn dễ lấn ranh giới của người khác."],
+    [["Phá Quân", "Quan Phủ"], "Phá Quân cùng Quan Phủ: tư duy gỡ gạc, nên tránh cờ bạc."],
+    [["Phá Quân", "Điếu Khách"], "Phá Quân cùng Điếu Khách: tư duy gỡ gạc, nên tránh cờ bạc."],
+    [["Thiên Đồng", "Phục Binh"], "Thiên Đồng cùng Phục Binh: bạn giỏi chăm sóc khách hàng, hay tâm sự với người lạ."],
+    [["Phá Toái", "Phá Quân"], "Phá Toái cùng Phá Quân: lưỡng phá, sáng tạo, đi đầu."],
+    [["Phục Binh", "Thiên Hình", "Tướng Quân", "Quốc Ấn"], "Phục Binh, Thiên Hình, Tướng Quân, Quốc Ấn tụ lại thành bộ gợi quân đội, dịch vụ cộng đồng."],
+    [["Thiên Tài", "Thiên Thọ"], "Thiên Tài cùng Thiên Thọ: có nhân thì có quả ngay trong cùng một chỗ."]
+  ];
   function ten0(s) { return s.ten; }
   function phuNoi(la, i, nangCao) {
     var c = la.cung[i], ra = [], dung = {};
@@ -258,6 +348,7 @@ window.TV = window.TV || {};
       if (cc) cc.forEach(function (x) { dua(typeof x === "string" ? x : x[0], x[1]); });
       else if (gen) gen.forEach(function (x) { if (typeof x === "string") dua(x, 0); else if (typeof x[0] === "string") dua(x[0], x[1]); });
     });
+    CHEO.forEach(function (k) { if (k[0].every(function (n) { return nam.indexOf(n) >= 0; })) dua(k[1], 0); });
     // Hóa Kỵ: hiểu chính tinh (hoặc sao đi cùng) rồi mới xét Kỵ
     if (nam.indexOf("Hóa Kỵ") >= 0) {
       var host = c.sao.length ? c.sao.map(ten0).join(", ") : "sao Kỵ đi cùng";
