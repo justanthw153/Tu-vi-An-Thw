@@ -227,6 +227,84 @@ window.TV = window.TV || {};
     });
     return ra.join(" ");
   }
+  // ===== Bổ sung của Sang: phụ tinh, Hóa Kỵ, Điền Trạch, cung giáp =====
+  var DT = BS["Điền Trạch"] = BS["Điền Trạch"] || {};
+  (DT["Vũ Khúc"] = DT["Vũ Khúc"] || []).push(
+    ["ban", "Vũ Khúc rất ưa cung Điền vì Thổ sinh Kim: bạn có xu hướng gom nhiều đất đai, bất động sản. Cách gom là tiết kiệm, tích lũy từng phần nhỏ thành nền tảng; khác Thái Âm đi từ buôn bán. Điều này không có nghĩa chắc chắn dư dả, vì còn tùy sao đi cùng.", "ĐT-VK"],
+    ["ng", "Bạn có thể dựng cơ nghiệp cho cả dòng họ. Nhưng Vũ Khúc thuộc Kim nên có xu hướng cô độc: hãy chủ động giữ tình cảm với người thân.", "ĐT-VK"]);
+
+  var NHAN_PHU = {
+    "Hóa Kỵ": ["Hóa Kỵ là sự bon chen, vượt ngưỡng, phải tranh đấu, dễ bị rèm pha và mệt mỏi; Kỵ vào cung nào thì bạn mệt ở cung đó. Có cách ví von: thành tích của mình người khác hưởng, cơm đến miệng còn rơi. Nên làm việc chắc tay và rõ ràng để giảm thiệt thòi."],
+    "Lực Sĩ": ["Lực Sĩ chỉ sự khỏe mạnh, bền bỉ, thể lực tốt: hay ăn khỏe, ngủ khỏe, làm gì cũng khỏe. Biểu hiện cụ thể tùy bộ sao đi kèm."],
+    "Thiên Hình": ["Thiên Hình là hình phạt, hình luật, kỷ luật: tính nóng, nghiêm khắc, và hay gắn với chuyện đột ngột như té ngã, mổ xẻ, mất chức. Nên thận trọng ở năm hạn có Hình."],
+    "Thiên Quan": ["Thiên Quan thương người, từ tốn, nghiêng về giúp đỡ con người cụ thể. Làm bác sĩ thì chữa nhanh, tay nghề được nể; làm giáo viên thì đào tạo được nhiều học trò giỏi.", 0],
+    "Long Trì": ["Long Trì liên quan ao hồ, giếng nước. Có quan niệm cho rằng Long Trì thể hiện ở mũi: mũi to, dày, cuộn thì được xem là người có phúc về của cải.", 1]
+  };
+  NHAN_PHU["Thiên Quan"].push(["Người có Thiên Quan thường ưa tín ngưỡng, hay đi lễ.", 1]);
+  var PHU_CUNG = {
+    "Mệnh": { "Lực Sĩ": ["Lực Sĩ ở Mệnh: thường vóc người to cao, ít ốm yếu."] },
+    "Điền Trạch": {
+      "Long Trì": ["Long Trì ở Điền: nhà hoặc quanh nhà có ao hồ, giếng nước, bể nước. Xưa đào giếng rất công phu nên đó là dấu hiệu nhà có đầu tư. Đi cùng Phượng Các thì nhà đẹp, có cảnh quan, ngăn nắp."]
+    }
+  };
+  var SAT_NHE = { "Đà La": "Đà La thuộc lục sát, vào Mệnh, Tài, Quan, Điền thì dễ làm chậm trễ, trì trệ và hao tổn; cần xét kỹ miếu hãm. Nên thận trọng, tránh đầu tư liều lĩnh, học thêm kiến thức tài chính, hỏi người có kinh nghiệm và giữ sức khỏe để bền sức." };
+  function ten0(s) { return s.ten; }
+  function phuNoi(la, i, nangCao) {
+    var c = la.cung[i], ra = [], dung = {};
+    var nam = c.sao.concat(c.phu).map(ten0);
+    var dua = function (t, nc) { if (!t || dung[t] || (nc && !nangCao)) return; dung[t] = 1; ra.push(t); };
+    nam.forEach(function (n) {
+      var cc = (PHU_CUNG[c.ten] || {})[n], gen = NHAN_PHU[n];
+      if (cc) cc.forEach(function (x) { dua(typeof x === "string" ? x : x[0], x[1]); });
+      else if (gen) gen.forEach(function (x) { if (typeof x === "string") dua(x, 0); else if (typeof x[0] === "string") dua(x[0], x[1]); });
+    });
+    // Hóa Kỵ: hiểu chính tinh (hoặc sao đi cùng) rồi mới xét Kỵ
+    if (nam.indexOf("Hóa Kỵ") >= 0) {
+      var host = c.sao.length ? c.sao.map(ten0).join(", ") : "sao Kỵ đi cùng";
+      dua("Muốn hiểu Hóa Kỵ ở cung " + c.ten + " phải hiểu bản chất của " + host + " trước, rồi xét cung đang đóng: cùng một Kỵ nhưng gắn sao khác, cung khác thì ý nghĩa khác hẳn.", 0);
+    }
+    if (nam.indexOf("Vũ Khúc") >= 0) dua("Vũ Khúc là quyền lệnh tinh, vừa văn vừa võ, đứng đầu về lực lượng vũ trang và pháp chế, không chỉ là sao tiết kiệm. Người Vũ Khúc khôn khéo, linh hoạt, cẩn trọng lời nói, biết tằn tiện.", 0);
+    // Điền Trạch: môi trường quyền lực
+    if (c.ten === "Điền Trạch") {
+      var qd = ["Thiên Tướng", "Thiên Hình", "Quốc Ấn", "Phong Cáo"].filter(function (n) { return nam.indexOf(n) >= 0; });
+      if (qd.length >= 2) dua(qd.join(", ") + " ở Điền: môi trường sống gần cơ quan quyền lực, luật pháp, hành chính. Người nhà có thể làm nghề liên quan pháp luật hoặc quản lý; nhà thường có nếp nghiêm túc.", 0);
+      else if (nam.indexOf("Phong Cáo") >= 0 || nam.indexOf("Quốc Ấn") >= 0) dua((nam.indexOf("Phong Cáo") >= 0 ? "Phong Cáo" : "Quốc Ấn") + " ở Điền gợi môi trường gần cơ quan quyền lực, hành chính; nếu có thêm Thiên Tướng hoặc Thiên Hình thì rõ hơn.", 0);
+    }
+    // Đà La, Hóa Kỵ hãm ở Mệnh Tài Quan Điền
+    if (["Mệnh", "Tài Bạch", "Quan Lộc", "Điền Trạch"].indexOf(c.ten) >= 0) {
+      if (nam.indexOf("Đà La") >= 0) dua(SAT_NHE["Đà La"], 0);
+      var homTinh = c.sao.some(function (s) { return s.doSang === "H"; });
+      if (nam.indexOf("Hóa Kỵ") >= 0 && homTinh && (nam.indexOf("Thiên Hình") >= 0 || nam.indexOf("Đại Hao") >= 0))
+        dua("Hóa Kỵ với sao hãm, cùng Thiên Hình hoặc Đại Hao, vào Mệnh, Tài, Quan, Điền là bộ khó: dễ gặp trở ngại và hao tổn ở đúng lĩnh vực này. Nên thận trọng, tránh liều lĩnh, học thêm kiến thức, hỏi người có kinh nghiệm và giữ sức khỏe để bền sức.", 0);
+    }
+    return ra;
+  }
+  // Cung giáp: người xung quanh ảnh hưởng tới cung này (suy ra từ quy tắc cung giáp)
+  function giapNoi(la, i, tom) {
+    var g = [la.cung[(i + 11) % 12], la.cung[(i + 1) % 12]], mo = [];
+    g.forEach(function (k) {
+      var sao = k.sao.map(function (s) { return s.ten; });
+      var R = sao.length ? TV.tongCung(la, la.cung.indexOf(k)) : null;
+      var phu = k.phu.map(ten0).filter(function (n) { return /Kình|Đà|Hỏa|Linh|Không|Kiếp|Tả Phù|Hữu Bật|Khôi|Việt|Lộc Tồn|Hóa Kỵ|Hóa Lộc|Hóa Quyền|Hóa Khoa/.test(n); });
+      var m = "Cung giáp " + k.ten + " (" + (sao.join(", ") || "vô chính diệu") + ")";
+      if (R && R.manh[0]) m += ": " + R.manh[0].replace(/[.]$/, "").replace(/^./, function (x) { return x.toLowerCase(); });
+      if (phu.length) m += (R && R.manh[0] ? "; " : ": ") + "có " + phu.join(", ");
+      mo.push(m + ".");
+    });
+    if (tom) mo.unshift("Về " + tom + ", cung này luận qua hai cung giáp ở hai bên, vì đó là phần ảnh hưởng và sức ép từ người xung quanh:");
+    return mo;
+  }
+  // Thái Âm ở Mệnh, Vũ Khúc ở Điền: Mệnh trước, Điền sau
+  function chengCung(la, i) {
+    var c = la.cung[i], ra = [];
+    if (c.ten === "Mệnh" || c.ten === "Điền Trạch") {
+      var m = la.cung.filter(function (x) { return x.ten === "Mệnh"; })[0], d = la.cung.filter(function (x) { return x.ten === "Điền Trạch"; })[0];
+      var co = function (k, n) { return k.sao.some(function (s) { return s.ten === n; }); };
+      if (co(m, "Thái Âm") && co(d, "Vũ Khúc")) ra.push("Thái Âm ở Mệnh và Vũ Khúc ở Điền: Mệnh trước, Điền sau. Bạn kinh doanh có tiền rồi tiết kiệm mua dần cho nhiều lên; có xu hướng nghiêng về bất động sản, sửa sang rồi cho thuê hoặc bán lại, từng đồng nhỏ gom thành khối. Có thế mạnh này thì nên khiêm tốn, biết ơn người đã giúp mình và đừng tự mãn.");
+    }
+    return ra;
+  }
+
   function luanSau(la, i, nangCao) {
     var c = la.cung[i], ten = c.ten, g = GOC[ten] || ["", "", ""], bs = BS[ten] || {}, kq = { ban: [], ng: [], xa: [] };
     c.sao.forEach(function (s) {
@@ -236,8 +314,9 @@ window.TV = window.TV || {};
     if (g[1]) goc += " Về tâm lý, đó là " + g[1] + ".";
     if (g[2]) goc += " Về năng lực, đó là " + g[2] + ".";
     var nhom = NHOM[ten] != null ? "Cung này thuộc " + NHOM_TEN[NHOM[ten]] + "." : "";
-    return { goc: goc, nhom: nhom, ban: kq.ban, nguoi: kq.ng, xa: kq.xa, the: theCuaCung(la, i, nangCao), combo: comboSao(la, i) };
+    return { goc: goc, nhom: nhom, ban: kq.ban, nguoi: kq.ng, xa: kq.xa, the: theCuaCung(la, i, nangCao), combo: comboSao(la, i).concat(chengCung(la, i)), phu: phuNoi(la, i, nangCao), giap: giapNoi };
   }
   TV.luanSau = luanSau;
+  TV.giapNoi = giapNoi;
   TV.LUAN_SAU = BS;
 })(window.TV);
