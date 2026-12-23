@@ -112,7 +112,7 @@
     TV.TU_HOA[can].forEach(function (s, i) {
       if (s === tenSao) {
         var ten = ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"][i];
-        kq += '<i class="h ' + HOA[ten][1] + '">' + HOA[ten][0] + "</i>";
+        kq += '<i class="h ' + HOA[ten][1] + '" title="' + ten + '">' + ten + "</i>";
       }
     });
     return kq;
@@ -252,6 +252,42 @@
       "</dl></div></div>";
   }
 
+  // Nâng cao: thu cả bàn vừa khít khung (giữ nguyên bố cục máy tính), không bắt kéo ngang.
+  var KHO_THIET_KE = 760;
+  function vuaMan() {
+    var lu = $("luoi"), k = lu.parentNode;
+    if (!k || !k.classList.contains("luoi-khung")) return;
+    var nut = $("nut-co-lon");
+    var dat = function (z) { trangThai.zoom = z; };
+    var xoa = function () { lu.style.transform = ""; lu.style.width = ""; lu.style.minWidth = ""; k.style.height = ""; k.style.overflowX = ""; k.style.overflowY = ""; };
+    if (!lu.classList.contains("day")) { xoa(); dat(1); k.classList.remove("cuon-ngang"); if (nut) nut.hidden = true; return; }
+    var rong = k.clientWidth, z = Math.min(1, rong / KHO_THIET_KE), lon = k.getAttribute("data-lon") === "1";
+    if (!nut) {
+      nut = document.createElement("button"); nut.type = "button"; nut.id = "nut-co-lon"; nut.className = "nut-phu nut-co-lon";
+      nut.addEventListener("click", function () { var kk = $("luoi").parentNode; kk.setAttribute("data-lon", kk.getAttribute("data-lon") === "1" ? "0" : "1"); vuaMan(); if (trangThai.chon !== null) veLien(); });
+      k.parentNode.insertBefore(nut, k);
+    }
+    if (lon || z >= 0.999) {
+      xoa(); dat(1);
+      k.classList.toggle("cuon-ngang", lon && k.scrollWidth > k.clientWidth + 2);
+    } else {
+      xoa(); k.classList.remove("cuon-ngang");
+      lu.style.width = KHO_THIET_KE + "px"; lu.style.minWidth = "0"; lu.style.transform = "scale(" + z.toFixed(4) + ")"; lu.style.transformOrigin = "0 0";
+      k.style.overflowX = "hidden"; k.style.height = Math.ceil(lu.offsetHeight * z) + "px";
+      dat(z);
+    }
+    nut.hidden = z >= 0.999 && !lon;
+    nut.textContent = lon ? "Thu vừa màn hình" : "Phóng to bàn sao (vuốt ngang)";
+  }
+  if (window.ResizeObserver) {
+    var kh = null;
+    var theoDoi = function () {
+      var k = document.querySelector(".luoi-khung"); if (!k || kh === k) return; kh = k;
+      var cu = 0; new ResizeObserver(function () { var w = k.clientWidth; if (w !== cu) { cu = w; if (!$("luoi").hidden) { vuaMan(); if (trangThai.chon !== null) veLien(); } } }).observe(k);
+    };
+    document.addEventListener("DOMContentLoaded", theoDoi); theoDoi();
+  }
+
   function veLuoi() {
     var html = "";
     for (var i = 0; i < 12; i++) html += veO(i);
@@ -259,7 +295,7 @@
     $("luoi").innerHTML = html;
     // Điện thoại: khi xem đủ sao thì lưới rộng như máy tính và vuốt ngang.
     $("luoi").classList.toggle("day", !!(trangThai.bang || trangThai.nangCao));
-    (function () { var k = $("luoi").parentNode; if (k && k.classList.contains("luoi-khung")) requestAnimationFrame(function () { k.classList.toggle("cuon-ngang", k.scrollWidth > k.clientWidth + 2); }); })();
+    vuaMan();
     $("luoi").hidden = false; $("chu-giai").hidden = false; $("trong").hidden = true;
     Array.prototype.forEach.call(document.querySelectorAll(".o"), function (o) {
       o.addEventListener("click", function (e) {
@@ -278,16 +314,16 @@
   function veLien() {
     var i = trangThai.chon, khung = $("luoi"), svg = $("ve-lien");
     if (i === null || !svg) return;
-    var hk = khung.getBoundingClientRect();
+    var hk = khung.getBoundingClientRect(), z = trangThai.zoom || 1;
     // Neo đường vào mép ô gần tâm bàn nhất, để đường không đè lên chữ trong ô
-    var tamX = hk.width / 2, tamY = hk.height / 2;
+    var tamX = hk.width / z / 2, tamY = hk.height / z / 2;
     var kep = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
     var tam = function (x) {
       var o = khung.querySelector('.o[data-i="' + x + '"]').getBoundingClientRect();
-      return [kep(tamX, o.left - hk.left, o.right - hk.left), kep(tamY, o.top - hk.top, o.bottom - hk.top)];
+      return [kep(tamX, (o.left - hk.left) / z, (o.right - hk.left) / z), kep(tamY, (o.top - hk.top) / z, (o.bottom - hk.top) / z)];
     };
     var a = tam(i), b = tam(m12(i + 4)), c = tam(m12(i + 8)), d = tam(m12(i + 6));
-    svg.setAttribute("viewBox", "0 0 " + hk.width + " " + hk.height);
+    svg.setAttribute("viewBox", "0 0 " + hk.width / z + " " + hk.height / z);
     var duong = function (p, q, s) { return '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" ' + s + "/>"; };
     var vang = 'style="stroke:var(--vang);stroke-opacity:.6;stroke-width:1"';
     svg.innerHTML = duong(a, b, vang) + duong(b, c, vang) + duong(c, a, vang) +

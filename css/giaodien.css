@@ -663,4 +663,8 @@ body.co-ban [data-muc="luan"], body.co-ban #toc-ngang [data-tab="0"], body.co-ba
 .luoi.day .o-chi { font-size: 10.5px; }
 .luoi.day .chinh span.t { font-size: 15px; }
 .luoi-khung.cuon-ngang::before { content: "Vuốt ngang để xem hết lá số"; display: block; position: sticky; left: 0; margin-bottom: 4px; font: 500 11px var(--sans); color: var(--chu-3); }
-
+.nut-co-lon { margin: 0 0 6px; font-size: 12px; }
+.nut-co-lon[hidden] { display: none; }
+.luoi-khung { position: relative; }
+.o .h { white-space: nowrap; }
+.chinh span.t { flex-wrap: wrap; }
