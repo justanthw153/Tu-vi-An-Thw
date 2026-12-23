@@ -3,12 +3,12 @@
 globalThis.window = globalThis;
 const goc_ = new URL("../", import.meta.url);
 async function nap(p) { (0, eval)(await Deno.readTextFile(new URL(p, goc_))); }
-for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "luan-menh", "luan-than", "luan-tat", "luan-quan", "luan-tai", "luan-phu", "luan-cung", "luan-hoa", "luan-tonghop", "luan-van", "tong-cung", "luan-nhhx", "chu-de"]) await nap("js/" + f + ".js");
+for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "luan-menh", "luan-than", "luan-tat", "luan-quan", "luan-tai", "luan-phu", "luan-cung", "luan-hoa", "luan-tonghop", "luan-van", "tong-cung", "luan-nhhx", "luan-lql", "lien-ket", "chu-de"]) await nap("js/" + f + ".js");
 
 let dat = 0, hong = 0;
 const kiem = (ten, ok) => { if (ok) dat++; else { hong++; console.log("HỎNG:", ten); } };
 const rong = (x) => !x || (Array.isArray(x) && !x.length);
-const loi = /undefined|null|NaN|\[object|\bthầy\b|sao không/;
+const loi = /undefined|null|NaN|\[object|\bthầy\b|(^|[.;] )sao không/;
 
 let dem = 0;
 for (let n = 1950; n <= 2015; n += 5) for (const [m, d, h, g] of [[1, 5, 0, "nam"], [3, 15, 8, "nu"], [7, 20, 14, "nam"], [11, 28, 22, "nu"]]) {
@@ -17,7 +17,7 @@ for (let n = 1950; n <= 2015; n += 5) for (const [m, d, h, g] of [[1, 5, 0, "nam
   dem++;
   if (the.length !== 10) kiem("đủ 10 thẻ " + n + "-" + m, false);
   for (const t of the) if (rong(t.dacDiem) || rong(t.coHoi) || rong(t.luuY) || loi.test([t.dacDiem, t.coHoi, t.luuY, t.canCu].flat().join(" "))) kiem("thẻ " + t.id + " của " + d + "/" + m + "/" + n + " " + g, false);
-  if (hs.length !== 3 || hs.some((x) => !x[1] || loi.test(x[1]))) kiem("hồ sơ nhanh " + d + "/" + m + "/" + n, false);
+  if (hs.length < 3 || hs.length > 4 || hs.some((x) => !x[1] || loi.test(x[1]))) kiem("hồ sơ nhanh " + d + "/" + m + "/" + n, false);
 }
 kiem("đã quét " + dem + " lá số", dem === 56);
 
@@ -29,6 +29,12 @@ kiem("thẻ tổng kết có đúng 3 việc mỗi bên", theo("tong-ket").coHoi
 kiem("thẻ ngoại hình dùng bài giảng", !/Đang tải|chưa có mục/.test(theo("ngoai-hinh").dacDiem));
 kiem("lời ở mức Cơ bản không mở đầu bằng tên sao", !the.some((t) => [t.dacDiem, t.coHoi].flat().some((s) => /^(Hóa |Có Thiên|Lộc Tồn|Cung )/.test(s))));
 kiem("HTML thường không bung căn cứ, Nâng cao thì bung", !/cd-cc" open/.test(TV.htmlChuDe(mau, null, false)) && /cd-cc" open/.test(TV.htmlChuDe(mau, null, true)));
+
+kiem("thẻ có phần liên kết cung chiếu và vòng Tràng Sinh", the.every((x) => x.id === "ngoai-hinh" || x.id === "tong-ket" || (x.lienKet || []).length > 0));
+kiem("thẻ tính cách nêu Tràng Sinh của Mệnh", JSON.stringify(theo("tinh-cach").lienKet).includes("Vòng Tràng Sinh đóng"));
+kiem("không lọt câu chưa có trong bài giảng", !the.some((t) => [t.dacDiem, t.coHoi, t.luuY].flat().some((s) => /chưa có trong bài giảng|Phần riêng cho/.test(s))));
+kiem("không lặp cùng một câu giữa các thẻ", (() => { const m = new Map(); for (const t of the.filter((x) => x.id !== "tong-ket")) for (const s of [t.dacDiem, t.coHoi].flat()) if (s.length > 60) m.set(s, (m.get(s) || 0) + 1); return [...m.values()].every((n) => n === 1); })());
+for (const n of [1950, 1975, 2000]) { const l = TV.anLaSo({ duong: { y: n, m: 3, d: 15, h: 8 }, gioiTinh: "nam" }); for (let i = 0; i < 12; i++) kiem("liên kết cung " + i + " " + n, TV.lienKet(l, i, true).every((g) => g.y.length && !/undefined|bạn bạn/.test(g.y.join(" ")))); }
 
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

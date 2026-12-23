@@ -68,33 +68,74 @@ window.TV = window.TV || {};
     return c.ten + ": " + ds.join(", ");
   }
 
-  // Hồ sơ nhanh 30 giây
-  function hoSo(la) {
-    var menh = TV.tongCung(la, chiSo(la, "Mệnh")), quan = TV.tongCung(la, chiSo(la, "Quan Lộc"));
-    var than = TV.tongCung(la, TV.CHI.indexOf(la.than));
-    return [
-      ["Tính cách cốt lõi", noi(menh.manh[0])],
-      ["Khí chất nổi bật", noi(than.ten === "Mệnh" || than.ten === "Quan Lộc" ? menh.manh[1] : than.manh[0])],
-      ["Hướng phát triển chính", noi(quan.manh[0], quan.goiY)]
-    ];
+  // Lấy lời luận riêng theo cung từ các mô-đun luận (luan-quan, luan-tai, luan-phu, luan-tat, luan-menh, luan-than, luan-cung).
+  var TIEU_CUC = /\b(dễ|hay) (lo|nóng|bực|giận|ôm|mệt|hao|bị|cãi|nản|căng|sa|nghĩ nhiều|ấm ức)|khó |không (ổn|thuận|bền|cố định)|xa cách|bất đồng|ấm ức|rắc rối|thiệt|hao |tán|lo lắng|áp lực|bấp bênh|nặng nề|ngại|tránh/i;
+  function docCung(la, ten, tuoi) {
+    var p = null;
+    try {
+      if (ten === "Mệnh") p = TV.luanMenh(la, tuoi);
+      else if (ten === "Tật Ách") p = TV.luanTat(la, tuoi);
+      else if (ten === "Quan Lộc") p = TV.luanQuan(la);
+      else if (ten === "Tài Bạch") p = TV.luanTai(la);
+      else if (ten === "Phu Thê") p = TV.luanPhu(la);
+      else p = TV.luanCung(ten, la);
+    } catch (e) { p = null; }
+    var kq = [], nen = [], ghi = [];
+    if (p) {
+      var nguon = p.sao && p.sao.length && p.sao[0].ketQua ? p.sao : [p];
+      nguon.forEach(function (s) {
+        (s.ketQua || []).forEach(function (x) { kq.push(chu(x)); });
+        (s.nenLam || []).forEach(function (x) { nen.push(chu(x)); });
+        (s.ghi || []).forEach(function (x) { ghi.push(chu(x)); });
+      });
+    }
+    var sach = function (a) { return a.filter(function (s) { return s && !/chưa có trong bài giảng|Phần riêng cho|Sao [^.]{2,20} ở đây:/.test(s); }); };
+    kq = sach(kq); nen = sach(nen); ghi = sach(ghi);
+    return {
+      kq: kq, nen: nen, ghi: ghi,
+      tich: kq.filter(function (s) { return !TIEU_CUC.test(s); }), tieu: kq.filter(function (s) { return TIEU_CUC.test(s); })
+    };
   }
 
-  // van: kết quả TV.anVan của năm đang xem
-  function chuDe(la, van) {
+  // Hồ sơ nhanh 30 giây: lấy từ bộ sao, Mệnh và Thân, cung Quan Lộc
+  function hoSo(la) {
+    var d = TV.luanTongHop(la), q = docCung(la, "Quan Lộc"), m = docCung(la, "Mệnh");
+    var bo = d.bo && d.bo.ten ? d.bo : null;
+    var ra = [
+      ["Tính cách cốt lõi", noi(bo ? bo.la : m.kq[0])],
+      ["Khí chất nổi bật", noi(d.menhThan && d.menhThan[0] ? d.menhThan[0] : m.kq[1])],
+      ["Hướng phát triển chính", noi(bo ? bo.manh : q.kq[0], q.kq[0] === (bo && bo.manh && bo.manh[0]) ? "" : q.kq[0])]
+    ];
+    var vuong = bo ? bo.vuong : (m.tieu[0] ? [m.tieu[0]] : null);
+    if (vuong) ra.push(["Điều dễ vướng", noi(vuong)]);
+    return ra;
+  }
+
+  function chuDe(la, van, nangCao) {
     var idx = function (t) { return chiSo(la, t); };
     var iThan = TV.CHI.indexOf(la.than);
-    var R = {};
-    ["Mệnh", "Phụ Mẫu", "Phúc Đức", "Điền Trạch", "Quan Lộc", "Thiên Di", "Tật Ách", "Tài Bạch", "Phu Thê", "Nô Bộc"].forEach(function (t) { R[t] = TV.tongCung(la, idx(t)); });
-    var than = TV.tongCung(la, iThan), d = TV.luanTongHop(la);
+    var tuoi = van && van.tuoi || 25;
+    var P = {}, R = {}, used = {};
+    ["Mệnh", "Phụ Mẫu", "Phúc Đức", "Điền Trạch", "Quan Lộc", "Thiên Di", "Tật Ách", "Tài Bạch", "Phu Thê", "Nô Bộc"].forEach(function (t) { P[t] = docCung(la, t, tuoi); R[t] = TV.tongCung(la, idx(t)); });
+    var d = TV.luanTongHop(la);
     var deY = d.deY.map(function (x) { return x[0]; });
     var hutNB = R["Nô Bộc"].maNguon.indexOf("QS-01") >= 0;
+    // Lời riêng của cung trước; chưa có thì dùng bản chung theo sao.
+    var dung = function (s) { if (!s || used[s]) return ""; used[s] = 1; return s; };
+    var rieng = function (t, loai) { var ds = P[t][loai] || []; for (var j = 0; j < ds.length; j++) if (!used[ds[j]]) return dung(ds[j]); return ""; };
     var cc = function () {
       var ds = [];
       Array.prototype.forEach.call(arguments, function (i) { var s = canCuCung(la, i); if (ds.indexOf(s) < 0) ds.push(s); });
       return ds;
     };
     var the = [];
-    var them = function (id, ten, dacDiem, coHoi, luuY, canCu) { the.push({ id: id, ten: ten, dacDiem: dacDiem, coHoi: coHoi, luuY: luuY, canCu: canCu }); };
+    var CUNG_THE = { "ngoai-hinh": "Mệnh", "tinh-cach": "Mệnh", "su-nghiep": "Quan Lộc", "tien-tai": "Tài Bạch", "nha-dat": "Điền Trạch", "tinh-duyen": "Phu Thê", "suc-khoe": "Tật Ách", "van-han": "Mệnh", "rui-ro": "Mệnh", "tong-ket": "Mệnh" };
+    var trong = function (x) { return !x || (Array.isArray(x) && !x.length); };
+    var them = function (id, ten, dacDiem, coHoi, luuY, canCu, lien) {
+      var g = R[CUNG_THE[id]] || R["Mệnh"], thay = function (x, ...ds) { if (!trong(x)) return x; for (var j = 0; j < ds.length; j++) if (ds[j]) return noi(ds[j]); return "Mục này chưa có dữ kiện riêng cho lá số của bạn trong bài giảng."; };
+      dacDiem = thay(dacDiem, g.manh[0], g.manh[1]); coHoi = thay(coHoi, g.manh[1], g.manh[0], g.goiY); luuY = thay(luuY, g.than[0], g.goiY, g.canTranh && g.canTranh[0]);
+      the.push({ id: id, ten: ten, dacDiem: dacDiem, coHoi: coHoi, luuY: luuY, canCu: canCu, lienKet: lien || [] }); };
+    var lk = function (t) { return TV.lienKet ? TV.lienKet(la, idx(t), !!nangCao) : []; };
 
     // 1. Ngoại hình: lấy từ bài giảng (tải sau); chưa có thì nói rõ, không tự bịa.
     var nh = TV.nhNgoaiHinh ? TV.nhNgoaiHinh(la, false) : null;
@@ -103,38 +144,45 @@ window.TV = window.TV || {};
     var cho = nh ? "Bài giảng chưa có mục ngoại hình riêng cho lá số này." : "Đang tải phần ngoại hình…";
     them("ngoai-hinh", "Đặc điểm & Ngoại hình",
       noi(cauNH(nhM, 0)) || cho,
-      noi(cauNH(nhM, 1), cauNH(nhT, 0)) || noi(R["Mệnh"].manh[0]),
-      noi(hutNB ? R["Nô Bộc"].manh[0] : "", "Vóc dáng còn phụ thuộc di truyền, nếp sống và sức khỏe; hãy xem đây là nét để đối chiếu"),
-      cc(idx("Mệnh"), iThan, idx("Phụ Mẫu")).concat("Bản mệnh " + la.banMenh.ten));
+      noi(cauNH(nhM, 1), cauNH(nhT, 0)) || noi(dung(R["Mệnh"].manh[0])),
+      noi(hutNB ? dung(R["Nô Bộc"].manh[0]) : "", "Vóc dáng còn phụ thuộc di truyền, nếp sống và sức khỏe; hãy xem đây là nét để đối chiếu"),
+      cc(idx("Mệnh"), iThan, idx("Phụ Mẫu")).concat("Bản mệnh " + la.banMenh.ten), []);
 
     them("tinh-cach", "Tính cách & Nội tâm",
-      noi(R["Mệnh"].manh[0], R["Phúc Đức"].manh[0]), noi(R["Mệnh"].manh[1], R["Tật Ách"].manh[0]),
-      noi(R["Mệnh"].than[0], R["Phúc Đức"].than[0]), cc(idx("Mệnh"), idx("Phúc Đức"), idx("Tật Ách")));
+      noi(rieng("Mệnh", "kq", 0), rieng("Phúc Đức", "kq", 0)),
+      noi(rieng("Mệnh", "tich", 0) || dung(R["Mệnh"].manh[0]), rieng("Phúc Đức", "tich", 0) || dung(R["Phúc Đức"].manh[0])),
+      noi(rieng("Mệnh", "tieu", 0) || dung(R["Mệnh"].than[0]), rieng("Tật Ách", "tieu", 0), rieng("Mệnh", "nen", 0)),
+      cc(idx("Mệnh"), idx("Phúc Đức"), idx("Tật Ách")), lk("Mệnh"));
 
     them("su-nghiep", "Sự nghiệp & Hướng phát triển",
-      noi(R["Quan Lộc"].manh[0]), noi(R["Quan Lộc"].manh[1], R["Thiên Di"].manh[0], than.ten !== "Mệnh" && than.ten !== "Quan Lộc" ? than.manh[0] : ""),
-      noi(R["Quan Lộc"].than[0], R["Quan Lộc"].goiY), cc(idx("Quan Lộc"), idx("Mệnh"), iThan, idx("Thiên Di")));
+      noi(rieng("Quan Lộc", "kq", 0)),
+      noi(rieng("Quan Lộc", "tich", 1) || rieng("Quan Lộc", "kq", 1), rieng("Thiên Di", "tich", 0) || dung(R["Thiên Di"].manh[0])),
+      noi(rieng("Quan Lộc", "tieu", 0) || dung(R["Quan Lộc"].than[0]), rieng("Quan Lộc", "nen", 0) || dung(R["Quan Lộc"].goiY)),
+      cc(idx("Quan Lộc"), idx("Mệnh"), iThan, idx("Thiên Di")), lk("Quan Lộc"));
 
     var coHao = la.cung[idx("Tài Bạch")].phu.some(function (p) { return /^(Địa Không|Địa Kiếp|Đại Hao|Tiểu Hao)$/.test(p.ten); });
     them("tien-tai", "Tiền tài & Vật chất",
-      noi(R["Tài Bạch"].manh[0]), noi(R["Tài Bạch"].manh[1], R["Phúc Đức"].manh[0]),
-      noi(R["Tài Bạch"].than[0], coHao ? "Có dấu hiệu dễ hao: đặt mức dừng cho các khoản chi và cho vay" : "", R["Tài Bạch"].goiY),
-      cc(idx("Tài Bạch"), idx("Phúc Đức"), idx("Mệnh")));
+      noi(rieng("Tài Bạch", "kq", 0)),
+      noi(rieng("Tài Bạch", "tich", 1) || rieng("Tài Bạch", "kq", 1), rieng("Phúc Đức", "tich", 0)),
+      noi(rieng("Tài Bạch", "tieu", 0) || dung(R["Tài Bạch"].than[0]), coHao ? "Có dấu hiệu dễ hao: đặt mức dừng cho các khoản chi và cho vay" : "", rieng("Tài Bạch", "nen", 0) || dung(R["Tài Bạch"].goiY)),
+      cc(idx("Tài Bạch"), idx("Phúc Đức"), idx("Mệnh")), lk("Tài Bạch"));
 
     them("nha-dat", "Đất đai & Tài sản tích lũy",
-      noi(R["Điền Trạch"].manh[0]), noi(R["Điền Trạch"].manh[1], R["Tài Bạch"].manh[0]),
-      noi(R["Điền Trạch"].than[0], R["Điền Trạch"].goiY), cc(idx("Điền Trạch"), idx("Tài Bạch"), idx("Phúc Đức")));
+      noi(rieng("Điền Trạch", "kq", 0)), noi(rieng("Điền Trạch", "tich", 1) || dung(R["Điền Trạch"].manh[0]), rieng("Tài Bạch", "tich", 0)),
+      noi(rieng("Điền Trạch", "tieu", 0) || dung(R["Điền Trạch"].than[0]), rieng("Điền Trạch", "nen", 0) || dung(R["Điền Trạch"].goiY)),
+      cc(idx("Điền Trạch"), idx("Tài Bạch"), idx("Phúc Đức")), lk("Điền Trạch"));
 
     them("tinh-duyen", "Tình duyên & Hôn nhân",
-      noi(R["Phu Thê"].manh[0]), noi(R["Phu Thê"].manh[1], R["Phúc Đức"].manh[0]),
-      noi(R["Phu Thê"].than[0], R["Phu Thê"].goiY), cc(idx("Phu Thê"), idx("Phúc Đức"), idx("Mệnh"), iThan));
+      noi(rieng("Phu Thê", "kq", 0)), noi(rieng("Phu Thê", "tich", 1) || dung(R["Phu Thê"].manh[0]), rieng("Phúc Đức", "tich", 0)),
+      noi(rieng("Phu Thê", "tieu", 0) || dung(R["Phu Thê"].than[0]), rieng("Phu Thê", "nen", 0) || dung(R["Phu Thê"].goiY)),
+      cc(idx("Phu Thê"), idx("Phúc Đức"), idx("Mệnh"), iThan), lk("Phu Thê"));
 
     var sk = TV.nhSucKhoe ? TV.nhSucKhoe(la, idx("Tật Ách"), false).concat(TV.nhSucKhoe(la, idx("Mệnh"), false)) : [];
     var deYKhoe = sk.map(function (e) { return e.t.replace(/^[^:]*:\s*/, ""); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 2);
     them("suc-khoe", "Bệnh tật & Sức khỏe",
-      deYKhoe.length ? "Nên để ý: " + deYKhoe.join("; ") + "." : noi(R["Tật Ách"].than[0]),
-      noi(R["Tật Ách"].manh[0], R["Tật Ách"].goiY),
-      noi(sk[0] && sk[0].u ? sk[0].u : R["Mệnh"].than[0]) + " " + LUU_Y_KHOE, cc(idx("Tật Ách"), idx("Mệnh")));
+      noi(rieng("Tật Ách", "kq", 0)) + (deYKhoe.length ? " Nên để ý: " + deYKhoe.join("; ") + "." : ""),
+      noi(rieng("Tật Ách", "tich", 1) || dung(R["Tật Ách"].manh[0]), dung(R["Tật Ách"].goiY)),
+      noi(sk[0] && sk[0].u ? sk[0].u : rieng("Tật Ách", "nen", 0) || dung(R["Mệnh"].than[0])) + " " + LUU_Y_KHOE, cc(idx("Tật Ách"), idx("Mệnh")), lk("Tật Ách"));
 
     var kq = van && TV.luanVan ? TV.luanVan(la, van) : null;
     var vDac = "Năm này trước năm sinh nên chưa có vận.", vCo = "", vLuu = "", vCC = [];
@@ -145,7 +193,9 @@ window.TV = window.TV || {};
       vLuu = noi(ln && ln.anToan && ln.anToan[0], dv && dv.ghi && dv.ghi[0]) || "Giữ nhịp đều, việc lớn thì kiểm tra hai lần.";
       vCC = cc(van.cungTieuVan).concat(dv ? canCuCung(la, van.cungDaiVan) : [], ln ? canCuCung(la, van.luuNien) : []);
     }
-    them("van-han", "Vận hạn: đại vận & năm " + (kq ? kq.nam : ""), vDac, vCo || "Năm này chưa có điểm tựa riêng trong phần luận.", vLuu, vCC);
+    var lienVan = [];
+    if (kq && !kq.truocSinh && kq.daiVan && TV.chieuGiap) lienVan.push({ nhan: "Cung chiếu của đại vận", y: TV.chieuGiap(la, van.cungDaiVan).slice(0, 1) });
+    them("van-han", "Vận hạn: đại vận & năm " + (kq ? kq.nam : ""), vDac, vCo || "Năm này chưa có điểm tựa riêng trong phần luận.", vLuu, vCC, lienVan);
 
     // 9. Rủi ro: sát tinh, Hóa Kỵ, Tuần, Triệt ở tam phương tứ chính của Mệnh và ở Tài, Điền.
     var iM = idx("Mệnh"), vung = [iM, (iM + 4) % 12, (iM + 8) % 12, (iM + 6) % 12, idx("Điền Trạch")];
@@ -159,28 +209,34 @@ window.TV = window.TV || {};
       if (c.tuan || c.triet) chan.push(LV[c.ten]);
       if (thay.length || c.tuan || c.triet) ccRui.push(canCuCung(la, i));
     });
-    if (hutNB) viec.push(cham(R["Nô Bộc"].than[0]) + " " + R["Nô Bộc"].goiY);
+    if (hutNB) viec.push(cham(dung(R["Nô Bộc"].than[0])) + " " + dung(R["Nô Bộc"].goiY));
+    var lienRui = TV.chieuGiap ? [{ nhan: "Cung chiếu và cung giáp của Mệnh", y: TV.chieuGiap(la, iM) }] : [];
     them("rui-ro", "Hướng cần để ý (rủi ro)",
       noi(deY[0]) || "Không thấy điểm vấp nổi trội.",
       chan.length ? "Mảng " + chan.join("; ") + ": việc dễ chậm lúc đầu, kiên nhẫn thì gỡ được." : "Nhận ra sớm điểm yếu thì phòng được phần lớn.",
-      viec.length ? viec : ["Giữ thói quen kiểm tra lại trước khi quyết việc lớn."], ccRui);
+      viec.length ? viec : ["Giữ thói quen kiểm tra lại trước khi quyết việc lớn."], ccRui, lienRui);
 
     them("tong-ket", "Tổng kết & Lời khuyên hành động",
-      noi(R["Mệnh"].goiY),
-      duyNhat([R["Mệnh"].manh[0], R["Quan Lộc"].manh[0], R["Tài Bạch"].manh[0], R["Mệnh"].manh[1], R["Phúc Đức"].manh[0]], 3),
-      duyNhat(deY.concat(R["Mệnh"].than, R["Tài Bạch"].than, R["Quan Lộc"].than), 3),
-      cc(idx("Mệnh"), idx("Quan Lộc"), idx("Tài Bạch")));
+      noi(dung(R["Mệnh"].goiY)),
+      duyNhat([P["Mệnh"].tich[0], P["Quan Lộc"].tich[0], P["Tài Bạch"].tich[0], dung(R["Mệnh"].manh[0]), dung(R["Phúc Đức"].manh[0])], 3),
+      duyNhat(deY.concat(P["Mệnh"].tieu, P["Tài Bạch"].tieu, P["Quan Lộc"].tieu, R["Mệnh"].than), 3),
+      cc(idx("Mệnh"), idx("Quan Lộc"), idx("Tài Bạch")), []);
     return the;
   }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function y(x) { return Array.isArray(x) ? "<ul>" + x.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(x) + "</p>"; }
   // moSan: các id thẻ đang mở, để đổi năm xem không bị đóng lại.
+  function lienKet(ds, nangCao) {
+    if (!ds || !ds.length) return "";
+    return '<details class="cd-lk"' + (nangCao ? " open" : "") + "><summary>Các cung và sao liên kết với nhau</summary>" + ds.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + y(g.y); }).join("") + "</details>";
+  }
   function htmlChuDe(la, van, nangCao, moSan) {
-    return chuDe(la, van).map(function (t, k) {
+    return chuDe(la, van, nangCao).map(function (t, k) {
       var nhan = t.id === "tong-ket" ? ["Việc làm trước", "3 việc nên phát huy", "3 việc nên tiết chế"] : ["Đặc điểm chính", "Cơ hội / Điểm mạnh", "Lưu ý thực tế"];
       return '<details class="cd-the" data-cd="' + t.id + '"' + (moSan && moSan.indexOf(t.id) >= 0 ? " open" : "") + "><summary><span>" + (k + 1) + "</span>" + esc(t.ten) + "</summary>" +
-        '<div class="cd-noi"><h5>' + nhan[0] + "</h5>" + y(t.dacDiem) + "<h5>" + nhan[1] + "</h5>" + y(t.coHoi) + "<h5>" + nhan[2] + "</h5>" + y(t.luuY) +
+        '<div class="cd-noi"><h5>' + nhan[0] + "</h5>" + y(t.dacDiem) + "<h5>" + nhan[1] + "</h5>" + y(t.coHoi) + "<h5>" + nhan[2] + "</h5>" + y(t.luuY) + lienKet(t.lienKet, nangCao) +
+        '<p class="cd-ph" data-ph="' + t.id + '"><span>Đoạn này có đúng với bạn không?</span><button type="button" data-v="dung">Đúng</button><button type="button" data-v="sai">Chưa đúng</button></p>' +
         '<details class="cd-cc"' + (nangCao ? " open" : "") + "><summary>Xem căn cứ sao</summary>" + t.canCu.map(function (s) { return '<span class="cd-nhan">' + esc(s) + "</span>"; }).join("") + "</details></div></details>";
     }).join("");
   }

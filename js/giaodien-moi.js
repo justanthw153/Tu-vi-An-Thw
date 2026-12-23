@@ -242,6 +242,25 @@
   }
 
   /* ---------- Đầu trang: tóm tắt đương số ---------- */
+  /* Phản hồi "đúng / chưa đúng" lưu ngay trên máy này, không gửi đi đâu. */
+  function khoaPhanHoi() { var tt = G().trangThai; return tt.duong.join("/") + "|" + tt.la.gio; }
+  function docPhanHoi() { try { return JSON.parse(localStorage.getItem("tuvi.phanhoi") || "{}"); } catch (e) { return {}; } }
+  function veTrangPhanHoi() {
+    var kho = docPhanHoi(), k = khoaPhanHoi();
+    Array.prototype.forEach.call(document.querySelectorAll("#cd-luoi .cd-ph"), function (p) {
+      var v = kho[k + "#" + p.getAttribute("data-ph")];
+      Array.prototype.forEach.call(p.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".cd-ph button");
+    if (!b) return;
+    var kho = docPhanHoi(), id = b.parentNode.getAttribute("data-ph"), key = khoaPhanHoi() + "#" + id;
+    if (kho[key] === b.getAttribute("data-v")) delete kho[key]; else kho[key] = b.getAttribute("data-v");
+    try { localStorage.setItem("tuvi.phanhoi", JSON.stringify(kho)); } catch (x) { /* bỏ qua */ }
+    veTrangPhanHoi();
+  });
+
   function veDauTrang() {
     var tt = G().trangThai, l = tt.la;
     var cn = function (nhan, gt, hanh) { return '<span class="chip' + (hanh ? " hh hh-" + hanh : "") + '">' + (nhan ? esc(nhan) + " " : "") + "<b>" + esc(gt) + "</b></span>"; };
@@ -475,6 +494,7 @@
     var mo = moi ? [] : Array.prototype.map.call(document.querySelectorAll(".cd-the[open]"), function (e) { return e.getAttribute("data-cd"); });
     $("ho-so").innerHTML = TV.htmlHoSo(tt.la);
     $("cd-luoi").innerHTML = TV.htmlChuDe(tt.la, tt.van, tt.nangCao, mo);
+    veTrangPhanHoi();
   }
   var phuAn = false;
   function datAnPhu(v) {

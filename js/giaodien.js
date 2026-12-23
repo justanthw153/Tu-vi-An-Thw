@@ -665,8 +665,8 @@
     };
     var lyDo = kd ? "Giờ mặt trời thực khoảng " + g.gioThuc + " (" + (g.lech >= 0 ? "+" : "") + g.lech.toFixed(1) + " phút so với giờ đồng hồ " + v + ")" : "Giờ đồng hồ " + v + " (chưa chọn nơi sinh nên chưa hiệu chỉnh)";
     var ranh = g.doi ? "hiệu chỉnh xong thì sang canh giờ khác" : "chỉ cách ranh giới canh giờ " + g.cachRanh.toFixed(1) + " phút";
-    o.innerHTML = '<p class="cg-dau">⚠ Giờ sinh sát ranh giới</p><p>' + esc(lyDo + ", " + ranh) + ". Hãy đối chiếu hai lá số dưới đây với chính mình (và hỏi lại người thân) để chốt giờ.</p>" +
-      '<div class="cg-hai">' + cot(g.dongHo, "theo giờ đồng hồ") + cot(g.khac, g.doi ? "theo giờ mặt trời" : "canh giờ kề bên") + "</div>";
+    o.innerHTML = '<details class="cg-gon"><summary class="cg-dau">⚠ Giờ sinh sát ranh giới: bấm để so hai lá số</summary><p>' + esc(lyDo + ", " + ranh) + ". Hãy đối chiếu hai lá số dưới đây với chính mình (và hỏi lại người thân) để chốt giờ.</p>" +
+      '<div class="cg-hai">' + cot(g.dongHo, "theo giờ đồng hồ") + cot(g.khac, g.doi ? "theo giờ mặt trời" : "canh giờ kề bên") + "</div></details>";
     o.hidden = false;
   }
 

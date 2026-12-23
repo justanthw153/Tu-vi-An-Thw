@@ -618,3 +618,11 @@ div.lql h5{margin:.6rem 0 .2rem;font-size:13.5px;font-weight:700}
 body.co-ban .tab-bar, body.co-ban #mo-tra-cuu, body.co-ban #tra-cuu-khoi, body.co-ban #vh-day, body.co-ban #toc .nho,
 body.co-ban [data-muc="luan"], body.co-ban #toc-ngang [data-tab="0"], body.co-ban #toc-ngang [data-tab="1"] { display: none !important; }
 @media print { .thanh-la button, .cd-cc { display: none; } }
+.cd-lk { margin-top: 10px; border-top: 1px dashed var(--ke); padding-top: 8px; }
+.cd-lk summary { cursor: pointer; font: 600 12px var(--sans); color: var(--chu-3); }
+.cd-lk h6 { margin-top: 8px; font: 700 11px var(--sans); color: var(--chu-2); }
+.cd-lk ul { font-size: 13px; }
+.canh-gio.the-goc{padding:.5rem .8rem}.cg-gon>summary{cursor:pointer;font-size:13px}.cg-gon[open]>summary{margin-bottom:.6rem}
+.cd-ph{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--chu-3)}
+.cd-ph button{border:1px solid var(--ke);background:#fff;border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer}
+.cd-ph button[aria-pressed="true"]{background:#b4833e;color:#fff;border-color:#b4833e}
