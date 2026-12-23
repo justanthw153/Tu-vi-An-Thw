@@ -244,6 +244,7 @@ window.TV = window.TV || {};
     return hoSo(la).map(function (x) { return "<div><h5>" + x[0] + "</h5><p>" + esc(x[1]) + "</p></div>"; }).join("");
   }
 
+  TV.docCung = docCung;
   TV.hoSoNhanh = hoSo;
   TV.chuDe = chuDe;
   TV.htmlChuDe = htmlChuDe;

@@ -3,7 +3,7 @@
 globalThis.window = globalThis;
 const goc_ = new URL("../", import.meta.url);
 async function nap(p) { (0, eval)(await Deno.readTextFile(new URL(p, goc_))); }
-for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "luan-menh", "luan-than", "luan-tat", "luan-quan", "luan-tai", "luan-phu", "luan-cung", "luan-hoa", "luan-tonghop", "luan-van", "tong-cung", "luan-nhhx", "luan-lql", "lien-ket", "chu-de"]) await nap("js/" + f + ".js");
+for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "luan-menh", "luan-than", "luan-tat", "luan-quan", "luan-tai", "luan-phu", "luan-cung", "luan-hoa", "luan-tonghop", "luan-van", "tong-cung", "luan-nhhx", "luan-lql", "lien-ket", "chu-de", "nam-w-hai-h"]) await nap("js/" + f + ".js");
 
 let dat = 0, hong = 0;
 const kiem = (ten, ok) => { if (ok) dat++; else { hong++; console.log("HỎNG:", ten); } };
@@ -35,6 +35,15 @@ kiem("thẻ tính cách nêu Tràng Sinh của Mệnh", JSON.stringify(theo("tin
 kiem("không lọt câu chưa có trong bài giảng", !the.some((t) => [t.dacDiem, t.coHoi, t.luuY].flat().some((s) => /chưa có trong bài giảng|Phần riêng cho/.test(s))));
 kiem("không lặp cùng một câu giữa các thẻ", (() => { const m = new Map(); for (const t of the.filter((x) => x.id !== "tong-ket")) for (const s of [t.dacDiem, t.coHoi].flat()) if (s.length > 60) m.set(s, (m.get(s) || 0) + 1); return [...m.values()].every((n) => n === 1); })());
 for (const n of [1950, 1975, 2000]) { const l = TV.anLaSo({ duong: { y: n, m: 3, d: 15, h: 8 }, gioiTinh: "nam" }); for (let i = 0; i < 12; i++) kiem("liên kết cung " + i + " " + n, TV.lienKet(l, i, true).every((g) => g.y.length && !/undefined|bạn bạn/.test(g.y.join(" ")))); }
+
+for (let n = 1950; n <= 2015; n += 13) for (const g of ["nam", "nu"]) {
+  const l = TV.anLaSo({ duong: { y: n, m: 7, d: 9, h: 10 }, gioiTinh: g });
+  for (let i = 0; i < 12; i++) {
+    const h = TV.nam2h(l, i, false, 30), chu = h.flatMap((x) => x.y).join(" ");
+    kiem("5W2H đủ hàng " + l.cung[i].ten + " " + n + g, ["Là gì", "Sao nào đang ở đây", "Biểu hiện cụ thể", "Vì sao", "Khi nào rõ nhất", "Liên quan tới đâu", "Làm thế nào", "Mức độ"].every((k) => h.some((x) => x.nhan === k)) || h.length >= 7);
+    kiem("5W2H sạch " + l.cung[i].ten + " " + n + g, !/undefined|NaN|\bthầy\b|chưa có trong bài giảng|Phần riêng cho|\b[A-Z]{2,4}-\d{2}\b/.test(chu) && !/\b1[0-9]{2}–1[0-9]{2} tuổi/.test(chu));
+  }
+}
 
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

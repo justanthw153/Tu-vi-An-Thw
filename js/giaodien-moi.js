@@ -186,7 +186,7 @@
     var tt = G().trangThai, la = tt.la, i = chiSoCung(ten);
     if (!la || i < 0) return;
     var r = TV.tongCung(la, i), than = $("ngan-cung-than");
-    than.innerHTML = '<div class="ct-the">' + TV.htmlTongCung(r) + "</div>" + canCu(la.cung[i], r);
+    than.innerHTML = '<div class="ct-the">' + TV.htmlNam2h(la, i, tt.nangCao, tt.van ? tt.van.tuoi : 0) + "</div>" + '<details class="ct-the ct-gon"><summary>Tóm tắt theo sao và căn cứ</summary>' + TV.htmlTongCung(r) + canCu(la.cung[i], r) + "</details>";
     var id = idLuan(ten), s = id && $(id);
     if (tt.nangCao && s && s.firstElementChild) {
       var khac = document.createElement("div"), goc = s.firstElementChild.cloneNode(true);
@@ -195,7 +195,7 @@
       var h2 = goc.querySelector("h2"); if (h2) h2.remove();
       khac.appendChild(goc);
       khac.insertAdjacentHTML("beforeend", lqlKhoiCung(i));
-      than.insertAdjacentHTML("beforeend", '<button type="button" class="nut-xem" data-goc>So sánh góc nhìn khác</button>');
+      than.insertAdjacentHTML("beforeend", '<button type="button" class="nut-xem" data-goc>Xem toàn bộ luận chi tiết của cung</button>');
       than.appendChild(khac);
     }
     $("ngan-cung-ten").textContent = ten === "Thân" ? "Cung Thân" : "Cung " + ten;

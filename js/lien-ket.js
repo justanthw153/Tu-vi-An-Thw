@@ -99,7 +99,7 @@ window.TV = window.TV || {};
   function lamSach(s) { return dau(hoa(String(s || "").replace(/^Theo luận,\s*/, "").replace(/^người có .{1,40}? (?:thường )/, "bạn thường "))); }
   function tieuDeCach(t) { return t.replace(/\s*:\s*/, ": "); }
   // Các cách đi cùng nhau: ưu tiên mục cần từ hai sao trở lên cùng cung.
-  function cachDiCung(la, i, nangCao, toiDa) {
+  function cachDiCung(la, i, nangCao, toiDa, chiNhieuSao) {
     var ra = [], thay = {}, them = function (e) {
       var k = e.t.slice(0, 28);
       if (thay[k] || ra.length >= toiDa) return;
@@ -108,7 +108,7 @@ window.TV = window.TV || {};
     };
     if (TV.lqlCung) {
       var ds = TV.lqlCung(la, i, nangCao).filter(function (e) { return !/Cách học|da sẫm|ngoại hình|Nguyệt Đức|Thiên Đức|Thiên Việt/.test(e.t); });
-      ds.filter(function (e) { return e.s.length >= 2; }).concat(ds.filter(function (e) { return e.s.length < 2; })).forEach(them);
+      ds.filter(function (e) { return e.s.length >= 2; }).concat(chiNhieuSao ? [] : ds.filter(function (e) { return e.s.length < 2; })).forEach(them);
     }
     var tam = [la.cung.findIndex(function (c) { return c.ten === "Mệnh"; })];
     tam = [tam[0], (tam[0] + 4) % 12, (tam[0] + 8) % 12, (tam[0] + 6) % 12];
@@ -125,6 +125,7 @@ window.TV = window.TV || {};
     return kq;
   }
 
+  TV.cachDiCung = cachDiCung;
   TV.lienKet = lienKet;
   TV.tamTheTS = tamThe;
   TV.chieuGiap = chieuGiap;
