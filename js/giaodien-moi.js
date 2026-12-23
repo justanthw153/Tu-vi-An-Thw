@@ -498,6 +498,9 @@
   }
   var phuAn = false;
   function datAnPhu(v) {
+    // Nâng cao luôn hiện đủ chính tinh, phụ tinh, sao lưu: không cho ẩn.
+    if (nangCao()) v = false;
+    var nut = $("an-phu"); if (nut) nut.hidden = nangCao();
     phuAn = v; $("luoi").classList.toggle("an-phu", v);
     $("an-phu").setAttribute("aria-pressed", String(v));
     $("an-phu-chu").textContent = v ? "Hiện phụ tinh" : "Ẩn phụ tinh";

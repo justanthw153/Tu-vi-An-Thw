@@ -140,6 +140,29 @@
     return "khoảng " + (chinh ? "70% (cung chính)" : "30% (cung phó)") + ": tuổi " + (trangThai.la.raw.can % 2 ? "Âm" : "Dương") + ", cung " + (i % 2 ? "Âm" : "Dương");
   }
 
+  // Tuần, Triệt chiếm hai cung liền nhau: vẽ nhãn nằm ngang đường biên giữa hai cung đó.
+  function nhanBien(i) {
+    var l = trangThai.la, kq = "", b = (i + 1) % 12, loai = [["tuan", "Tuần"], ["triet", "Triệt"]], cung = [];
+    loai.forEach(function (k) { if (l.cung[i][k[0]] && l.cung[b][k[0]]) cung.push(k); });
+    var dr = VI_TRI[b][0] - VI_TRI[i][0], dc = VI_TRI[b][1] - VI_TRI[i][1];
+    var huong = dc === 1 ? "p" : dc === -1 ? "t" : dr === 1 ? "d" : "u";
+    cung.forEach(function (k, j) {
+      var lech = cung.length > 1 ? (j ? 68 : 32) : 50;
+      kq += '<span class="tt-bien ' + k[0] + " bien-" + huong + '" style="--lech:' + lech + '%" title="' + k[1] + " nằm ngang hai cung " + esc(l.cung[i].ten) + " và " + esc(l.cung[b].ten) + '">' + k[1] + "</span>";
+    });
+    return kq;
+  }
+  var SINH = { "Mộc": "Hỏa", "Hỏa": "Thổ", "Thổ": "Kim", "Kim": "Thủy", "Thủy": "Mộc" }, KHAC = { "Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim", "Kim": "Mộc" };
+  function cucMenh(l) {
+    var c = l.cuc.hanh, m = l.banMenh.hanh;
+    if (c === m) return "Cục và Mệnh cùng hành " + m + " (bình hòa)";
+    if (SINH[c] === m) return "Cục sinh Mệnh";
+    if (KHAC[c] === m) return "Cục khắc Mệnh";
+    if (SINH[m] === c) return "Mệnh sinh Cục";
+    if (KHAC[m] === c) return "Mệnh khắc Cục";
+    return "";
+  }
+
   function veO(i) {
     var c = trangThai.la.cung[i], v = trangThai.van;
     var chinh = c.sao.length ? c.sao.map(function (s) {
@@ -165,16 +188,17 @@
       if (i === v.luuNien) the += '<span class="the-van ln" data-van="ln" title="Bấm để xem ý nghĩa lưu niên">Lưu niên</span>';
     }
     var cuoi = '<span>' + c.daiVan + "</span>" + the;
-    if (c.tuan) cuoi += '<span class="tt">Tuần</span>';
-    if (c.triet) cuoi += '<span class="tt">Triệt</span>';
     if (trangThai.nangCao) cuoi += "<span>" + esc(c.truongSinh) + "</span>";
     if (trangThai.nangCao && laLaiNhan(i)) cuoi += '<span class="tt ln-nhan" title="Cung có thiên can trùng can năm sinh">Lai Nhân</span>';
-    var dau = esc(c.ten) + (c.laThan ? '<span class="dau-son">Thân</span>' : "");
+    var dau = esc(c.ten) + (c.laThan ? '<span class="dau-thanh">&lt;THÂN&gt;</span>' : "");
     var nhan = c.ten + ", " + c.can + " " + c.chi + (c.sao.length ? ", " + c.sao.map(function (s) { return s.ten; }).join(", ") : ", vô chính diệu");
-    return '<button type="button" class="o" data-i="' + i + '" aria-label="' + esc(nhan) + '"' +
+    if (c.laThan) nhan += ", cung Thân";
+    if (c.tuan) nhan += ", có Tuần";
+    if (c.triet) nhan += ", có Triệt";
+    return '<button type="button" class="o' + (c.laThan ? " o-than" : "") + '" data-i="' + i + '" aria-label="' + esc(nhan) + '"' +
       ' style="grid-row:' + VI_TRI[i][0] + ";grid-column:" + VI_TRI[i][1] + '">' +
       '<div class="o-dau"><span class="o-ten">' + dau + '</span><span class="o-chi">' + esc(c.can + " " + c.chi) + "</span></div>" +
-      '<div class="chinh">' + chinh + "</div><div class=\"phu\">" + phu + "</div>" + hangLuu + '<div class="o-cuoi">' + cuoi + "</div></button>";
+      '<div class="chinh">' + chinh + "</div><div class=\"phu\">" + phu + "</div>" + hangLuu + '<div class="o-cuoi">' + cuoi + "</div>" + nhanBien(i) + "</button>";
   }
 
   // Tâm bàn: mặt thiên bàn đánh dấu 12 chi, vị trí Mệnh, Thân, Tử Vi
@@ -210,6 +234,14 @@
       ["Thân chủ", l.thanChu],
       ["Thân cư", l.thanCu]
     ];
+    if (trangThai.nangCao) {
+      var ln = l.cung.filter(function (x, k) { return laLaiNhan(k); }).map(function (x) { return x.ten + " (" + x.can + " " + x.chi + ")"; });
+      ds.splice(7, 0, ["Sao chủ cục", l.saoChuCuc], ["Cục và Mệnh", cucMenh(l)]);
+      if (ln.length) ds.push(["Lai nhân cung", ln.join(", ")]);
+      var tt = l.cung.filter(function (x) { return x.tuan; }).map(function (x) { return x.ten; }), tr = l.cung.filter(function (x) { return x.triet; }).map(function (x) { return x.ten; });
+      if (tt.length) ds.push(["Tuần", tt.join(", ")]);
+      if (tr.length) ds.push(["Triệt", tr.join(", ")]);
+    }
     var tieuDe = trangThai.ten || "Lá số " + l.nam.can + " " + l.nam.chi;
     return '<div class="tam" style="grid-row:2 / span 2;grid-column:2 / span 2">' + dia +
       '<div class="tam-noi"><p class="tam-ten">' + esc(tieuDe) + '</p><p class="tam-am">Dương lịch ' + esc(trangThai.duong.join("/")) + "</p><dl>" +
@@ -227,6 +259,7 @@
     $("luoi").innerHTML = html;
     // Điện thoại: khi xem đủ sao thì lưới rộng như máy tính và vuốt ngang.
     $("luoi").classList.toggle("day", !!(trangThai.bang || trangThai.nangCao));
+    (function () { var k = $("luoi").parentNode; if (k && k.classList.contains("luoi-khung")) requestAnimationFrame(function () { k.classList.toggle("cuon-ngang", k.scrollWidth > k.clientWidth + 2); }); })();
     $("luoi").hidden = false; $("chu-giai").hidden = false; $("trong").hidden = true;
     Array.prototype.forEach.call(document.querySelectorAll(".o"), function (o) {
       o.addEventListener("click", function (e) {
