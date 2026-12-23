@@ -269,7 +269,7 @@
       // Kỵ thần (buổi 24): hành thừa mứa; thêm hành sinh ra nó nếu đó không phải Nhật chủ/Ấn đang cần
       ky = [T];
       if (sinhT !== dung && sinhT !== hy && (benTa || (sinhT !== dh && sinhT !== anH))) ky.push(sinhT);
-      lyDo = cs.HANH[T] + ' là hành thừa nhất (' + pT.toFixed(0) + '%) nên theo tiêu chuẩn thừa – thiếu của thầy, ' + cs.HANH[T] + ' là kỵ thần; dùng ' + cs.HANH[dung] + ' để ' + (dung === tiet ? 'hao bớt (tiết – thông quan)' : 'chế ngự') + ' ' + cs.HANH[T] + (mod(dung + 1, 5) === W ? ' và sinh cho ' + cs.HANH[W] + ' đang thiếu' : '') + (!benTa && (dung === dh || dung === anH) ? ', đồng thời nuôi Nhật chủ' : '') + ', ' + cs.HANH[hy] + ' làm hỷ.';
+      lyDo = cs.HANH[T] + ' là hành thừa nhất (' + pT.toFixed(0) + '%) nên theo tiêu chuẩn thừa – thiếu của bài giảng, ' + cs.HANH[T] + ' là kỵ thần; dùng ' + cs.HANH[dung] + ' để ' + (dung === tiet ? 'hao bớt (tiết – thông quan)' : 'chế ngự') + ' ' + cs.HANH[T] + (mod(dung + 1, 5) === W ? ' và sinh cho ' + cs.HANH[W] + ' đang thiếu' : '') + (!benTa && (dung === dh || dung === anH) ? ', đồng thời nuôi Nhật chủ' : '') + ', ' + cs.HANH[hy] + ' làm hỷ.';
     }
     // Tiêu chuẩn 1 của bài giảng (buổi 16, 19, 24): chọn theo tháng sinh – hành tiết chế sự chèn ép của mùa sinh lên Nhật chủ
     // (ví dụ của thầy: Canh/Tân sinh tháng Ngọ, Hỏa quá vượng khắc Kim → Nhâm/Quý Thủy là hỷ thần). Thêm điều hậu đông lạnh / hạ nóng.
@@ -280,7 +280,7 @@
     var MUA_TEN = ['xuân', 'hạ', 'thu', 'đông'], muaIdx = Math.floor(mod(mB - 2, 12) / 3), mh = [0, 1, 3, 4][muaIdx];
     if (!tuBinh && mod(mh - dh, 5) === 3) { // hành của mùa khắc Nhật chủ
       var cheMua = mod(mh - 2, 5);
-      dieuHau = { hanh: cheMua, theoThang: true, mua: mh, ghiChu: 'Theo tháng sinh (tiêu chuẩn 1 của bài giảng): sinh mùa ' + MUA_TEN[muaIdx] + ', ' + cs.HANH[mh] + ' đang vượng và khắc ' + cs.HANH[dh] + ' – dùng ' + cs.HANH[cheMua] + ' để chế bớt ' + cs.HANH[mh] + '. (Ví dụ của thầy: Canh/Tân sinh tháng Ngọ thì Nhâm, Quý Thủy là hỷ thần, vì tuy Kim cần Hỏa tôi luyện nhưng quá nhiều Hỏa sẽ làm hỏng Kim.)' };
+      dieuHau = { hanh: cheMua, theoThang: true, mua: mh, ghiChu: 'Theo tháng sinh (tiêu chuẩn 1 của bài giảng): sinh mùa ' + MUA_TEN[muaIdx] + ', ' + cs.HANH[mh] + ' đang vượng và khắc ' + cs.HANH[dh] + ' – dùng ' + cs.HANH[cheMua] + ' để chế bớt ' + cs.HANH[mh] + '. (Ví dụ trong bài giảng: Canh/Tân sinh tháng Ngọ thì Nhâm, Quý Thủy là hỷ thần, vì tuy Kim cần Hỏa tôi luyện nhưng quá nhiều Hỏa sẽ làm hỏng Kim.)' };
     } else if (dongLanh && pct[1] < nguongHoa) dieuHau = { hanh: 1, ghiChu: 'Theo tháng sinh: sinh mùa đông, khí lạnh ẩm – cần Hỏa sưởi ấm. Hỏa giúp tinh thần ấm áp, có động lực.' };
     else if (haNong && pct[4] < 12) dieuHau = { hanh: 4, ghiChu: 'Theo tháng sinh: sinh mùa hạ, khí nóng khô – cần Thủy làm mát. Thủy giúp bình tĩnh, linh hoạt, giảm nóng vội.' };
     if (dieuHau && ky.indexOf(dieuHau.hanh) >= 0) {

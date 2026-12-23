@@ -630,3 +630,10 @@ body.co-ban [data-muc="luan"], body.co-ban #toc-ngang [data-tab="0"], body.co-ba
 .w5-h h5{font:700 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--chu-2);margin-bottom:4px}.w5-h h5 small{font-weight:500;color:var(--chu-3);text-transform:none;margin-left:4px}
 .w5-h ul{margin:0;padding-left:1.1rem;font-size:14px;line-height:1.6}.w5-h li{margin:2px 0}
 .ct-gon>summary{cursor:pointer;font:600 12.5px var(--sans);color:var(--chu-3)}
+
+/* Vùng bấm tối thiểu trên màn hình cảm ứng */
+@media (pointer: coarse), (max-width: 640px) {
+  header a, nav a, .dang, .lien-chip, .dsla-the .nut-mo, .dsla-the .nut-xoa, .nut-chu, .cd-ph button, summary.ct-gon-sum, details > summary { min-height: 36px; display: inline-flex; align-items: center; }
+  .dsla-the .nut-mo, .dsla-the .nut-xoa, .nut-chu { padding-left: 10px; padding-right: 10px; }
+  details > summary { display: flex; }
+}

@@ -118,7 +118,7 @@
     sinhGapMo: 'Người sinh ngày Tứ sinh gặp chữ Tứ mộ → tính cách dịu lại, dễ đồng ý, dễ thuận theo quan điểm xung quanh – lúc thuận lợi để thương lượng với họ.',
     sinhGapChinh: 'Người sinh ngày Tứ sinh gặp chữ Tứ chính → dễ xung động, manh động hơn bình thường.'
   };
-  // Buổi 25: nạp âm của trụ/vận cho biết tính cách, phong cách trong giai đoạn đó (các ví dụ thầy nêu)
+  // Buổi 25: nạp âm của trụ/vận cho biết tính cách, phong cách trong giai đoạn đó (các ví dụ trong bài giảng)
   T.napAmTinhCach = {
     'Kiếm Phong Kim': 'nghị lực rất lớn, mạnh mẽ nhưng cách giải quyết vấn đề hơi ngạo mạn, quyết liệt',
     'Lộ Bàng Thổ': 'có xu hướng nâng đỡ, làm những việc mang tính “lót đường” cho người khác',
@@ -344,8 +344,8 @@
     'Quan Phù': 'Quan Phù (còn gọi Ngũ Quỷ, video bổ sung 007.31): chủ về tranh tụng, kiện cáo. Lưu niên gặp Quan Phù dễ có chuyện liên quan pháp luật. Ở trụ ngày thì kiện cáo dễ liên quan bạn đời; ở trụ giờ dễ liên quan con cái. Đi cùng Dương Nhẫn thì cần đặc biệt cẩn trọng giấy tờ, pháp lý.',
     'Cách Giác': 'Cách Giác (video bổ sung 007.31): hung tinh chủ về tranh tụng, bị cáo, tương tự Quan Phù. Đáng lưu ý khi lá số thân nhược mà Thất Sát vượng, hoặc Thực Thương vượng, hoặc có Dương Nhẫn, rồi gặp năm mang chữ Cách Giác.',
     'Tai Sát': 'Tai họa bất ngờ, kiện tụng, thương tích; cần cẩn trọng khi di chuyển.',
-    'Cô Thần': 'Cảm giác không được thấu hiểu, muốn không gian riêng, có góc nhìn riêng (độc đáo hoặc lập dị); ít nhiều có chuyện buồn trong tình cảm, không nhất thiết ly hôn. Trụ năm: người ngoài thấy khó gần, họ hàng ít gần gũi; trụ tháng: ít gần anh em bạn bè; trụ giờ: cô đơn về tinh thần, khó gần con. Mặt tốt: tập trung học tập, sự nghiệp (buổi 22).',
-    'Quả Tú': 'Hay cảm thấy mình bị bỏ rơi, người khác không thích mình; có chuyện buồn trong tình cảm, không nhất thiết ly hôn. Vị trí theo trụ giống Cô Thần. Mặt tốt: tập trung học tập, sự nghiệp (buổi 22).',
+    'Cô Thần': 'Cảm giác không được thấu hiểu, muốn không gian riêng, có góc nhìn riêng (độc đáo hoặc lập dị); ít nhiều có chuyện buồn trong tình cảm, không nhất thiết tình cảm đổ vỡ. Trụ năm: người ngoài thấy khó gần, họ hàng ít gần gũi; trụ tháng: ít gần anh em bạn bè; trụ giờ: cô đơn về tinh thần, khó gần con. Mặt tốt: tập trung học tập, sự nghiệp (buổi 22).',
+    'Quả Tú': 'Hay cảm thấy mình bị bỏ rơi, người khác không thích mình; có chuyện buồn trong tình cảm, không nhất thiết tình cảm đổ vỡ. Vị trí theo trụ giống Cô Thần. Mặt tốt: tập trung học tập, sự nghiệp (buổi 22).',
     'Hồng Loan': 'Nói chuyện có duyên, mềm mỏng, tinh tế nên người khác thích tâm sự với mình; dễ kết nối sâu trong tình cảm. Ở trụ ngày, tháng: làm ăn hợp tác suôn sẻ vì quan hệ hài hòa (buổi 22).',
     'Thiên Hỷ': 'Mang lại cảm giác an tâm, hài lòng cho người khác; không chấp hơn thua lâu, bớt trách móc, lạc quan. Ở trụ ngày, tháng: người ta hay tìm đến tâm sự; ở trụ giờ: sản phẩm mang tính chúc phúc, bình an (buổi 22).',
     'Thiên Đức Quý Nhân': 'Làm tính cách nhân từ, hiền đi; chủ về sự cao quý, dễ được giúp đỡ, giảm nhẹ tai họa. Đi cùng Ấn: ít gặp sự cố nặng, rắc rối thường có giải pháp. Năm gặp Thiên Đức: người phối ngẫu hiền hơn (buổi 23).',
@@ -354,10 +354,10 @@
     'Không Vong': 'Không Vong (buổi 23) <b>không có nghĩa là bỏ mất trụ đó</b>: nó “khóa” trụ, giảm ảnh hưởng của trụ lên các trụ khác, và mình khó kiểm soát những việc diễn ra trong trụ (Không vong ở trụ tháng vẫn có sự nghiệp, chỉ trầy trật hơn). Đi với sát tinh thì tốt (mất tai họa); đi với sao hóa giải, sao học tập, công danh, tài chính thì mất bớt cái tốt. Ngày vào Không Vong + Vong Thần + Kiếp Sát: cẩn thận tai nạn bất ngờ.',
     'Nguyên Thần': 'Nguyên Thần (buổi 23) – tác động khác nhau: với dương nam / âm nữ là lên xuống thất thường, dễ vướng thị phi, bị phạt, rắc rối pháp lý; với âm nam / dương nữ là vấn đề sức khỏe, sự cố tai nạn làm tổn hao tài lộc. Nếu chữ Nguyên Thần gặp bán tam hợp của chính nó trên lá số hoặc trong vận (ví dụ Tuất gặp Dần hoặc Ngọ) thì chuyển thành may mắn.',
     'Thiên La': 'Thiên La (buổi 23 – nam, ngày Tuất gặp Hợi hoặc ngày Hợi gặp Tuất): đường tiến thân như bị chặn; phiền phức về kiện tụng, tranh cãi nội bộ, dây dưa lâu khó dứt. Thân cường thì tìm được giải pháp; hành Kim vượng giúp dứt ra được, Kim ít hoặc là kỵ thì mệt hơn. Dễ phát triển giác quan tâm linh.',
-    'Địa Võng': 'Địa Võng (buổi 23 – nữ, ngày Thìn gặp Tỵ hoặc ngày Tỵ gặp Thìn): như sa vào một tình thế khó ra (ví dụ hôn nhân rối mà khó ly hôn); phiền phức, dây dưa lâu. Thân cường thì tìm được giải pháp; hành Kim vượng giúp dứt ra được, Kim ít hoặc là kỵ thì mệt hơn. Dễ phát triển giác quan tâm linh.',
+    'Địa Võng': 'Địa Võng (buổi 23 – nữ, ngày Thìn gặp Tỵ hoặc ngày Tỵ gặp Thìn): như sa vào một tình thế khó ra (ví dụ hôn nhân rối mà khó thoát ra); phiền phức, dây dưa lâu. Thân cường thì tìm được giải pháp; hành Kim vượng giúp dứt ra được, Kim ít hoặc là kỵ thì mệt hơn. Dễ phát triển giác quan tâm linh.',
     'Thiên La Địa Võng (Thìn–Tuất)': 'Có đủ Thìn và Tuất: cảm giác bị trói buộc giữa trời và đất, nhiều trở ngại; nhưng cũng là người kiên trì, hợp ngành luật, y, tâm linh.',
     'Thập Ác Đại Bại': 'Thập ác (xét ở trụ tháng, ngày, giờ; không xét trụ năm) <b>không có nghĩa là người ác</b>: đây là can chi tạo ra tài năng đi kèm một “tật”, thường là sự bùng nổ đến từ việc tiết chế quá mức một phẩm chất (quá nhịn, quá chiều, quá lo, quá nhận trách nhiệm) ở khía cạnh của trụ chứa nó (tháng: công việc; ngày: bản thân, hôn phối; giờ: con cái, nội tâm). “Đại bại” là phạm sai lầm nghiêm trọng dẫn đến thất bại. Rõ nhất ở trụ ngày; ở tháng, giờ là cách đối đãi trong công việc, với anh em, với con. Chỉ thật sự cần lưu ý khi <b>năm sinh hoặc đại vận phản ngâm</b> trụ đó (Giáp Thìn – năm Canh Tuất, Bính Thân – Nhâm Dần, Ất Tỵ – vận Tân Hợi); hành vi lúc đó thiên về tự hủy. Có Thiên Ất, Thiên Đức, Nguyệt Đức quý nhân thì chuyển sang mặt tài năng; trụ Thập ác gặp Không vong thì hết tính đại bại (buổi 23, 24). Nhiều trụ Thập ác thì rất giỏi, nghĩ được điều người khác không nghĩ tới nhưng cũng nhiều rắc rối tâm lý hơn.',
-    'Âm Dương Sai Thác': 'Ngày Âm dương sai thác (buổi 23): chuyện tình cảm thường không như ý, hai người khó hòa hợp hoàn toàn, chưa đến mức ly hôn hay chia tay.',
+    'Âm Dương Sai Thác': 'Ngày Âm dương sai thác (buổi 23): chuyện tình cảm thường không như ý, hai người khó hòa hợp hoàn toàn, chưa đến mức đổ vỡ hay chia tay.',
     'Lục Tú': 'Ngày Lục Tú (buổi 23): có một tài năng ưu tú phát huy được trong công việc; kèm vài điểm cần giữ (Bính Ngọ rất nóng, Kỷ Sửu hay nghĩ “không bao giờ đủ”).',
     'Nhật Quý': 'Ngày Nhật Quý (buổi 23): có đạo đức; biết cách lách nhưng tự điều chỉnh để không làm, về lâu dài được người khác quý mến.',
     'Đa Mưu': 'Ngày Đa Mưu (buổi 23): thông minh, giỏi tư duy, nhìn nhận và chiến lược.',
@@ -475,7 +475,7 @@
     satHoaThienQuan: '<b>Thất Sát hóa Thiên Quan</b> (buổi 21): Thất Sát đã được chế ngự, đạt một trong ba điều kiện: (1) Nhật chủ cường vượng và có Thực Thần chế Sát; (2) Nhật chủ suy nhưng có Chính Ấn (tạm dùng Thiên Ấn); (3) có cả Tài lẫn Ấn, Thất Sát làm trung gian hòa giải Tài khắc Ấn, nên có tiền mà vẫn giữ phẩm giá. Lúc này Thất Sát không còn hung hãn, tai ách xảy ra nhẹ như một bài học. Người này có khả năng huấn luyện, rèn luyện người khác bằng sự nghiêm khắc và kinh nghiệm của mình; sức khỏe cũng được giữ, ít gặp sự cố nặng.',
     thucCheSat: '<b>Thực Thương chế Quan Sát</b> (buổi 16, 19): Thực Thần có khả năng đánh giá, nhận xét – nên “trị” được cả người nóng nảy, quyền uy như cấp trên Thất Sát.',
     thuongKienQuan: '<b>Thương Quan khắc Chính Quan</b> (buổi 21): bất lợi trong chuyện thăng tiến và thi cử; dễ va chạm cấp trên, quy định.',
-    kieuDoatThuc: '<b>Kiêu thần đoạt Thực</b> (buổi 19 – Thiên Ấn khắc Thực Thần): thầy nhấn mạnh cách này <i>khó ăn khó ở chứ không phải xấu</i>. Người này tiếp thu rất nhiều thông tin xung quanh, thấy những vấn đề người khác lờ đi và nói ra – nên dễ bất lợi trong việc được lòng người.',
+    kieuDoatThuc: '<b>Kiêu thần đoạt Thực</b> (buổi 19 – Thiên Ấn khắc Thực Thần): bài giảng nhấn mạnh cách này <i>khó ăn khó ở chứ không phải xấu</i>. Người này tiếp thu rất nhiều thông tin xung quanh, thấy những vấn đề người khác lờ đi và nói ra – nên dễ bất lợi trong việc được lòng người.',
     taiPhaAn: '<b>Tài vượng khắc Ấn</b> (buổi 17): Tài quá nhiều khắc mất Ấn – thường không đủ kiên nhẫn học cho tới khi kiến thức vững để kiếm tiền, hay hứng thú với cách kiếm tiền nhanh; Tài quá nhiều còn kéo theo nợ nần, có khi dẫn tới phá sản.',
     quanSatHonTap: '<b>Quan Sát hỗn tạp</b> (buổi 21): cùng lúc có Chính Quan và Thất Sát lộ – áp lực từ nhiều phía, hướng đi dễ phân tán; với nữ có thể phức tạp chuyện tình cảm.',
     satLoQuanTang: '<b>Sát lộ, Quan tàng</b> (buổi 21): Thất Sát lộ ở thiên can còn Chính Quan ẩn trong địa chi – trong mắt người khác mình có vẻ ngang ngược, hung hăng, nhưng bên trong là người có lý lẽ, nguyên tắc.',
@@ -497,7 +497,7 @@
     kiepDoatTai: 'Kiếp tài đoạt Tài <i>(tham khảo – ngoài bài giảng)</i>: tiền dễ bị chia, hao vì bạn bè – hùn hạp; nên tách bạch tài chính.',
     taiDaThanNhuoc: 'Tài đa thân nhược <i>(tham khảo – ngoài bài giảng)</i>: cơ hội tiền bạc nhiều nhưng sức không gánh nổi – nên hợp tác, xây năng lực trước.'
   };
-  // Cấu trúc lá số theo thập thần nổi trội (cách thầy gọi “cách cục” của một lá số)
+  // Cấu trúc lá số theo thập thần nổi trội (cách bài giảng gọi “cách cục” của một lá số)
   T.cauTruc = {
     0: 'thiên về Tỷ Kiên – sống theo bản sắc cá nhân, tự chủ, tư duy song hành',
     1: 'thiên về Kiếp Tài – thích ganh đua, mạng lưới rộng, năng động',
