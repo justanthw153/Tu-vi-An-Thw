@@ -54,8 +54,8 @@ window.TV = window.TV || {};
     // 4. Người xung quanh cung này
     var nguoi = S.nguoi.slice();
     if (PEOPLE[tenCung]) {
-      G.d.kq.concat(G.d.ghi).forEach(function (s) { if (RX_NGUOI.test(s) && nguoi.indexOf(s) < 0 && !trungY(s, nguoi)) nguoi.push(s); });
-      if (!nguoi.length) nguoi.push("Bài giảng chưa nói riêng về " + PEOPLE[tenCung].toLowerCase() + " với sao hiện có ở cung này. Hãy đọc thêm phụ tinh trong cung và hai cung giáp.");
+      G.d.kq.concat(G.d.ghi).forEach(function (s) { if (RX_NGUOI.test(s) && nguoi.indexOf(s) < 0 && !trungY(s, nguoi) && !trungY(s, ban)) nguoi.push(s); });
+      if (!nguoi.length && !ban.some(function (s) { return RX_NGUOI.test(s); })) nguoi.push("Bài giảng chưa nói riêng về " + PEOPLE[tenCung].toLowerCase() + " với sao hiện có ở cung này. Hãy đọc thêm phụ tinh trong cung và hai cung giáp.");
       them(PEOPLE[tenCung], "Who", nguoi);
     }
 
@@ -64,7 +64,7 @@ window.TV = window.TV || {};
 
     // 6. Gặp Tuần, Triệt, sát tinh, cát tinh thì sao
     var sao2 = G.d.ghi.filter(function (s) { return /sát|Kỵ|Quyền|Khoa|Lộc|Khôi|Việt/.test(s) && !/Tuần|Triệt/.test(s); }).slice(0, 3);
-    them("Tuần, Triệt và các sao đi cùng", "Why", S.the.concat(sao2));
+    them("Sao đi cùng, Tuần và Triệt", "Why", S.the.concat(sao2));
 
     // 7. Vì sao
     var vs = G.vi.slice(0, 2);
@@ -96,7 +96,7 @@ window.TV = window.TV || {};
     them("Nên làm gì", "How", lam.concat(luu));
     return hang;
   }
-  var RX_NGUOI = /dòng họ|họ hàng|ông bà|anh em|cha mẹ|bạn bè|đồng nghiệp|trưởng bối|cấp trên|người trong nhà|người đi trước|người ngoài/;
+  var RX_NGUOI = /dòng họ|họ hàng|ông bà|anh em|cha mẹ|bạn bè|đồng nghiệp|trưởng bối|cấp trên|người trong nhà|người đi trước|người ngoài|người kia|người đối diện|cấp dưới|trong nhà|người sống cạnh|người bên cạnh|người xung quanh|con hoặc/;
   var REL = {
     "Phúc Đức": [["Tật Ách", "Phúc Đức là sức chịu đựng về tinh thần, còn Tật Ách là sức chịu đựng về thể xác và thế giới nội tâm: hai cung cho thấy bạn chịu áp lực bằng tinh thần hay bằng cơ thể. Tật Ách của bạn:"], ["Tài Bạch", "Kiếm tiền là việc của Tài Bạch, còn quản lý tiền là việc của Phúc Đức. Tài Bạch của bạn:"]],
     "Tật Ách": [["Phúc Đức", "Tật Ách là sức chịu đựng về thể xác, còn Phúc Đức là sức chịu đựng về tinh thần và cách bạn nhìn sự việc. Phúc Đức của bạn:"]],

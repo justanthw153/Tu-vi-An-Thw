@@ -40,7 +40,7 @@ for (let n = 1950; n <= 2015; n += 13) for (const g of ["nam", "nu"]) {
   const l = TV.anLaSo({ duong: { y: n, m: 7, d: 9, h: 10 }, gioiTinh: g });
   for (let i = 0; i < 12; i++) {
     const h = TV.nam2h(l, i, false, 30), chu = h.flatMap((x) => x.y).join(" ");
-    kiem("5W2H đủ hàng " + l.cung[i].ten + " " + n + g, ["Là gì", "Sao nào đang ở đây", "Biểu hiện cụ thể", "Vì sao", "Khi nào rõ nhất", "Liên quan tới đâu", "Làm thế nào", "Mức độ"].every((k) => h.some((x) => x.nhan === k)) || h.length >= 7);
+    kiem("5W2H đủ hàng " + l.cung[i].ten + " " + n + g, ["Là gì", "Sao nào đang ở đây", "Biểu hiện cụ thể", "Vì sao", "Khi nào rõ nhất", "Liên quan tới đâu", "Làm thế nào", "Mức độ"].every((k) => h.some((x) => x.nhan === k)) || h.length >= 5 && h.some((x) => x.nhan === "Với sao này, bạn ra sao"));
     kiem("5W2H sạch " + l.cung[i].ten + " " + n + g, !/undefined|NaN|\bthầy\b|chưa có trong bài giảng|Phần riêng cho|\b[A-Z]{2,4}-\d{2}\b/.test(chu) && !/\b1[0-9]{2}–1[0-9]{2} tuổi/.test(chu));
   }
 }

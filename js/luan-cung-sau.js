@@ -33,12 +33,12 @@ window.TV = window.TV || {};
       "Vũ Khúc": [["xa", "Khi bí, bạn giải quyết bằng tinh thần: làm mới, giải tỏa thế giới bên trong, đổi chấp niệm."]],
       "Phá Quân": [["ban", "Bên ngoài bạn ngoan, hòa đồng; trong đầu hay nghĩ phá, nghĩ thay đổi. Khi xung đột đến cùng cực, bạn đổi ở tinh thần: khả năng giải phóng tinh thần rất tốt, có khi đổi hẳn tư tưởng."], ["xa", "Bạn xả stress bằng việc phá và làm lại, như đổi nội thất, nấu ăn."]],
       "Thiên Cơ": [["ban", "Ở Phúc Đức, Thiên Cơ cho thấy chuyện lặp đi lặp lại trong cách quản lý tiền và trong tinh thần: đây là chỗ bạn cần chú ý để thoát vòng lặp."]],
-      "Thái Âm": [["ban", "Bạn thích tích lũy, nuôi dưỡng; hưởng thụ qua thư giãn cơ thể vì hay căng người. Sao sáng thì vui vẻ thoải mái, sao hãm thì tinh thần nhiều bất an, hay mất ngủ kiểu giật mình vì tiếng động nhỏ."], ["ng", "Người có ảnh hưởng trong dòng họ là người nữ."], ["xa", "Bạn giải tỏa bằng nghệ thuật, hoặc bằng việc có tiền để xài và được xài."], ["ng", "Có quan niệm rằng phần âm (mộ phần, thờ cúng trong dòng họ) ảnh hưởng nhiều đến sức khỏe và tiền bạc của bạn; có thể hiểu thực tế là giữ nếp thờ cúng của gia đình.", 1]],
+      "Thái Âm": [["ban", "Bạn thích tích lũy, nuôi dưỡng; hưởng thụ qua thư giãn cơ thể vì hay căng người. Sao sáng thì vui vẻ thoải mái. Sao hãm thì tinh thần nhiều bất an, hay mất ngủ kiểu giật mình vì tiếng động nhỏ."], ["ng", "Người có ảnh hưởng trong dòng họ là người nữ."], ["xa", "Bạn giải tỏa bằng nghệ thuật, hoặc bằng việc có tiền để xài và được xài."], ["ng", "Có quan niệm rằng phần âm (mộ phần, thờ cúng trong dòng họ) ảnh hưởng nhiều đến sức khỏe và tiền bạc của bạn; có thể hiểu thực tế là giữ nếp thờ cúng của gia đình.", 1]],
       "Thiên Lương": [["ban", "Bạn thích được nói ra phân tích của mình, và thích tìm sự chữa lành."], ["ng", "Dòng họ hay có người làm việc giúp nhiều người (nhất khi sao sáng). Sau này chính bạn cũng có thể làm nghề giúp đỡ và tích phúc cho dòng họ."], ["ng", "Có quan niệm rằng trong dòng họ có người thờ Phật.", 1]],
-      "Cự Môn": [["ban", "Bạn thích ăn ngon, giải trí bằng lời: nhận xét, đánh giá tác phẩm là cách xả stress. Sao hãm thì tinh thần nhiều bất an, nhiều thắc mắc không tìm ra đáp án."], ["ng", "Bạn mệt vì thị phi của cuộc sống và của dòng họ (khi sao hãm)."]],
+      "Cự Môn": [["ban", "Bạn thích ăn ngon, giải trí bằng lời: nhận xét, đánh giá tác phẩm là cách xả stress. Sao hãm thì tinh thần nhiều bất an, nhiều thắc mắc không tìm ra đáp án."], ["ng", "Sao hãm thì bạn mệt vì thị phi của cuộc sống và của dòng họ."]],
       "Thái Dương": [["ban", "Bạn thích hào sảng, xả stress bằng cách giúp nhiều người, và muốn có uy thế, tự chủ."], ["ng", "Dòng họ có người thân phận cao quý; thêm sao Quyền thì có người làm cao."]],
       "Thiên Đồng": [["ban", "Thiên Đồng chủ phúc, nên cung này cho thấy bạn có hạnh phúc được hay không. Ý nghĩ khởi đầu của bạn lương thiện, ít khi nghĩ hại người; bạn muốn mọi người vui, và muốn được tôn trọng, đối xử bình đẳng.", "TD-02, TD-10 [suy ra]"], ["ban", "Khi sao hãm, bạn không mất sự lương thiện mà mất khả năng điều tiết: lúc vô tư thoải mái, lúc bất ổn, nhất là khi thấy mình không được đối xử bình đẳng. Muốn được công nhận là mình đã nhiệt tình; không được thì dễ nản.", "TD-10, TD-12 [suy ra]"], ["xa", "Bạn xả bằng chuyện vui, chơi cùng nhóm, đòi hỏi (cảm xúc của Thiên Đồng thường lộ qua điều bạn đòi); thấy bị bất công thì nằm lăn ra, bỏ cuộc.", "TD-16 [suy ra]"]],
-      "Tham Lang": [["ban", "Bạn thích hưởng thụ; trong đầu muốn giúp, muốn cho, nhưng thường chỉ giúp người thân, có qua có lại."], ["ng", "Sao sáng: dòng họ đông; sao hãm: ít người."]]
+      "Tham Lang": [["ban", "Bạn thích hưởng thụ; trong đầu muốn giúp, muốn cho, nhưng thường chỉ giúp người thân, có qua có lại."], ["ng", "Sao sáng thì dòng họ đông. Sao hãm thì dòng họ ít người."]]
     },
     "Phụ Mẫu": {
       "Tử Vi": [["ban", "Bạn có hiếu, muốn chứng tỏ mình quan trọng với cấp trên. Bạn giúp được người có bản sắc riêng, sản phẩm lạ, đặc thù; cần tiếp xúc đủ lâu mới hiểu để hỗ trợ."]],
@@ -52,7 +52,7 @@ window.TV = window.TV || {};
       "Thiên Phủ": [["ban", "Bạn làm gì cũng cần đồ nghề đủ (máy xịn, khuôn, cân…) rồi mới làm, trọng khâu chuẩn bị. Cung này rất hợp khi Mệnh, Tài, Quan cũng tốt."], ["ng", "Thiên Phủ ở Điền là vừa thừa kế vừa tích trữ điền sản, qua bất động sản."]],
       "Thất Sát": [["ban", "Khó tích lũy tài sản; có thì có chuyện phải hao. Nỗi sợ của bạn xoay quanh người trong nhà và người trong môi trường làm việc. Điền là tham vọng, thứ bạn muốn chiếm hữu; cùng cực thì bạn đổi suy nghĩ về thứ mình muốn có trong đời."]],
       "Phá Quân": [["ban", "Điền sản thường do bạn tự tạo dựng; bạn không giữ tổ nghiệp, được thừa kế cũng có xu hướng đập đi xây lại. Khó tích lũy tài sản, có thì có chuyện phải hao."]],
-      "Thái Âm": [["ban", "Sao sáng thì có đất; sao hãm thì đất chỉ giữ một thời gian. Vị trí đẹp nhất, nhất là khi miếu: tích lũy được tiền, đất, nhà; nhà hay trang trí chi tiết, thích hồ nước, hòn non bộ."]],
+      "Thái Âm": [["ban", "Sao sáng thì có đất; sao hãm thì đất chỉ giữ một thời gian. Vị trí đẹp nhất khi sao miếu: tích lũy được tiền, đất, nhà; nhà hay trang trí chi tiết, thích hồ nước, hòn non bộ."]],
       "Thiên Lương": [["ban", "Sao sáng thì có thể thừa hưởng bất động sản; bạn thích chia nhỏ tài sản thành nhiều cái nhỏ hơn là một cái to, và cầu toàn khi chọn nhà, thích nhà đa chức năng. Nhà hay gần trường học, bệnh xá."], ["ng", "Nhà hay ở gần chùa chiền, nhà văn hóa.", 1]],
       "Cự Môn": [["ban", "Nhà hay có cửa lớn, gần chợ; trong nhà hay lời qua tiếng lại, và bên ngoài hay đồn về nhà mình."], ["ng", "Mệnh Thiên Phủ mà Điền Cự Môn: bạn không thích bị soi mói nhưng lại hay bị nói này nói kia.", 1]],
       "Thái Dương": [["ban", "Nhà sáng sủa; có điền sản nhưng thường về già; nhà thường không ở, hoặc cho người khác ở chung."]],
@@ -122,7 +122,7 @@ window.TV = window.TV || {};
       "Thái Âm": [["ban", "Bạn có thể có quyền lực ngầm (thêm Hóa Quyền càng rõ), hợp vị trí âm thầm hơn lộ rõ. Sao sáng thì rất tốt; sao hãm vẫn cần mẫn mỗi ngày làm một chút, đầu tư nhiều công việc mà thu lại ít so với thời gian bỏ ra."]],
       "Thiên Lương": [["ban", "Bạn hợp hành chính, nơi giải quyết vấn đề phức tạp cho tập thể; hợp ngành y (tổng hợp nhiều lĩnh vực thành liệu pháp). Bạn không học nhanh được, cần thời gian."]],
       "Cự Môn": [["ban", "Nghĩa rời bỏ: ít nhất một lần bạn rời con đường sự nghiệp đang đi, nhưng chỉ đi đường khác, không phá bỏ làm lại như Phá Quân."]],
-      "Thái Dương": [["ban", "Công việc của bạn mang tính ngoại giao, kết nối nơi này với nơi khác, tìm đối tác. Thái Dương và Thiên Lương cùng ở Quan thì đi dạy, đào tạo rất tốt."]],
+      "Thái Dương": [["ban", "Công việc của bạn mang tính ngoại giao, kết nối nơi này với nơi khác, tìm đối tác."]],
       "Tham Lang": [["ban", "Bạn thích địa vị, nghề phải lớn, tham vọng, không làm việc nhỏ; hợp làm chuyên gia chỉ cho người khác nhận thức mới, miễn giữ được nguồn lực và tính sân."]],
       "Thiên Đồng": [["ban", "Thiên Đồng ở Quan: dễ được đồng thuận, đồng lòng trong công việc; hợp phục vụ, xây dựng cộng đồng, giao tiếp, hợp tác, bán hàng. Công việc hay biến động, hay đổi việc. Có Địa Kiếp hoặc Địa Không thì mất đồng thuận giữa người làm chung.", "TD-04, B2-21"]]
     },
@@ -181,9 +181,11 @@ window.TV = window.TV || {};
     var tinhTuan = c.sao.some(function (s) { return s.ten === "Thiên Tướng"; });
     if (tinhTuan) ra.push("Thiên Tướng gặp " + ten + " thì sáng hay hãm đều mệt hơn các sao khác.");
     else {
+      var tc = ten === "Tật Ách" ? "" : "";
       if (ham.length) ra.push(ham.map(function (s) { return s.ten; }).join(", ") + " đang hãm mà gặp " + ten + " thì thường lại tốt: bạn bớt ý nghĩ xấu, bớt sân hận, bớt nghĩ quá nhiều và bớt bị dẫn dụ.");
-      if (sang.length && c.tuan) ra.push(sang.map(function (s) { return s.ten; }).join(", ") + " đang sáng mà gặp Tuần thì bất ổn chứ không mất sao: bạn dễ kẹt trong tâm cảnh mình tạo ra, nghĩ nhiều, thu vào quá mức, mất kết nối với bên ngoài và do dự.");
-      if (sang.length && c.triet) ra.push(sang.map(function (s) { return s.ten; }).join(", ") + " đang sáng mà gặp Triệt thì bất ổn chứ không mất sao: bạn dễ ì, lúc rất cố lúc lười, quyết định bừa và kém sắc bén.");
+      var dauT = c.ten === "Tật Ách" ? "Về tính cách, " : "";
+      if (sang.length && c.tuan) ra.push(dauT + sang.map(function (s) { return s.ten; }).join(", ") + " đang sáng mà gặp Tuần thì bất ổn chứ không mất sao: bạn dễ kẹt trong tâm cảnh mình tạo ra, nghĩ nhiều, thu vào quá mức, mất kết nối với bên ngoài và do dự.");
+      if (sang.length && c.triet) ra.push(dauT + sang.map(function (s) { return s.ten; }).join(", ") + " đang sáng mà gặp Triệt thì bất ổn chứ không mất sao: bạn dễ ì, lúc rất cố lúc lười, quyết định bừa và kém sắc bén.");
     }
     if (c.triet) ra.push("Triệt cắt cả bầy sao trong cung (chính tinh, cát tinh, sát tinh) và ứng mạnh hơn trước 30 tuổi.");
     if (c.tuan) ra.push("Tuần ứng mạnh hơn sau 30 tuổi.");
@@ -210,10 +212,25 @@ window.TV = window.TV || {};
     return ra;
   }
 
+  // Bỏ vế "sao sáng thì…" khi sao hãm và ngược lại; sao bình thì bỏ cả hai vế
+  function loc(text, dk) {
+    var sang = /sao (sáng|miếu|vượng)|khi (sao )?(sáng|miếu|vượng)/i, ham = /sao hãm|khi (sao )?hãm|đang hãm/i;
+    var ra = [];
+    text.split(/(?<=\.)\s+/).forEach(function (cau) {
+      var cur = null, giu = [];
+      cau.replace(/\.$/, "").split("; ").forEach(function (v) {
+        if (sang.test(v) && !ham.test(v)) cur = "S"; else if (ham.test(v) && !sang.test(v)) cur = "H";
+        var ok = cur === null || (cur === "S" && "MVĐ".indexOf(dk) >= 0 && dk) || (cur === "H" && dk === "H");
+        if (ok) giu.push(v);
+      });
+      if (giu.length) { var s = giu.join("; "); ra.push(/[.!?]$/.test(s) ? s : s + "."); }
+    });
+    return ra.join(" ");
+  }
   function luanSau(la, i, nangCao) {
     var c = la.cung[i], ten = c.ten, g = GOC[ten] || ["", "", ""], bs = BS[ten] || {}, kq = { ban: [], ng: [], xa: [] };
     c.sao.forEach(function (s) {
-      (bs[s.ten] || []).forEach(function (e) { if (e[2] === 1 && !nangCao) return; if (e[3] === 1 && !nangCao) return; kq[e[0]].push(e[1]); });
+      (bs[s.ten] || []).forEach(function (e) { if (e[2] === 1 && !nangCao) return; if (e[3] === 1 && !nangCao) return; var x = loc(e[1], s.doSang); if (x) kq[e[0]].push(x); });
     });
     var goc = "Cung " + ten + " nói về " + g[0] + ".";
     if (g[1]) goc += " Về tâm lý, đó là " + g[1] + ".";
