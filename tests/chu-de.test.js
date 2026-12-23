@@ -3,7 +3,7 @@
 globalThis.window = globalThis;
 const goc_ = new URL("../", import.meta.url);
 async function nap(p) { (0, eval)(await Deno.readTextFile(new URL(p, goc_))); }
-for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "luan-menh", "luan-than", "luan-tat", "luan-quan", "luan-tai", "luan-phu", "luan-cung", "luan-hoa", "luan-tonghop", "luan-van", "tong-cung", "luan-nhhx", "luan-lql", "lien-ket", "chu-de", "nam-w-hai-h"]) await nap("js/" + f + ".js");
+for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "luan-menh", "luan-than", "luan-tat", "luan-quan", "luan-tai", "luan-phu", "luan-cung", "luan-hoa", "luan-tonghop", "luan-van", "tong-cung", "luan-nhhx", "luan-lql", "lien-ket", "chu-de", "luan-cung-sau", "nam-w-hai-h"]) await nap("js/" + f + ".js");
 
 let dat = 0, hong = 0;
 const kiem = (ten, ok) => { if (ok) dat++; else { hong++; console.log("HỎNG:", ten); } };
@@ -42,6 +42,21 @@ for (let n = 1950; n <= 2015; n += 13) for (const g of ["nam", "nu"]) {
     const h = TV.nam2h(l, i, false, 30), chu = h.flatMap((x) => x.y).join(" ");
     kiem("5W2H đủ hàng " + l.cung[i].ten + " " + n + g, ["Là gì", "Sao nào đang ở đây", "Biểu hiện cụ thể", "Vì sao", "Khi nào rõ nhất", "Liên quan tới đâu", "Làm thế nào", "Mức độ"].every((k) => h.some((x) => x.nhan === k)) || h.length >= 7);
     kiem("5W2H sạch " + l.cung[i].ten + " " + n + g, !/undefined|NaN|\bthầy\b|chưa có trong bài giảng|Phần riêng cho|\b[A-Z]{2,4}-\d{2}\b/.test(chu) && !/\b1[0-9]{2}–1[0-9]{2} tuổi/.test(chu));
+  }
+}
+
+{
+  const cam = /(^|[^\p{L}])(thầy|ế)($|[^\p{L}])|số ăn mày|ly hôn|ly dị|nghèo|chết|tự (sát|hại)|Tarot|lên đồng/iu;
+  let n = 0, xau = [];
+  for (const [cg, ds] of Object.entries(TV.LUAN_SAU)) for (const [sao, es] of Object.entries(ds)) for (const e of es) { n++; if (cam.test(e[1]) || !["ban", "ng", "xa"].includes(e[0])) xau.push(cg + "/" + sao); }
+  kiem("kho luận sâu sạch từ cấm (" + n + " ý)", xau.length === 0 && n > 120);
+  for (const g of ["nam", "nu"]) for (const y of [1958, 1984, 2003]) {
+    const l = TV.anLaSo({ duong: { y, m: 10, d: 3, h: 9 }, gioiTinh: g });
+    for (let i = 0; i < 12; i++) {
+      const h = TV.nam2h(l, i, true, 30), chu = h.flatMap((x) => x.y).join(" ");
+      kiem("5W2H có 'Với sao này' " + l.cung[i].ten + y + g, h.some((x) => x.nhan === "Với sao này, bạn ra sao"));
+      kiem("5W2H không từ cấm " + l.cung[i].ten + y + g, !cam.test(chu.replace("giàu nghèo", "")) && !/chưa có trong bài giảng|undefined/.test(chu.replace("Bài giảng chưa có mục riêng", "").replace("Bài giảng chưa nói riêng", "")));
+    }
   }
 }
 

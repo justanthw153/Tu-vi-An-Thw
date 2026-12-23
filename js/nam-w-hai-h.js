@@ -26,75 +26,85 @@ window.TV = window.TV || {};
 
   function nam2h(la, i, nangCao, tuoi) {
     var c = la.cung[i], R = TV.tongCung(la, i), G = gocCung(la, i, tuoi), L = TV.lienKet ? TV.lienKet(la, i, !!nangCao) : [];
+    var S = TV.luanSau ? TV.luanSau(la, i, nangCao) : { goc: "", nhom: "", ban: [], nguoi: [], xa: [], the: [], combo: [] };
     var hang = [];
     var them = function (nhan, goi, y) { y = (y || []).filter(Boolean); if (y.length) hang.push({ nhan: nhan, goi: goi, y: y }); };
     var phu = c.phu.filter(function (s) { return !/^Hóa /.test(s.ten); });
     var cat = phu.filter(function (s) { return CAT.indexOf(s.ten) >= 0; }), sat = phu.filter(function (s) { return SAT.indexOf(s.ten) >= 0; });
     var tenCung = c.ten;
-
-    // Là gì
-    var dn = G.dinhNghia ? G.dinhNghia.split(/(?<=\.)\s/)[0] : "Cung " + tenCung + " nói về " + R.linhVuc + ".";
-    them("Là gì", "What", [cham(dn)]);
-
-    // Ai: sao nào đang ở đây
-    var ai = [];
-    ai.push(c.sao.length ? "Chính tinh: " + c.sao.map(ten).join(", ") + "." : "Cung vô chính diệu, đọc bằng sao ở cung xung chiếu và hai cung giáp.");
-    if (cat.length) ai.push("Sao hỗ trợ: " + cat.map(ten).join(", ") + ".");
-    if (sat.length) ai.push("Sao cần lưu ý: " + sat.map(ten).join(", ") + ".");
     var hoa = c.sao.concat(c.phu).map(function (s) { return s.ten; }).filter(function (t) { return /^Hóa /.test(t); });
+
+    // 1. Cung này nói gì về bạn
+    them("Cung này nói gì về bạn", "What", [S.goc || cham("Cung " + tenCung + " nói về " + R.linhVuc), S.nhom]);
+
+    // 2. Sao và thế của cung
+    var ai = [c.sao.length ? "Chính tinh: " + c.sao.map(ten).join(", ") + "." : "Cung vô chính diệu: đọc bằng sao ở cung xung chiếu và hai cung giáp."];
+    var phuDay = cat.concat(sat).map(ten);
+    if (phuDay.length) ai.push("Phụ tinh đáng chú ý: " + phuDay.join(", ") + ".");
     if (hoa.length) ai.push("Tứ Hóa: " + hoa.join(", ") + ".");
     if (c.tuan || c.triet) ai.push("Có " + [c.tuan ? "Tuần" : "", c.triet ? "Triệt" : ""].filter(Boolean).join(" và ") + ".");
-    them("Sao nào đang ở đây", "Who", ai);
+    them("Sao và thế của cung", "Who", ai);
 
-    // Biểu hiện cụ thể
-    var bh = G.d.kq.slice(0, 4);
-    if (!bh.length) bh = ["Bài giảng chưa có mục riêng cho sao này ở cung " + tenCung + ", nên dưới đây là tính chất chung của sao."].concat(R.manh.slice(0, 2).map(function (s) { return "Mặt mạnh: " + cham(s); }), R.than.slice(0, 2).map(function (s) { return "Cần thận trọng: " + cham(s); }));
-    if (bh.length === 1 && R.manh[0]) bh.push("Theo tính chất chung của sao: " + cham(R.manh[0]));
-    them("Biểu hiện cụ thể", "What", bh);
+    // 3. Với sao này, bạn ra sao
+    var ban = S.ban.concat(G.d.kq.filter(function (s) { return !trungY(s, S.ban); })).slice(0, nangCao ? 8 : 5);
+    if (ban.length && ban.length < 3 && R.manh[0]) ban.push("Theo tính chất chung của sao: " + cham(R.manh[0]) + (R.than[0] ? " Cần thận trọng: " + cham(R.than[0]) : ""));
+    if (!ban.length) ban = ["Bài giảng chưa có mục riêng cho sao này ở cung " + tenCung + ", nên dưới đây là tính chất chung của sao."].concat(R.manh.slice(0, 2).map(function (s) { return "Mặt mạnh: " + cham(s); }), R.than.slice(0, 2).map(function (s) { return "Cần thận trọng: " + cham(s); }));
+    them("Với sao này, bạn ra sao", "What", ban.concat(S.combo));
 
-    // Vì sao
+    // 4. Người xung quanh cung này
+    var nguoi = S.nguoi.slice();
+    if (PEOPLE[tenCung]) {
+      G.d.kq.concat(G.d.ghi).forEach(function (s) { if (RX_NGUOI.test(s) && nguoi.indexOf(s) < 0 && !trungY(s, nguoi)) nguoi.push(s); });
+      if (!nguoi.length) nguoi.push("Bài giảng chưa nói riêng về " + PEOPLE[tenCung].toLowerCase() + " với sao hiện có ở cung này. Hãy đọc thêm phụ tinh trong cung và hai cung giáp.");
+      them(PEOPLE[tenCung], "Who", nguoi);
+    }
+
+    // 5. Cách xả, cách giải quyết
+    them("Khi áp lực, bạn xả và giải quyết thế nào", "How", S.xa);
+
+    // 6. Gặp Tuần, Triệt, sát tinh, cát tinh thì sao
+    var sao2 = G.d.ghi.filter(function (s) { return /sát|Kỵ|Quyền|Khoa|Lộc|Khôi|Việt/.test(s) && !/Tuần|Triệt/.test(s); }).slice(0, 3);
+    them("Tuần, Triệt và các sao đi cùng", "Why", S.the.concat(sao2));
+
+    // 7. Vì sao
     var vs = G.vi.slice(0, 2);
     var ts = L.filter(function (g) { return g.nhan === "Vòng Tràng Sinh"; })[0];
     if (ts) vs.push(ts.y[0]);
-    var ghiTT = G.d.ghi.filter(function (s) { return /hãm|miếu|vượng|đắc|Tuần|Triệt|Kỵ|Quyền|Khoa|Lộc/.test(s); }).slice(0, 2);
-    var khongLam = G.d.ghi.filter(function (s) { return !LAM.test(s) && ghiTT.indexOf(s) < 0; }).slice(0, 1);
     var cach = TV.cachDiCung ? TV.cachDiCung(la, i, !!nangCao, 2, true) : [];
-    them("Vì sao", "Why", vs.concat(ghiTT, khongLam, cach.map(function (s) { return "Cách đi cùng nhau: " + s; })));
+    them("Vì sao đọc như vậy", "Why", vs.concat(cach.map(function (s) { return "Cách đi cùng nhau: " + s; })));
 
-    // Khi nào
+    // 8. Khi nào
     var kn = [], bd = +c.daiVan, nay = tuoi || 0;
     if (bd >= 0 && bd <= 90) kn.push("Đại vận vào cung này lúc " + bd + "–" + (bd + 9) + " tuổi" + (nay >= bd && nay <= bd + 9 ? ", và bạn đang ở trong chặng này." : nay > bd + 9 ? ", chặng này đã qua." : ", chặng này chưa tới."));
-    else if (bd > 90) kn.push("Đại vận không rơi vào cung này trong đoạn đời thường gặp; ảnh hưởng của nó đến chủ yếu qua tam hợp, xung chiếu và tiểu hạn từng năm.");
     if (tenCung === "Mệnh") kn.push("Tính của Mệnh rõ nhất trước 30 tuổi; sau 30 tính của cung Thân rõ dần.");
     if (c.laThan) kn.push("Cung này có Thân: càng về sau 30 tuổi càng rõ.");
-    if (c.tuan) kn.push("Có Tuần: ứng rõ từ trung niên trở đi.");
-    if (c.triet) kn.push("Có Triệt: ứng mạnh ở thời trẻ.");
     them("Khi nào rõ nhất", "When", kn);
 
-    // Ở đâu
+    // 9. Liên quan cung khác
     var ch = L.filter(function (g) { return g.nhan === "Cung chiếu và cung giáp"; })[0];
-    var tam = [la.cung[(i + 4) % 12], la.cung[(i + 8) % 12]], doi = la.cung[(i + 6) % 12];
+    var tam = [la.cung[(i + 4) % 12], la.cung[(i + 8) % 12]];
     var tenSao = function (x) { return x.ten + " (" + (x.sao.length ? x.sao.map(function (s) { return s.ten; }).join(", ") : "vô chính diệu") + ")"; };
-    var od = ["Tam hợp: " + tam.map(tenSao).join(", ") + ". Ba cung này cùng nhóm nên hỗ trợ hoặc kéo nhau."];
+    var od = ["Tam hợp: " + tam.map(tenSao).join(", ") + "."];
+    (REL[tenCung] || []).forEach(function (r) { var k = la.cung.filter(function (x) { return x.ten === r[0]; })[0]; if (k) od.push(r[1] + " " + (k.sao.length ? k.sao.map(function (s) { return s.ten; }).join(", ") : "vô chính diệu") + "."); });
     if (ch) od = od.concat(ch.y.slice(0, 3));
-    them("Liên quan tới đâu", "Where", od);
+    them("Liên quan tới cung nào", "Where", od);
 
-    // Làm thế nào
+    // 10. Làm thế nào
     var lam = G.d.nen.slice(0, 2);
     if (!lam.length && R.nenLam) lam.push(R.nenLam);
     var luu = G.d.ghi.filter(function (s) { return LAM.test(s) && !/hãm|miếu|vượng|đắc|Tuần|Triệt/.test(s); }).slice(0, 2);
-    them("Làm thế nào", "How", lam.concat(luu));
-
-    // Mức độ: số đếm trên lá số, không phải điểm tốt xấu
-    var hoTro = cat.length + hoa.filter(function (h) { return h !== "Hóa Kỵ"; }).length, canLuu = sat.length + (hoa.indexOf("Hóa Kỵ") >= 0 ? 1 : 0);
-    var md = ["Đếm trên lá số: " + hoTro + " sao hỗ trợ (cát tinh, Lộc, Quyền, Khoa) và " + canLuu + " sao cần lưu ý (sát tinh, Kỵ). Đây là số đếm, không phải điểm tốt xấu."];
-    if (canLuu - hoTro >= 2) md.push("Sao cần lưu ý nhiều hơn hẳn: mảng này có nhiều thử thách hơn bình thường.");
-    else if (hoTro - canLuu >= 2) md.push("Sao hỗ trợ nhiều hơn hẳn: mảng này có nhiều điểm tựa hơn bình thường.");
-    else md.push("Hỗ trợ và thử thách gần cân nhau.");
-    if (c.sao.length && c.sao.every(function (s) { return s.doSang === "H"; })) md.push("Chính tinh đều hãm nên kết quả lúc có lúc không.");
-    them("Mức độ", "How much", md);
+    them("Nên làm gì", "How", lam.concat(luu));
     return hang;
   }
+  var RX_NGUOI = /dòng họ|họ hàng|ông bà|anh em|cha mẹ|bạn bè|đồng nghiệp|trưởng bối|cấp trên|người trong nhà|người đi trước|người ngoài/;
+  var REL = {
+    "Phúc Đức": [["Tật Ách", "Phúc Đức là sức chịu đựng về tinh thần, còn Tật Ách là sức chịu đựng về thể xác và thế giới nội tâm: hai cung cho thấy bạn chịu áp lực bằng tinh thần hay bằng cơ thể. Tật Ách của bạn:"], ["Tài Bạch", "Kiếm tiền là việc của Tài Bạch, còn quản lý tiền là việc của Phúc Đức. Tài Bạch của bạn:"]],
+    "Tật Ách": [["Phúc Đức", "Tật Ách là sức chịu đựng về thể xác, còn Phúc Đức là sức chịu đựng về tinh thần và cách bạn nhìn sự việc. Phúc Đức của bạn:"]],
+    "Tài Bạch": [["Phúc Đức", "Kiếm tiền là việc của Tài Bạch, còn quản lý tiền là việc của Phúc Đức. Phúc Đức của bạn:"], ["Huynh Đệ", "Tài Bạch là tài sản, còn Huynh Đệ là tiền mặt. Huynh Đệ của bạn:"]],
+    "Huynh Đệ": [["Tài Bạch", "Huynh Đệ là tiền mặt, còn Tài Bạch là tài sản. Tài Bạch của bạn:"]]
+  };
+  var PEOPLE = { "Phu Thê": "Người thân cận nhất", "Phúc Đức": "Họ hàng, dòng họ", "Phụ Mẫu": "Cha mẹ, trưởng bối, cấp trên", "Huynh Đệ": "Anh em, người sát cạnh", "Nô Bộc": "Bạn bè, đồng nghiệp", "Tử Tức": "Con cái, cấp dưới", "Điền Trạch": "Nhà cửa, người trong nhà", "Thiên Di": "Môi trường và người bên ngoài" };
+  function trungY(s, ds) { var w = s.toLowerCase().split(/\s+/).filter(function (x) { return x.length > 3; }); return ds.some(function (d) { var e = d.toLowerCase(); var n = w.filter(function (x) { return e.indexOf(x) >= 0; }).length; return w.length && n / w.length > 0.6; }); }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function html(la, i, nangCao, tuoi) {
