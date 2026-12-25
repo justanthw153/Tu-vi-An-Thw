@@ -35,7 +35,7 @@ for (let i = 0; i < 2600; i++) {
   k.nghe.topCareers.forEach((c, j, a) => { top[c.code] = (top[c.code] || 0) + 1; if (j && a[j - 1].hang < c.hang) xep = false; if (!c.lyDo.length) thuTu = false; });
   TV.suggestCareers(P, ...["Mệnh", "Quan Lộc", "Tài Bạch"].map((t) => la.cung.findIndex((c) => c.ten === t)), la.cung.findIndex((c) => c.laThan), { topN: 14 }).topCareers.forEach((c) => { (tho[c.code] ??= []).push(c.score); });
   mode[k.nghe.workMode.mode] = 1;
-  if (i % 4 === 0) for (const nc of [false, true]) if (/undefined|NaN|\bthầy\b|nghèo|\bgiàu\b|ly hôn/i.test(TV.htmlNghe(la, nc))) chu = false;
+  if (i % 4 === 0) for (const nc of [false, true]) if (/undefined|NaN|\bthầy\b|nghèo|\bgiàu\b|ly hôn/i.test(TV.htmlNghe(la, nc).replace(/ data-ma="\w+"/g, ""))) chu = false;
 }
 kiem("map 12 cung khớp bàn gốc, 0 = Tý", khop);
 kiem("lời sạch trên lá thật", chu);

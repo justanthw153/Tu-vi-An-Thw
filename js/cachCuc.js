@@ -102,6 +102,84 @@
     if ([8, 9, 10, 11, 0, 1].indexOf(D) >= 0 && A >= 2 && A <= 7) them("NHAT_NGUYET_PHAN_BOI", "Nhật Nguyệt Phản Bối", "hung", "Thái Dương ở cung đêm, Thái Âm ở cung ngày: hai sao trái chỗ nên phải gắng nhiều hơn mới được ghi nhận, thường hợp tự lập xa gốc.", noi(["Thái Dương", "Thái Âm"]));
     return ra;
   }
+  /* ---------- Cảnh báo cách xấu, nhạy cảm ----------
+     Thêm vào palaces: truongSinh (sao vòng Tràng Sinh) và doSang { tên sao: M/V/Đ/B/H }.
+     "Hội" được hiểu chặt ở những cảnh báo mà xét cả tam phương tứ chính thì hơn nửa số lá số đều dính
+     (ranh giới, môi trường sống, thương tích): sao chủ phải nằm ngay tại cung đang xét.
+     options: { dv2Idx, phuIdx, tuIdx, quanIdx, taiIdx, tatIdx, dienIdx, phuMauIdx, nguoiLon } */
+  function evaluateCanhBao(palaces, menhIdx, options) {
+    var op = options || {}, M = mod12(menhIdx), nguoiLon = op.nguoiLon !== false;
+    var P = palaces.map(function (p) {
+      var t = {}; (p.chinhTinh || []).concat(p.phuTinh || [], p.truongSinh || []).forEach(function (s) { t[KHAC_TEN[s] || s] = 1; });
+      return { sao: t, chinh: p.chinhTinh || [], sang: p.doSang || {}, tuan: !!p.hasTuan, triet: !!p.hasTriet };
+    });
+    var vi = function (k, mac) { return op[k] === undefined ? mod12(M + mac) : mod12(op[k]); };
+    var TAT = vi("tatIdx", 5), DIEN = vi("dienIdx", 3), PM = vi("phuMauIdx", 1), PHU = vi("phuIdx", -2), TU = vi("tuIdx", -3), QUAN = vi("quanIdx", 4), TAI = vi("taiIdx", 8), DV2 = vi("dv2Idx", 1);
+    var tptc = function (i) { return [i, mod12(i + 4), mod12(i + 8), mod12(i + 6)]; };
+    var co = function (vung, ds) { return ds.filter(function (s) { return vung.some(function (i) { return P[i].sao[s]; }); }); };
+    var ham = function (vung, ds) { return ds.filter(function (s) { return vung.some(function (i) { return P[i].sao[s] && P[i].sang[s] === "H"; }); }); };
+    var o = function (vung, ds) { // "Sao ở Chi" để làm căn cứ
+      return ds.map(function (s) { var i = vung.filter(function (j) { return P[j].sao[s]; })[0]; return s + " ở " + CHI[i]; }).join(", ");
+    };
+    var ra = [];
+    var them = function (code, ten, y, neo, canCu) { ra.push({ code: code, ten: ten, y: y, neo: neo, canCu: canCu }); };
+    var gom = function (ds) { var r = []; ds.forEach(function (x) { if (r.indexOf(x) < 0) r.push(x); }); return r; };
+    // Gom nhiều cung thỏa thành một mục.
+    var quet = function (code, ten, y, cungs, thu) {
+      var neo = [], can = [];
+      gom(cungs).forEach(function (i) { var c = thu(i); if (c) { neo.push(i); can.push(c); } });
+      if (neo.length) them(code, ten, y, neo, gom(can.join(", ").split(", ")).join(", "));
+    };
+    var tM = tptc(M), x, a, b;
+
+    if (nguoiLon) quet("CB_RANH_GIOI", "Ranh giới dễ bị xâm phạm, bị lợi dụng kín đáo", "Có lúc ranh giới của mình bị người khác lấn qua, hoặc bị lợi dụng theo cách kín đáo, khó nhận ra ngay.", [M, TAT, DIEN, DV2], function (i) {
+      var v = tptc(i), dao = ["Đào Hoa", "Hồng Loan", "Thiên Hỉ", "Thiên Riêu"], hinh = ["Thiên Hình", "Kình Dương", "Hóa Kỵ", "Địa Không"];
+      if (!P[i].sao["Phục Binh"] || !co(v, dao).length || !co(v, hinh).length || !(co([i], dao).length || co([i], hinh).length)) return "";
+      return o(v, ["Phục Binh"].concat(co(v, dao), co(v, hinh)));
+    });
+    x = ["Thiên Riêu", "Đà La", "Hóa Kỵ"];
+    if (co(tM, x).length === 3) { a = co(tM, ["Phục Binh", "Thai", "Địa Không", "Địa Kiếp"]); them("CB_TAM_AM", "Tam Ám (Riêu, Đà, Kỵ)", "Dễ vướng vào chuyện mập mờ, hiểu lầm hoặc thiếu thành thật; có những điều khó nói ra, để lâu." + (a.length ? " Nặng thêm vì có " + a.join(", ") + "." : ""), [M], o(tM, x.concat(a))); }
+    a = ham(tM, ["Thái Âm", "Thiên Cơ", "Cự Môn"]); b = co(tM, ["Đà La", "Linh Tinh", "Hỏa Tinh"]);
+    if (a.length && b.length && co(tM, ["Hóa Kỵ"]).length) them("CB_TON_THUONG_TAM_LY", "Áp lực tinh thần, uất ức kìm nén", "Nội tâm nhạy. Khi gặp áp lực dễ nghĩ luẩn quẩn, tự trách, giữ uất ức trong lòng, có giai đoạn mất ngủ hoặc trầm uất.", [M], o(tM, a.concat("Hóa Kỵ", b)) + " (chính tinh hãm: " + a.join(", ") + ")");
+    var nhom = [["Cô Thần", "Quả Tú"], ["Thiên Khốc", "Thiên Hư"], ["Thiên Không", "Địa Không"]].map(function (n) { return co(tM, n); });
+    if (nhom.every(function (n) { return n.length; })) them("CB_CO_DOC", "Cô độc, thiếu chỗ dựa", "Có lúc thấy lạc lõng dù đang ở giữa mọi người, ít được hiểu đúng, quen tự chịu một mình.", [M], o(tM, [].concat.apply([], nhom)));
+    quet("CB_MOI_TRUONG_XUNG_DOT", "Môi trường sống căng thẳng, va chạm", "Nhà hoặc nơi lớn lên có thể không êm: hay căng thẳng, to tiếng, va chạm.", [PM, DIEN], function (i) {
+      var h = ham([i], ["Thất Sát", "Phá Quân", "Kình Dương", "Thiên Hình", "Bạch Hổ"]), s = co([i], ["Tang Môn", "Hỏa Tinh", "Linh Tinh"]);
+      return h.length && s.length ? o([i], h.concat(s)) : "";
+    });
+    quet("CB_HINH_THUONG_TAI_NAN", "Thương tích, va chạm, té ngã", "Dễ gặp trầy xước, vết thương ngoài da, té ngã, va chạm khi đi lại hoặc nơi sông nước; có thể phải can thiệp dao kéo.", [M, TAT], function (i) {
+      var h = ham([i], ["Kình Dương", "Thiên Hình", "Bạch Hổ", "Thất Sát"]), s = co([i], ["Thiên Mã", "Lưu Hà"]);
+      return h.length && s.length ? o([i], h.concat(s)) : "";
+    });
+    a = co(tM, ["Địa Không", "Địa Kiếp", "Kình Dương", "Đà La", "Thiên Hình", "Hóa Kỵ"]);
+    if (!P[M].chinh.length && a.length && !P[M].tuan && !P[M].triet && !co(tM, ["Thiên Khôi", "Thiên Việt"]).length && co(tM, ["Thiên Đức", "Nguyệt Đức", "Phúc Đức", "Long Đức"]).length < 3)
+      them("CB_VCD_THIEU_CHE_CHO", "Mệnh vô chính diệu thiếu che chở", "Lúc nhỏ dễ bị môi trường xung quanh cuốn đi và chưa đủ sức tự che cho mình.", [M], o(tM, a) + "; không có Tuần, Triệt, Khôi Việt, Tứ Đức đỡ");
+
+    // Thai Phục Vượng Tướng: cùng một bộ, hai chiều đọc.
+    var bo = ["Thai", "Đế Vượng", "Phục Binh", "Tướng Quân"], kin = [], muu = [];
+    [M, PHU, TU, QUAN, TAI].forEach(function (i) {
+      var v = tptc(i); if (co(v, bo).length < 4) return;
+      if (i === M || i === PHU || i === TU) { var d = co(v, ["Đào Hoa", "Hồng Loan", "Thiên Riêu", "Hóa Kỵ"]); if (d.length) kin.push({ i: i, can: o(v, bo.concat(d)) }); }
+      var sang = v.some(function (j) { return P[j].chinh.some(function (s) { return /^[MV]$/.test(P[j].sang[s] || ""); }); });
+      if ((i === QUAN || i === TAI) && (sang || co(v, ["Tả Phù", "Hữu Bật"]).length === 2 || co(v, ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa"]).length)) muu.push({ i: i, can: o(v, bo) });
+    });
+    if (nguoiLon && kin.length) them("THAI_PHUC_VUONG_TUONG", "Thai Phục Vượng Tướng: chiều tình cảm", "Chuyện tình cảm có xu hướng giữ kín, tiến nhanh, hoặc còn điều chưa nói rõ với nhau.", kin.map(function (k) { return k.i; }), kin[0].can);
+    if (muu.length) them("THAI_PHUC_MUU_LUOC", "Thai Phục Vượng Tướng: thế mưu lược", "Giỏi tính trước, chuẩn bị ngầm rồi bứt phá đúng thời điểm.", muu.map(function (k) { return k.i; }), muu[0].can);
+
+    // Sao cứu giải: xét ở tam phương tứ chính của Mệnh và ngay tại các cung có cảnh báo.
+    var cuu = [], coCB = ra.filter(function (r) { return r.code !== "THAI_PHUC_MUU_LUOC"; });
+    if (coCB.length) {
+      var vung = gom(tM.concat.apply(tM, coCB.map(function (r) { return r.neo; })));
+      var duc = co(tM, ["Thiên Đức", "Nguyệt Đức", "Phúc Đức", "Long Đức"]), giai = co(tM, ["Thiên Giải", "Địa Giải", "Giải Thần"]);
+      if (duc.length >= 3) cuu.push("Tứ Đức (" + duc.join(", ") + ")");
+      if (giai.length >= 2) cuu.push("Tam Giải (" + giai.join(", ") + ")");
+      if (co(vung, ["Ân Quang", "Thiên Quý"]).length === 2) cuu.push("Ân Quang – Thiên Quý");
+      co(vung, ["Hóa Khoa", "Thiên Y"]).forEach(function (s) { cuu.push(o(vung, [s])); });
+    }
+    return { ds: ra, cuuGiai: cuu, coCanhBao: coCB.length > 0 };
+  }
+  goc.evaluateCanhBao = evaluateCanhBao;
+  goc.TV = goc.TV || {}; goc.TV.evaluateCanhBao = evaluateCanhBao;
   goc.evaluateCachCuc = evaluateCachCuc;
   goc.TV = goc.TV || {}; goc.TV.evaluateCachCuc = evaluateCachCuc;
 })(window);

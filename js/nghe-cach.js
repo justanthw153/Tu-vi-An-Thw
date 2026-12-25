@@ -7,7 +7,7 @@
   function mapPalaces(la) {
     return la.cung.map(function (c, i) {
       var sang = {}; c.sao.concat(c.phu).forEach(function (s) { sang[s.ten] = s.doSang; });
-      return { chiIndex: i, chinhTinh: c.sao.map(function (s) { return s.ten; }), phuTinh: c.phu.map(function (s) { return s.ten; }), hasTuan: !!c.tuan, hasTriet: !!c.triet, doSang: sang };
+      return { chiIndex: i, truongSinh: c.truongSinh ? [c.truongSinh] : [], chinhTinh: c.sao.map(function (s) { return s.ten; }), phuTinh: c.phu.map(function (s) { return s.ten; }), hasTuan: !!c.tuan, hasTriet: !!c.triet, doSang: sang };
     });
   }
   function xetNghe(la) {
@@ -24,6 +24,34 @@
     var cu = {}, ra = {}; TV.cachDacBiet(la).forEach(function (x) { cu[x.id] = 1; });
     cach.forEach(function (x) { if (DOI[x.code] && !DOI[x.code].some(function (i) { return cu[i]; })) ra[x.code] = 1; });
     return ra;
+  }
+
+  var LUU_Y_CB = "Lưu ý: Các tổ hợp dưới đây chỉ phản ánh vùng nhạy cảm hoặc xu hướng rủi ro tiềm ẩn theo kinh nghiệm cổ học, không phải kết luận chắc chắn. Thực tế còn phụ thuộc môi trường sống và sự lựa chọn của mỗi người.";
+  function xetCanhBao(la, nam) {
+    var vt = function (t) { return la.cung.findIndex(function (c) { return c.ten === t; }); }, M = vt("Mệnh");
+    var dv2 = la.cung.findIndex(function (c) { return c.daiVan === la.cung[M].daiVan + 10; });
+    var k = TV.evaluateCanhBao(mapPalaces(la), M, { dv2Idx: dv2, tatIdx: vt("Tật Ách"), dienIdx: vt("Điền Trạch"), phuMauIdx: vt("Phụ Mẫu"), phuIdx: vt("Phu Thê"), tuIdx: vt("Tử Tức"), quanIdx: vt("Quan Lộc"), taiIdx: vt("Tài Bạch"),
+      nguoiLon: (nam || new Date().getFullYear()) - la.amLich.y + 1 >= 18 });
+    var tuoi = function (i) { return la.cung[i].daiVan + "–" + (la.cung[i].daiVan + 9) + " tuổi"; };
+    k.ds.forEach(function (x) {
+      x.cung = x.neo.map(function (i) { return la.cung[i].ten; });
+      x.giaiDoan = [];
+      if (x.neo.indexOf(M) >= 0) x.giaiDoan.push("Tại Mệnh: theo suốt đời, rõ ở đại vận 1 (" + tuoi(M) + ")");
+      if (dv2 >= 0 && x.neo.indexOf(dv2) >= 0) x.giaiDoan.push("Tại " + la.cung[dv2].ten + ": đại vận 2 (" + tuoi(dv2) + ")");
+    });
+    return k;
+  }
+  function htmlCanhBao(la) {
+    var k = xetCanhBao(la);
+    if (!k.ds.length) return "";
+    var the = k.ds.map(function (x) {
+      var tot = x.code === "THAI_PHUC_MUU_LUOC";
+      return '<details class="cach-tag ' + (tot ? "cat" : "hung") + '" data-ma="' + x.code + '"><summary>' + esc(x.ten) + "</summary><p>" + esc(x.y) + "</p>" +
+        (x.giaiDoan.length ? '<p class="cb-doan">' + esc(x.giaiDoan.join(". ")) + ".</p>" : "") +
+        '<p class="cd-nhan">Xét tại ' + esc(x.cung.join(", ")) + ": " + esc(x.canCu) + "</p></details>";
+    }).join("");
+    return '<section class="khoi cb-khoi"><h3>Cảnh báo các cách xấu / nhạy cảm</h3>' + (k.coCanhBao ? '<p class="cb-luu-y">' + LUU_Y_CB + "</p>" : "") + '<div class="cach-hang">' + the + "</div>" +
+      (k.coCanhBao ? '<p class="cb-cuu"><b>Sao cứu giải đi kèm:</b> ' + esc(k.cuuGiai.length ? k.cuuGiai.join("; ") : "không thấy") + ".</p>" : "") + "</section>";
   }
 
   function htmlNghe(la, nangCao) {
@@ -46,7 +74,7 @@
     if (n.sat.loai === "bi_sat") h += "<p>" + (n.sat.sao.length ? "Sát tinh tối (" + esc(n.sat.sao.join(", ")) + ") đè lên chính tinh mềm" : "Lộc bị phá mà không có Khoa, sao giải hay Tứ Đức đỡ") + ": nghề nặng áp lực, nhiều rủi ro dễ làm bạn kiệt sức hoặc hao hụt, nên các nhóm đó đã được xếp lùi.</p>";
     if (loc && (m.mode !== "chuyen_gia" || n.topCareers.some(function (x) { return x.code === "CRYPTO_DAU_TU_MAO_HIEM"; }))) h += "<p>Lộc bị phá nên nếu tự làm hoặc làm nghề nhiều biến động, hãy có người giữ sổ sách và khoản dự phòng trước khi mở rộng.</p>";
     if (n.menhIsVCD) h += '<p class="nghe-vi">Mệnh không có chính tinh nên đã mượn sao cung Thiên Di, tính nhẹ hơn.</p>';
-    return h + '<p class="ghi-nho">Tính từ Quan Lộc, Mệnh, Thân, Tài Bạch, Thiên Di rồi so với mặt bằng chung các lá số. Năng lực, sở thích và điều kiện thật của bạn quan trọng hơn sao.</p></section>';
+    return h + '<p class="ghi-nho">Tính từ Quan Lộc, Mệnh, Thân, Tài Bạch, Thiên Di rồi so với mặt bằng chung các lá số. Năng lực, sở thích và điều kiện thật của bạn quan trọng hơn sao.</p></section>' + htmlCanhBao(la);
   }
-  TV.mapPalaces = mapPalaces; TV.xetNghe = xetNghe; TV.khacBoCu = khacBoCu; TV.htmlNghe = htmlNghe; TV._DOI_CACH = DOI;
+  TV.mapPalaces = mapPalaces; TV.xetNghe = xetNghe; TV.khacBoCu = khacBoCu; TV.htmlNghe = htmlNghe; TV.xetCanhBao = xetCanhBao; TV.htmlCanhBao = htmlCanhBao; TV.LUU_Y_CB = LUU_Y_CB; TV._DOI_CACH = DOI;
 })(window);

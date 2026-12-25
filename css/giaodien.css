@@ -779,3 +779,11 @@ body:not(.co-ban) .chi-co-ban { display: none; }
   .hn-cot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media print { .hn-luoi, .gioi-thieu { display: none; } }
+
+/* Cảnh báo cách xấu, nhạy cảm */
+.cb-khoi { margin-top: 14px; }
+.khoi.cb-khoi > .cb-luu-y { margin-bottom: 11px; padding: 9px 12px; border: 1px dashed #dfb3a4; border-radius: 10px; font-size: 13.5px; }
+.cb-khoi .cb-doan { font-weight: 600; font-size: 13px; }
+.cb-khoi .cach-tag .cd-nhan { display: block; font-size: 12px; color: var(--chu-3); overflow-wrap: anywhere; }
+.khoi.cb-khoi > .cb-cuu { margin-top: 11px; font-size: 13.5px; }
+.cb-khoi .cb-cuu b { color: var(--chu); }
