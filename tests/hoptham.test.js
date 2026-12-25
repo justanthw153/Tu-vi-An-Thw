@@ -38,5 +38,6 @@ kiem("HTML có bảng mốc đổi vận", r.html.includes("Mốc đổi đại 
 kiem("căn cứ nằm trong details#ht-cancu", r.html.indexOf('id="ht-cancu"') < r.html.indexOf("Cách ra điểm từng cung"));
 
 kiem("nhãn kết luận chung", HT.ketLuanChung(1, 1) === "tot" && HT.ketLuanChung(-1, -1) === "canLuuY" && HT.ketLuanChung(0, 0) === "canLuuY" && HT.ketLuanChung(1, -1) === "lechPha" && HT.ketLuanChung(0, 1) === "lechPha");
+kiem("Hợp Tham nói rõ cách ghép là của ứng dụng", /cách ghép hai hệ/.test(r.html) && /chưa có trong bài giảng/.test(r.html));
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

@@ -245,6 +245,32 @@ window.TV = window.TV || {};
   }
 
   TV.docCung = docCung;
+  // Gộp các mục một sao có lời giống hệt nhau (chỉ khác tên sao), ví dụ năm sao "bộ trí tuệ" ở Mệnh,
+  // thành một mục nêu tên cả nhóm. Không đổi dữ liệu gốc, chỉ đổi cách hiển thị.
+  function gomMucLap(ds) {
+    var ra = [], theoKhoa = {};
+    var doi = function (s, ten, moi) {
+      var i = s.lastIndexOf(ten);
+      return i < 0 ? s : s.slice(0, i) + moi + s.slice(i + ten.length);
+    };
+    ds.forEach(function (e) {
+      if (!e.s || e.s.length !== 1) { ra.push(e); return; }
+      var ten = e.s[0], khoa = (e.c || []).join(",") + "|" + (e.l || "") + "|" + (e.k || "") + "|" + (e.u || "") + "|" + e.y.join("||").split(ten).join("#") + "|" + e.t.split(ten).join("#");
+      var g = theoKhoa[khoa];
+      if (!g) { g = theoKhoa[khoa] = { goc: e, ten: [ten] }; ra.push(g); }
+      else if (g.ten.indexOf(ten) < 0) g.ten.push(ten);
+    });
+    return ra.map(function (x) {
+      if (!x.goc || x.ten.length < 2) return x.goc || x;
+      var e = x.goc, ten = e.s[0], nhom = x.ten.join(", "), r = {};
+      for (var k in e) r[k] = e[k];
+      r.t = e.t.replace(ten, nhom);
+      r.y = e.y.map(function (s) { return doi(s, ten, nhom); });
+      return r;
+    });
+  }
+
+  TV.gomMucLap = gomMucLap;
   TV.hoSoNhanh = hoSo;
   TV.chuDe = chuDe;
   TV.htmlChuDe = htmlChuDe;

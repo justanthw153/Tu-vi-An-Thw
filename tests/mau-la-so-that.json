@@ -1,0 +1,15 @@
+{
+  "_huong_dan": "Sao tệp này thành D:/9. Đam muê/Tử vi/La-so-that/la-so-that.json (NGOÀI kho GitHub, vì là dữ liệu người thật). Mỗi người một mục, đặt mã ẩn danh (A01, A02...), không ghi tên. Điền 'danhGia' sau khi đọc 10 thẻ rồi hỏi hoặc tự đối chiếu: dung | mot-phan | sai | khong-biet. Chạy: deno run -A tests/la-so-that.js [đường dẫn tệp] ; thêm --xuat để in 10 thẻ ra cho từng người cần chấm.",
+  "laSo": [
+    {
+      "ma": "MAU-01 (ví dụ giả, xóa đi)",
+      "duong": { "y": 1990, "m": 6, "d": 15, "h": 9 },
+      "gioiTinh": "nam",
+      "nguonKetQua": "Ghi ngắn người đã xác nhận (bản thân, người thân...), và biết kết quả vào năm nào",
+      "danhGia": {
+        "ngoai-hinh": "khong-biet", "tinh-cach": "dung", "su-nghiep": "mot-phan", "tien-tai": "khong-biet", "nha-dat": "khong-biet",
+        "tinh-duyen": "khong-biet", "suc-khoe": "khong-biet", "van-han": "khong-biet", "rui-ro": "khong-biet", "tong-ket": "khong-biet"
+      }
+    }
+  ]
+}

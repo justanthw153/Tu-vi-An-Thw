@@ -567,7 +567,7 @@
   function trang(kq, tp, namXem) {
     var cach = { thay: truongThay(kq.bt), tb: truongPhuUc(kq.bt) };
     var canh = kq.kiem.filter(function (k) { return k.tt !== "ok"; }).map(function (k) { return k.ten.replace(/^\d+\. /, ""); });
-    var dau = '<p class="ht-luu-y">Đây là luận để đối chiếu, không phải sự thật đã định; việc sức khỏe, pháp lý, tài chính hãy hỏi người có chuyên môn.' + (canh.length ? " Cần kiểm tra lại: " + esc(canh.join(", ")) + " (xem phần căn cứ)." : "") + "</p>";
+    var dau = '<p class="ht-luu-y"><b>Cách đọc:</b> phần Tử Vi và phần Bát Tự lấy từ bài giảng; <b>cách ghép hai hệ</b> (mức đồng thuận, bù trừ, mâu thuẫn, trọng số, điểm cung) là cách tính của ứng dụng, chưa có trong bài giảng nào, nên chỉ dùng để gợi ý đối chiếu. </p><p class="ht-luu-y">Đây là luận để đối chiếu, không phải sự thật đã định; việc sức khỏe, pháp lý, tài chính hãy hỏi người có chuyên môn.' + (canh.length ? " Cần kiểm tra lại: " + esc(canh.join(", ")) + " (xem phần căn cứ)." : "") + "</p>";
     var can = '<details class="ht-cancu" id="ht-cancu"><summary>Xem căn cứ tính toán</summary>' + buoc0(kq) + buoc1(kq) + buoc2(kq, tp, cach) + buoc3(kq) + "</details>";
     return { html: dau + buoc4(kq, tp, cach) + buoc5(kq, tp, cach, namXem) + can, cach: cach, maTran: maTran(kq, tp, cach) };
   }

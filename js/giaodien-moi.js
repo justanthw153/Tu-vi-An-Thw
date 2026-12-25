@@ -58,7 +58,7 @@
 
   /* ---------- Kiến thức bổ sung (bài giảng Lê Quang Lăng, js/luan-lql.js) ---------- */
   function lqlHtml(ds) {
-    return ds.map(function (e) {
+    return (TV.gomMucLap ? TV.gomMucLap(ds) : ds).map(function (e) {
       var kh = e.k ? '<p class="lql-khuyen"><b>Lời khuyên:</b> ' + esc(e.k) + "</p>" : "";
       return '<div class="lql' + (e.l ? " " + e.l : "") + '"><h5>' + esc(e.t) + "</h5><ul>" + e.y.map(function (y) { return "<li>" + esc(y) + "</li>"; }).join("") + "</ul>" + kh + "</div>";
     }).join("");
@@ -72,7 +72,7 @@
   /* ---------- Ngoại hình, bộ cách, sức khỏe, biểu hiện hạn (js/luan-nhhx.js) ---------- */
   function nhDoi(ds, toiDa) {
     var thay = {}, ra = [];
-    ds.forEach(function (e) { var k = e.t + "|" + e.y[0]; if (!thay[k] && ra.length < (toiDa || 99)) { thay[k] = 1; ra.push({ t: e.t, y: e.y, k: e.u, l: e.l === "trung" ? "" : e.l }); } });
+    (TV.gomMucLap ? TV.gomMucLap(ds) : ds).forEach(function (e) { var k = e.t + "|" + e.y[0]; if (!thay[k] && ra.length < (toiDa || 99)) { thay[k] = 1; ra.push({ t: e.t, y: e.y, k: e.u, l: e.l === "trung" ? "" : e.l }); } });
     return ra;
   }
   function nhGap(tieuDe, ds, toiDa) {

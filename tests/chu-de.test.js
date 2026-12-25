@@ -73,5 +73,22 @@ for (let n = 1960; n <= 2010; n += 7) for (const g of ["nam", "nu"]) {
 kiem("bản rút gọn cho cùng hai thẻ như bản đầy đủ", lech === 0);
 kiem("bản rút gọn nhỏ hơn 200 KB", (await Deno.stat(new URL("js/luan-nhhx-co-ban.js", goc_))).size < 200 * 1024);
 
+// Gộp mục lặp: năm sao trí tuệ ở Mệnh thành một mục, không mất sao nào.
+{
+  await nap("js/luan-lql.js");
+  const la = TV.anLaSo({ duong: { y: 1990, m: 1, d: 1, h: 6 }, gioiTinh: "nam" });
+  let truoc = 0, sau = 0, mat = 0;
+  for (let i = 0; i < 12; i++) {
+    const ds = TV.lqlCung(la, i, true), gom = TV.gomMucLap(ds);
+    truoc += ds.length; sau += gom.length;
+    // Mục nào nhắc tên sao trong lời gốc thì sau khi gộp vẫn phải thấy tên sao đó.
+    for (const e of ds) if (e.s.length === 1 && (e.t + e.y.join(" ")).includes(e.s[0]) && !gom.some((g) => (g.t + (g.y || []).join(" ")).includes(e.s[0]))) mat++;
+  }
+  kiem("gộp mục lặp không mất sao nào", mat === 0);
+  kiem("gộp mục lặp có làm giảm số mục", sau <= truoc);
+  const tri = TV.gomMucLap([["Văn Xương"], ["Văn Khúc"], ["Thiên Khôi"]].map((s) => ({ s, c: ["Mệnh"], t: s[0] + " ở Mệnh: trí tuệ", y: ["Bộ sao trí tuệ gồm Xương Khúc, Khôi Việt ở Mệnh; " + s[0] + " là một trong số đó."] })));
+  kiem("ba sao cùng lời thành một mục có đủ tên", tri.length === 1 && /Văn Xương, Văn Khúc, Thiên Khôi ở Mệnh/.test(tri[0].t) && /Xương Khúc, Khôi Việt/.test(tri[0].y[0]) && /Văn Xương, Văn Khúc, Thiên Khôi là một trong/.test(tri[0].y[0]));
+}
+
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);
