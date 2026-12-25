@@ -42,16 +42,15 @@
     return k;
   }
   function htmlCanhBao(la) {
-    var k = xetCanhBao(la);
-    if (!k.ds.length) return "";
-    var the = k.ds.map(function (x) {
-      var tot = x.code === "THAI_PHUC_MUU_LUOC";
-      return '<details class="cach-tag ' + (tot ? "cat" : "hung") + '" data-ma="' + x.code + '"><summary>' + esc(x.ten) + "</summary><p>" + esc(x.y) + "</p>" +
+    var k = xetCanhBao(la), ds = k.ds.filter(function (x) { return x.code !== "THAI_PHUC_MUU_LUOC"; });
+    if (!ds.length) return "";
+    var the = ds.map(function (x) {
+      return '<details class="cach-tag hung" data-ma="' + x.code + '"><summary>' + esc(x.ten) + "</summary><p>" + esc(x.y) + "</p>" +
         (x.giaiDoan.length ? '<p class="cb-doan">' + esc(x.giaiDoan.join(". ")) + ".</p>" : "") +
         '<p class="cd-nhan">Xét tại ' + esc(x.cung.join(", ")) + ": " + esc(x.canCu) + "</p></details>";
     }).join("");
-    return '<section class="khoi cb-khoi"><h3>Cảnh báo các cách xấu / nhạy cảm</h3>' + (k.coCanhBao ? '<p class="cb-luu-y">' + LUU_Y_CB + "</p>" : "") + '<div class="cach-hang">' + the + "</div>" +
-      (k.coCanhBao ? '<p class="cb-cuu"><b>Sao cứu giải đi kèm:</b> ' + esc(k.cuuGiai.length ? k.cuuGiai.join("; ") : "không thấy") + ".</p>" : "") + "</section>";
+    return '<details class="cb-khoi"><summary>Cảnh báo các cách xấu / nhạy cảm (' + ds.length + ")</summary>" + '<p class="cb-luu-y">' + LUU_Y_CB + "</p>" + '<div class="cach-hang">' + the + "</div>" +
+      '<p class="cb-cuu"><b>Sao cứu giải đi kèm:</b> ' + esc(k.cuuGiai.length ? k.cuuGiai.join("; ") : "không thấy") + ".</p></details>";
   }
 
   function htmlNghe(la, nangCao) {
@@ -62,8 +61,12 @@
         (khac[x.code] ? "<p>⚠ Hai cách xem khác điều kiện: phần Cách đặc biệt ở khối Bốn nét chính xét chặt hơn nên không tính cách này.</p>" : "") +
         (nangCao ? '<p class="cd-nhan">Căn cứ: ' + esc(x.canCu) + ". Nguồn: [Tổng hợp]</p>" : "") + "</details>";
     };
-    var nhom = function (loai, ten) { var ds = k.cach.filter(function (x) { return x.type === loai; }); return ds.length ? '<h4>' + ten + '</h4><div class="cach-hang">' + ds.map(the).join("") + "</div>" : ""; };
-    var h = '<section class="khoi nghe-khoi"><h3>Cách cục và hướng nghề</h3>' + (k.cach.length ? nhom("cat", "Cách tốt") + nhom("hung", "Cách cần để ý") : "<p>Không thấy cách nào trong danh sách này; lá số đi theo thế thường, không có nghĩa là kém.</p>");
+    var muu = xetCanhBao(la).ds.filter(function (x) { return x.code === "THAI_PHUC_MUU_LUOC"; }).map(function (x) {
+      return '<details class="cach-tag cat" data-ma="' + x.code + '"><summary>Thai Phục Vượng Tướng: thế mưu lược</summary><p>' + esc(x.y) + "</p>" + (nangCao ? '<p class="cd-nhan">Căn cứ: ' + esc(x.canCu) + ". Nguồn: [Tổng hợp]</p>" : "") + "</details>";
+    });
+    var nhom = function (loai, ten) { var ds = k.cach.filter(function (x) { return x.type === loai; }).map(the).concat(loai === "cat" ? muu : []); return ds.length ? '<h4>' + ten + '</h4><div class="cach-hang">' + ds.join("") + "</div>" : ""; };
+    var h = '<section class="khoi nghe-khoi"><h3>Cách cục và hướng nghề</h3>' + (k.cach.length || muu.length ? nhom("cat", "Cách tốt") + nhom("hung", "Cách cần để ý") : "<p>Không thấy cách nào trong danh sách này; lá số đi theo thế thường, không có nghĩa là kém.</p>");
+    h += htmlCanhBao(la);
     h += "<h4>Ba nhóm ngành nổi hơn cả</h4><ol class=\"nghe-luoi\">" + n.topCareers.map(function (x) {
       return "<li><b>" + esc(x.name) + "</b><p>" + esc(x.note) + (x.subNote ? " " + esc(x.subNote) : "") + '</p><p class="nghe-vi">Vì có: ' + esc(x.lyDo.join(", ")) + ".</p></li>";
     }).join("") + "</ol>";
@@ -74,7 +77,7 @@
     if (n.sat.loai === "bi_sat") h += "<p>" + (n.sat.sao.length ? "Sát tinh tối (" + esc(n.sat.sao.join(", ")) + ") đè lên chính tinh mềm" : "Lộc bị phá mà không có Khoa, sao giải hay Tứ Đức đỡ") + ": nghề nặng áp lực, nhiều rủi ro dễ làm bạn kiệt sức hoặc hao hụt, nên các nhóm đó đã được xếp lùi.</p>";
     if (loc && (m.mode !== "chuyen_gia" || n.topCareers.some(function (x) { return x.code === "CRYPTO_DAU_TU_MAO_HIEM"; }))) h += "<p>Lộc bị phá nên nếu tự làm hoặc làm nghề nhiều biến động, hãy có người giữ sổ sách và khoản dự phòng trước khi mở rộng.</p>";
     if (n.menhIsVCD) h += '<p class="nghe-vi">Mệnh không có chính tinh nên đã mượn sao cung Thiên Di, tính nhẹ hơn.</p>';
-    return h + '<p class="ghi-nho">Tính từ Quan Lộc, Mệnh, Thân, Tài Bạch, Thiên Di rồi so với mặt bằng chung các lá số. Năng lực, sở thích và điều kiện thật của bạn quan trọng hơn sao.</p></section>' + htmlCanhBao(la);
+    return h + '<p class="ghi-nho">Tính từ Quan Lộc, Mệnh, Thân, Tài Bạch, Thiên Di rồi so với mặt bằng chung các lá số. Năng lực, sở thích và điều kiện thật của bạn quan trọng hơn sao.</p></section>';
   }
   TV.mapPalaces = mapPalaces; TV.xetNghe = xetNghe; TV.khacBoCu = khacBoCu; TV.htmlNghe = htmlNghe; TV.xetCanhBao = xetCanhBao; TV.htmlCanhBao = htmlCanhBao; TV.LUU_Y_CB = LUU_Y_CB; TV._DOI_CACH = DOI;
 })(window);

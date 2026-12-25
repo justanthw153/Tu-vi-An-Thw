@@ -43,7 +43,10 @@ let coThe = 0, doan1 = 0;
 for (let t = 0; t < 600; t++) {
   const la = TV.anLaSo({ duong: { y: 1950 + (t * 7) % 55, m: 1 + (t * 5) % 12, d: 1 + (t * 11) % 28, h: (t * 13) % 24 }, gioiTinh: t % 2 ? "nam" : "nu" });
   const k = TV.xetCanhBao(la, 2026), h = TV.htmlCanhBao(la);
-  if (!k.ds.length) { if (h) hong++; continue; }
+  const xau = k.ds.filter((x) => x.code !== "THAI_PHUC_MUU_LUOC");
+  if (xau.length !== k.ds.length && !/data-ma="THAI_PHUC_MUU_LUOC"/.test(TV.htmlNghe(la, false).split('class="cb-khoi"')[0])) { hong++; console.log("HỎNG: mưu lược phải ở Cách tốt", t); }
+  if (h.includes("THAI_PHUC_MUU_LUOC")) { hong++; console.log("HỎNG: mưu lược lọt vào cảnh báo", t); }
+  if (!xau.length) { if (h) hong++; continue; }
   coThe++;
   if (k.coCanhBao !== h.includes(TV.LUU_Y_CB) || k.coCanhBao !== h.includes("Sao cứu giải đi kèm") || /undefined|NaN|<details[^>]* open/.test(h)) { hong++; console.log("HỎNG: giao diện lá số", t); }
   if (k.ds.some((x) => x.giaiDoan.some((g) => g.startsWith("Tại Mệnh")))) doan1++;
