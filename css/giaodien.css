@@ -787,3 +787,6 @@ body:not(.co-ban) .chi-co-ban { display: none; }
 .cb-khoi .cach-tag .cd-nhan { display: block; font-size: 12px; color: var(--chu-3); overflow-wrap: anywhere; }
 .khoi.cb-khoi > .cb-cuu { margin-top: 11px; font-size: 13.5px; }
 .cb-khoi .cb-cuu b { color: var(--chu); }
+
+/* Chưa có lá số thì mục lục ẩn: nội dung trải cả hai cột, không trượt vào cột 210px của mục lục. */
+.toc[hidden] + main { grid-column: 1 / -1; }
