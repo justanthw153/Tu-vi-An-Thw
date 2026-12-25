@@ -685,3 +685,42 @@ details.cd-ghi p{margin:6px 0 0}
 }
 .ho-so-cach{grid-column:1/-1;border-top:1px solid var(--line,#ddd);padding-top:8px}
 .ho-so-cach ul{margin:4px 0 0;padding-left:1.1rem;list-style:disc}.ho-so-cach li{font-size:14px;line-height:1.55;margin:3px 0}
+
+/* Chọn năm và bảng 12 năm ở tab Vận hạn */
+.nam-chon { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.nam-chon .chon-nam button { width: 40px; min-height: 40px; }
+.dv-nut .dv-the.xem { background: var(--vang); }
+.nam-bang { padding: 18px 22px; }
+.nam-bang-dau { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.nam-bang-dau h3 { font: 700 22px/1.2 var(--serif); }
+.nam-bang-dau p { font-size: 13px; color: var(--chu-3); }
+.nam-bang-nut { display: flex; gap: 8px; }
+.nam-bang-nut button:disabled { opacity: .4; cursor: default; }
+.nam-cuon { overflow-x: auto; }
+.nam-bang table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13.5px; }
+.nam-bang th, .nam-bang td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ke); }
+.nam-bang thead th { font: 600 11.5px var(--sans); color: var(--chu-3); white-space: nowrap; }
+.nam-bang tbody tr { cursor: pointer; }
+.nam-bang tbody tr:hover { background: var(--the-2); }
+.nam-bang tbody tr.dang { background: #fffaf0; box-shadow: inset 3px 0 0 var(--vang); }
+.nam-bang tbody th { white-space: nowrap; }
+.nam-bang tbody th button { padding: 0; border: 0; background: none; cursor: pointer; font: 700 15px var(--sans); color: var(--chu); text-decoration: underline; text-decoration-color: var(--ke-dam); text-underline-offset: 3px; }
+.nam-bang tbody th small { display: block; font: 500 11px var(--sans); color: var(--chu-3); }
+.nam-bang tr.qua td, .nam-bang tr.qua th { opacity: .65; }
+.nam-dau { display: inline-block; margin: 0 5px 4px 0; padding: 1px 9px; border: 1px solid var(--ke); border-radius: 999px; font-size: 12px; background: var(--the); color: var(--chu-2); }
+.nam-dau.moc { border-color: var(--vang); color: #6e4c14; }
+.nam-dau.cang, .nam-dau.ky { border-color: var(--son); color: var(--son); }
+.nam-dau.loc { border-color: var(--loc); color: var(--loc); }
+.nam-bang td { white-space: nowrap; }
+.nam-bang td.nam-cot-dau { white-space: normal; }
+@media (max-width: 720px) {
+  .nam-bang { padding: 14px; }
+  .nam-bang table { display: block; min-width: 0; }
+  .nam-bang thead { display: none; }
+  .nam-bang tbody { display: grid; gap: 10px; }
+  .nam-bang tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 10px 12px; border: 1px solid var(--ke); border-radius: 12px; }
+  .nam-bang tbody th, .nam-bang tbody td { display: block; padding: 0; border: 0; }
+  .nam-bang tbody th, .nam-bang td.nam-cot-dau { grid-column: 1 / -1; }
+  .nam-bang td[data-l]::before { content: attr(data-l) ": "; color: var(--chu-3); font-size: 12px; }
+}
+@media print { .nam-chon, .nam-bang-nut { display: none !important; } }

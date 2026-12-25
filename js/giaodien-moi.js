@@ -419,30 +419,89 @@
       '<div class="lql-khoi">' + nhHan(dvChon, "dv") + "</div></div>";
     o.hidden = false;
   }
+  /* Chọn năm: dùng chung năm xem với lá số (ô #nam-xem), nên đổi ở đâu thì cả trang đổi theo. */
+  var bangTu = null, SO_NAM = 12;
+  function namNay() { return new Date().getFullYear(); }
+  function datNam(y, cuon) {
+    var tt = G().trangThai, o = $("nam-xem");
+    y = Math.round(+y);
+    if (!(y >= Math.max(1900, tt.la.amLich.y) && y <= 2200)) { veTab2(); return; }
+    if (y !== tt.namXem) { o.value = y; o.dispatchEvent(new Event("change")); }
+    if (cuon) $("nam-noi-bat").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function htmlChonNam(y) {
+    return '<div class="nam-chon"><div class="chon-nam"><button type="button" data-nam-buoc="-1" aria-label="Năm trước">‹</button>' +
+      '<input type="number" id="nam-chon-o" min="1900" max="2200" inputmode="numeric" aria-label="Chọn năm để xem vận" value="' + y + '">' +
+      '<button type="button" data-nam-buoc="1" aria-label="Năm sau">›</button></div>' +
+      (y !== namNay() ? '<button type="button" class="nut-xem" data-nam="' + namNay() + '">Về năm nay</button>' : "") + "</div>";
+  }
+  // Tóm tắt một năm cho bảng: chỉ dùng kết quả luận vận sẵn có, không tự chấm tốt xấu.
+  function tomNam(l, y) {
+    var v = TV.anVan(l.raw, y), kq = TV.luanVan(l, v), r = { nam: y, can: kq.can, tuoi: v.tuoi, truoc: !!kq.truocSinh, dau: [] };
+    if (r.truoc) return r;
+    r.tv = kq.tieuVan.ten; r.ln = kq.luuNien ? kq.luuNien.ten : ""; r.dv = kq.daiVan ? kq.daiVan.ten : "";
+    if (kq.daiVan && kq.daiVan.tuNam === y) r.dau.push(["Đổi đại vận: " + r.dv, "moc"]);
+    if (kq.trung && kq.trung.length) r.dau.push(["Năm dấu ấn: các tầng vận trùng cung", "moc"]);
+    (kq.songSat || []).forEach(function (x) { var m = /rơi vào cung (.+?), trùng/.exec(x[0]); if (m) r.dau.push(["Dễ căng: " + m[1], "cang"]); });
+    if (kq.luuNien && kq.luuNien.anToan.length) r.dau.push(["Để ý an toàn", "cang"]);
+    ["Lộc", "Kỵ"].forEach(function (h) { var i = v.sao["L.Hóa " + h]; if (i >= 0) r.dau.push(["Lưu Hóa " + h + ": " + l.cung[i].ten, h === "Lộc" ? "loc" : "ky"]); });
+    return r;
+  }
+  function veBangNam() {
+    var tt = G().trangThai, l = tt.la, xem = tt.namXem, o = $("nam-bang");
+    if (bangTu === null || xem < bangTu || xem >= bangTu + SO_NAM) bangTu = Math.max(l.amLich.y, bangTu === null && xem === namNay() ? xem - 1 : xem);
+    var hang = "";
+    for (var y = bangTu; y < bangTu + SO_NAM; y++) {
+      var r = tomNam(l, y), lop = (y === xem ? "dang" : "") + (y < namNay() ? " qua" : "");
+      hang += '<tr class="' + lop + '" data-nam="' + y + '"><th scope="row"><button type="button" data-nam="' + y + '"' + (y === xem ? ' aria-current="true"' : "") + ">" + y + "</button><small>" + esc(r.can) + (y === namNay() ? " · năm nay" : "") + '</small></th><td data-l="Tuổi âm">' + r.tuoi + '</td><td data-l="Đại vận">' + esc(r.dv || "Chưa vào") + '</td><td data-l="Trọng tâm">' + esc(r.tv || "") + '</td><td data-l="Kết quả">' + esc(r.ln || "Chưa vào") + '</td><td class="nam-cot-dau">' +
+        r.dau.map(function (d) { return '<span class="nam-dau ' + d[1] + '">' + esc(d[0]) + "</span>"; }).join("") + "</td></tr>";
+    }
+    o.innerHTML = '<div class="nam-bang-dau"><div><h3>Vận hạn ' + bangTu + " – " + (bangTu + SO_NAM - 1) + '</h3><p>Bấm một năm để đọc phần luận của năm đó. Bảng nêu cung và dấu hiệu, không chấm năm tốt hay xấu.</p></div>' +
+      '<div class="nam-bang-nut"><button type="button" class="nut-xem" data-nam-trang="-1"' + (bangTu <= l.amLich.y ? " disabled" : "") + ">‹ 12 năm trước</button>" +
+      '<button type="button" class="nut-xem" data-nam-trang="1">12 năm sau ›</button></div></div>' +
+      '<div class="nam-cuon"><table><thead><tr><th scope="col">Năm</th><th scope="col">Tuổi âm</th><th scope="col">Đại vận</th><th scope="col">Trọng tâm (tiểu vận)</th><th scope="col">Kết quả (lưu niên)</th><th scope="col">Dấu hiệu</th></tr></thead><tbody>' + hang + "</tbody></table></div>";
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-nam-buoc], [data-nam-trang], [data-nam]") : null, tt = G().trangThai;
+    if (!t || !tt.la || t.disabled) return;
+    if (t.hasAttribute("data-nam-buoc")) {
+      var b = t.getAttribute("data-nam-buoc"); datNam(tt.namXem + +b);
+      var n = document.querySelector('[data-nam-buoc="' + b + '"]'); if (n) n.focus({ preventScroll: true });
+    } else if (t.hasAttribute("data-nam-trang")) {
+      bangTu = Math.max(tt.la.amLich.y, bangTu + SO_NAM * +t.getAttribute("data-nam-trang")); datNam(bangTu);
+    } else datNam(+t.getAttribute("data-nam"), true);
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target.id !== "nam-chon-o") return;
+    datNam(e.target.value); var o = $("nam-chon-o"); if (o) o.focus({ preventScroll: true });
+  });
   function veTab2() {
     var tt = G().trangThai, l = tt.la, v = tt.van, namAm = l.amLich.y, CHI = G().CHI;
     var thu = []; for (var k = 0; k < 12; k++) thu.push(k);
     thu.sort(function (a, b) { return l.cung[a].daiVan - l.cung[b].daiVan; });
     $("dong-thoi-gian").innerHTML = thu.map(function (i) {
       var c = l.cung[i], tuoi = c.daiVan, nam = namAm + tuoi - 1;
-      var hien = !v.chuaVaoDaiVan && i === v.cungDaiVan, qua = v.tuoi > tuoi + 9;
+      var hien = !v.chuaVaoDaiVan && i === v.cungDaiVan, tuoiNay = namNay() - namAm + 1, dangO = tuoiNay >= tuoi && tuoiNay <= tuoi + 9, qua = tuoiNay > tuoi + 9;
       var sao = c.sao.length ? c.sao.map(function (s) { return s.ten; }).join(", ") : "Vô chính diệu";
       return '<button type="button" class="dv-nut' + (hien ? " dang" : qua ? " qua" : "") + '" data-dai-van="' + i + '"' + (hien ? ' aria-current="true"' : "") + ">" +
-        (hien ? '<span class="dv-the">Hiện tại</span>' : "") + "<b>" + tuoi + "–" + (tuoi + 9) + " tuổi</b><small>" + nam + " – " + (nam + 9) + '</small><div class="dv-cung">' + esc(c.ten) + '</div><div class="dv-sao">' + esc(sao) + "</div></button>";
+        (dangO ? '<span class="dv-the">Hiện tại</span>' : hien ? '<span class="dv-the xem">Năm ' + v.namHan + "</span>" : "") + "<b>" + tuoi + "–" + (tuoi + 9) + " tuổi</b><small>" + nam + " – " + (nam + 9) + '</small><div class="dv-cung">' + esc(c.ten) + '</div><div class="dv-sao">' + esc(sao) + "</div></button>";
     }).join("");
     var kq = TV.luanVan(l, v), o = $("nam-noi-bat");
-    if (kq.truocSinh) { o.innerHTML = '<p class="text-sm text-[#7a705f]">Năm này trước năm sinh nên chưa có vận.</p>'; }
+    if (kq.truocSinh) { o.innerHTML = '<p class="text-sm text-[#7a705f]">Năm này trước năm sinh nên chưa có vận.</p>' + htmlChonNam(v.namHan); }
     else {
       var tv = kq.tieuVan, dv = kq.daiVan, ln = kq.luuNien;
       var ox = function (nhan, gt, ph) { return '<div class="nam-o"><small>' + nhan + "</small><b>" + esc(gt) + "</b><span>" + esc(ph || "") + "</span></div>"; };
-      o.innerHTML = '<div><p class="bento-nhan">Năm đang xem</p><div class="nam-so">' + esc(kq.nam) + '</div><p class="nam-can">Năm ' + esc(kq.can) + " · " + esc(kq.tuoi) + " tuổi âm</p></div>" +
+      o.innerHTML = '<div><p class="bento-nhan">Năm đang xem</p><div class="nam-so">' + esc(kq.nam) + '</div><p class="nam-can">Năm ' + esc(kq.can) + " · " + esc(kq.tuoi) + " tuổi âm</p>" + htmlChonNam(kq.nam) + "</div>" +
         "<div><div class=\"nam-luoi\">" +
         (dv ? ox("Đại vận", dv.ten, dv.tuTuoi + " đến " + dv.denTuoi + " tuổi") : ox("Đại vận", "Chưa vào", "")) +
         ox("Tiểu vận", tv.ten, tv.sao.join(", ")) +
         (ln ? ox("Lưu niên", ln.ten, "kết quả của năm") : "") +
         ox("Lưu Thái Tuế", l.cung[v.cungLuuThaiTue] ? l.cung[v.cungLuuThaiTue].ten : "", "") + "</div>" +
         '<p class="nam-cau">' + esc(tv.cau[0]) + (ln ? " " + esc(ln.ketQua[0]) : "") + "</p>" + trongTamNam(kq, v, l) + "</div>";
+      // Đang xem năm khác thì không gọi là "năm nay".
+      if (kq.nam !== namNay()) Array.prototype.forEach.call(o.querySelectorAll(".nam-cau, .nam-viec li"), function (x) { x.textContent = x.textContent.replace(/Năm nay/g, "Năm này").replace(/năm nay/g, "năm này"); });
     }
+    veBangNam();
     var nc = tt.nangCao;
     veChiTietDaiVan();
     $("dong-thoi-gian").parentNode.hidden = false; $("vh-lql").hidden = !nc; $("vh-day").hidden = !nc;
@@ -467,7 +526,7 @@
       '<a href="#sec-luan" data-tab="0">Đọc nhanh</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
   }
   function sauVe(moi) {
-    if (moi) dvChon = null;
+    if (moi) { dvChon = null; bangTu = null; }
     var tt = G().trangThai;
     if (!tt.la) return;
     hienLaSo(); veMucLucNgang();
