@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="css/giaodien.css?v=56">
+<link rel="stylesheet" href="css/giaodien.css?v=57">
 <!-- Lớp tiện ích Tailwind 3.4.17 đã dựng sẵn; thêm lớp mới vào HTML hoặc JS thì viết thêm quy tắc vào giaodien.css. -->
 <link rel="stylesheet" href="css/tw.css">
 </head>
@@ -57,10 +57,10 @@
       <h2>Mục lục</h2>
       <a href="#sec-laso" data-muc="laso">Lá số 12 cung</a>
       <a href="#sec-chude" data-muc="chude">Chủ đề đời sống</a>
-      <a href="#sec-tomtat" data-muc="tomtat">Tóm tắt nhanh</a>
+      <a href="#sec-tomtat" data-muc="tomtat">Biểu đồ bản mệnh</a>
       <a href="#sec-luan" data-muc="luan">Luận giải</a>
       <div class="nho">
-        <button type="button" class="muc con" data-tab="0">Tổng quan &amp; cách cục</button>
+        <button type="button" class="muc con" data-tab="0">Tổng quan chuyên sâu</button>
         <button type="button" class="muc con" data-tab="1">Luận giải 12 cung</button>
         <div class="nho" id="toc-cung" aria-label="Đến một cung"></div>
         <button type="button" class="muc con" data-tab="2">Vận hạn &amp; lưu niên</button>
@@ -71,6 +71,10 @@
   </aside>
 
   <main class="min-w-0">
+    <div class="gioi-thieu">
+      <p class="gt-ten">Tử Vi An Thư — Biết mình để đi xa hơn.</p>
+      <p>Tử Vi không phải là bản án định sẵn cho cả đời, mà là một tấm bản đồ khí chất và thời tiết. Biết mệnh không phải để buông xuôi, mà để chủ động cầm lái.</p>
+    </div>
     <!-- Chưa có lá số -->
     <section id="trong" class="trong the-goc" aria-label="Chưa có lá số">
       <div>
@@ -80,28 +84,6 @@
         <button type="button" class="nut-chinh mt-5" data-mo-phieu>Lập lá số</button>
         <div id="dsla-nhanh" class="dsla-nhanh" hidden></div>
       </div>
-    </section>
-
-    <!-- Hồ sơ nhanh và 10 thẻ chủ đề -->
-    <section id="sec-chude" class="mt-6" hidden aria-label="Chủ đề đời sống">
-      <article class="the-goc ho-so"><h3>Hồ sơ nhanh 30 giây</h3><div id="ho-so" class="ho-so-luoi"></div></article>
-      <h3 class="cd-tieu">Bạn muốn xem gì? <button type="button" id="in-gon" class="nut-in-gon">In bản một trang</button></h3>
-      <div id="cd-luoi" class="cd-luoi"></div>
-      <p class="cd-ghi">Đây là luận theo bài giảng để đối chiếu, không phải sự thật đã định. Sức khỏe, pháp lý, tài chính: hãy hỏi người có chuyên môn.</p>
-      <details class="cd-ghi" id="ph-tong"><summary>Phản hồi của bạn về các thẻ</summary>
-        <p>Chỉ lưu trên máy này. Bảng dưới đếm các lần bạn bấm Đúng hoặc Chưa đúng; bản xuất không chứa ngày giờ sinh hay tên.</p>
-        <div id="ph-bang"></div>
-        <p><button type="button" id="ph-xuat">Xuất phản hồi ẩn danh (JSON)</button></p>
-      </details>
-      <details class="cd-ghi" id="so-sanh"><summary>So hai người (đồng nghiệp, đối tác, cấp trên và cấp dưới)</summary>
-        <p>Chọn hai lá số đã lưu. Kết quả chỉ ghép các ý đã có nguồn; phần "khi làm việc chung" là cách ghép của ứng dụng, dùng để gợi ý.</p>
-        <p class="ss-chon"><select id="ss-a" aria-label="Người thứ nhất"></select> <select id="ss-b" aria-label="Người thứ hai"></select> <button type="button" id="ss-nut">So sánh</button></p>
-        <div id="ss-kq" aria-live="polite"></div>
-      </details>
-      <details class="cd-ghi"><summary>Cách xem một cung (theo bài giảng)</summary>
-        <p>Một cung được xem theo năm lớp, theo thứ tự: (1) sao đóng tại cung, (2) cung tam hợp, (3) cung xung chiếu, (4) cung nhị hợp và lục hại, (5) hai cung giáp hai bên. Với Mệnh, Quan Lộc và Thiên Di nên xét đủ cả năm lớp, vì ba cung này cho ra bức tranh đầy đủ nhất.</p>
-        <p>Vai trò ba cung: Mệnh là chủ thể, Quan Lộc là phương tiện làm việc, Tài Bạch là cách thức, Thiên Di là môi trường bên ngoài. Phúc Đức nói về duyên, nghiệp và môi trường tổ tiên.</p>
-      </details>
     </section>
 
     <!-- Lá số và Inspector -->
@@ -138,8 +120,26 @@
       </div>
     </section>
 
-    <!-- Tóm tắt nhanh -->
-    <section id="sec-tomtat" class="mt-6" hidden aria-label="Tóm tắt nhanh">
+    <!-- Hồ sơ nhanh và 10 thẻ chủ đề -->
+    <section id="sec-chude" class="mt-6" hidden aria-label="Chủ đề đời sống">
+      <article class="the-goc ho-so"><h3>Bốn nét chính của bạn</h3><div id="ho-so" class="ho-so-luoi"></div></article>
+      <div id="hoi-nhanh"></div>
+      <h3 class="cd-tieu">10 mảng đời sống <button type="button" id="in-gon" class="nut-in-gon">In bản một trang</button></h3>
+      <div id="cd-luoi" class="cd-luoi"></div>
+      <details class="cd-ghi" id="ph-tong"><summary>Phản hồi của bạn về các thẻ</summary>
+        <p>Chỉ lưu trên máy này. Bảng dưới đếm các lần bạn bấm Đúng hoặc Chưa đúng; bản xuất không chứa ngày giờ sinh hay tên.</p>
+        <div id="ph-bang"></div>
+        <p><button type="button" id="ph-xuat">Xuất phản hồi ẩn danh (JSON)</button></p>
+      </details>
+      <details class="cd-ghi" id="so-sanh"><summary>So hai người (đồng nghiệp, đối tác, cấp trên và cấp dưới)</summary>
+        <p>Chọn hai lá số đã lưu. Kết quả chỉ ghép các ý đã có nguồn; phần "khi làm việc chung" là cách ghép của ứng dụng, dùng để gợi ý.</p>
+        <p class="ss-chon"><select id="ss-a" aria-label="Người thứ nhất"></select> <select id="ss-b" aria-label="Người thứ hai"></select> <button type="button" id="ss-nut">So sánh</button></p>
+        <div id="ss-kq" aria-live="polite"></div>
+      </details>
+    </section>
+
+    <!-- Biểu đồ bản mệnh (chỉ Nâng cao) -->
+    <section id="sec-tomtat" class="mt-6" hidden aria-label="Biểu đồ bản mệnh">
       <div class="grid gap-4 lg:grid-cols-3">
         <article class="the-goc bento-the" id="bento-cuc">
           <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6.0L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Cách cục chủ đạo</div>
@@ -160,9 +160,8 @@
 
     <!-- Luận giải theo tab -->
     <section id="sec-luan" class="mt-8" hidden aria-label="Luận giải">
-      <p class="luu-y-chung">Đây là luận theo bài giảng để đối chiếu, không phải sự thật đã định. Sức khỏe, pháp lý, tài chính: hãy hỏi người có chuyên môn.</p>
       <div class="tab-bar" role="tablist" aria-label="Phần luận giải">
-        <button type="button" role="tab" id="tab-n0" aria-controls="tab-0" aria-selected="true" data-tab="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Đọc nhanh<span class="tab-phu"> &amp; Tổng quan</span></button>
+        <button type="button" role="tab" id="tab-n0" aria-controls="tab-0" aria-selected="true" data-tab="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Tổng quan<span class="tab-phu"> chuyên sâu</span></button>
         <button type="button" role="tab" id="tab-n1" aria-controls="tab-1" aria-selected="false" data-tab="1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>12 cung</button>
         <button type="button" role="tab" id="tab-n2" aria-controls="tab-2" aria-selected="false" data-tab="2" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Vận hạn<span class="tab-phu"> &amp; Năm nay</span></button>
       </div>
@@ -199,7 +198,12 @@
       </div>
       <div class="mt-6">
         <button type="button" id="mo-tra-cuu" class="nut-phu" aria-expanded="false" aria-controls="tra-cuu-khoi">Tra cứu giáo trình (cho người nghiên cứu)</button>
-        <div id="tra-cuu-khoi" class="mt-3" hidden><div id="tra-cuu" class="the-goc p-4"></div></div>
+        <div id="tra-cuu-khoi" class="mt-3" hidden>
+      <details class="cd-ghi nam-lop"><summary>Cách xem một cung (theo bài giảng)</summary>
+        <p>Một cung được xem theo năm lớp, theo thứ tự: (1) sao đóng tại cung, (2) cung tam hợp, (3) cung xung chiếu, (4) cung nhị hợp và lục hại, (5) hai cung giáp hai bên. Với Mệnh, Quan Lộc và Thiên Di nên xét đủ cả năm lớp, vì ba cung này cho ra bức tranh đầy đủ nhất.</p>
+        <p>Vai trò ba cung: Mệnh là chủ thể, Quan Lộc là phương tiện làm việc, Tài Bạch là cách thức, Thiên Di là môi trường bên ngoài. Phúc Đức nói về duyên, nghiệp và môi trường tổ tiên.</p>
+      </details>
+        <div id="tra-cuu" class="the-goc p-4"></div></div>
       </div>
     </section>
   </main>
@@ -223,6 +227,7 @@
 </div>
 
 <footer class="cuoi mx-auto max-w-[1500px] border-t border-ke px-4 py-5 lg:px-6">
+  <p><b>Lời luận để đối chiếu, không phải sự thật đã định. Sức khỏe, pháp lý, tài chính: hãy hỏi người có chuyên môn.</b></p>
   <p>Bàn sao an theo Tử Vi Việt Nam, kiểu phổ biến. Lịch âm tính theo múi giờ Việt Nam. Thông tin nhập chỉ xử lý trên máy của bạn.</p>
   <p>Nguồn quy tắc: an sao theo bảng Phổ biến của tuvi.cohoc.net (riêng Mệnh chủ, nguyệt hạn, lưu niên theo bài giảng Tử Vi Nam phái); Tứ Hóa mặc định theo bài giảng. Phần tổng hợp mỗi cung xếp theo thứ tự: chính tinh và tam phương, Tứ Hóa và Tuần Triệt, lục cát lục sát, bàng tinh. Phần mềm khác có thể dùng quy ước khác.</p>
 </footer>
@@ -323,13 +328,14 @@
 <script src="js/lien-ket.js?v=3"></script>
 <script src="js/so-sanh.js?v=1"></script>
 <script src="js/cach-dac-biet.js?v=2"></script>
-<script src="js/cachCuc.js?v=1"></script>
-<script src="js/careers.js?v=1"></script>
-<script src="js/nghe-cach.js?v=1"></script>
+<script src="js/cachCuc.js?v=2"></script>
+<script src="js/careers.js?v=2"></script>
+<script src="js/nghe-cach.js?v=2"></script>
+<script src="js/hoi-nhanh.js?v=1"></script>
 <script src="js/chu-de.js?v=9"></script>
 <script src="js/luan-cung-sau.js?v=6"></script>
 <script src="js/nam-w-hai-h.js?v=7"></script>
 <script src="js/giaodien.js?v=12"></script>
-<script src="js/giaodien-moi.js?v=24"></script>
+<script src="js/giaodien-moi.js?v=25"></script>
 </body>
 </html>

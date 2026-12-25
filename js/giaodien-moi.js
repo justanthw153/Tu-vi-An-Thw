@@ -524,8 +524,8 @@
     var n = $("toc-ngang");
     if (n.getAttribute("data-xong")) return;
     n.setAttribute("data-xong", "1");
-    n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-chude" data-muc="chude">Chủ đề</a><a href="#sec-tomtat" data-muc="tomtat">Tóm tắt</a>' +
-      '<a href="#nghe-cach" class="chi-co-ban">Hướng nghề</a><a href="#sec-luan" data-tab="0">Đọc nhanh</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
+    n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-chude" data-muc="chude">Chủ đề</a><a href="#sec-tomtat" data-muc="tomtat">Biểu đồ</a>' +
+      '<a href="#nghe-cach" class="chi-co-ban">Hướng nghề</a><a href="#sec-luan" data-tab="0">Tổng quan</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
     n.querySelector('[data-muc="tomtat"]').hidden = !nangCao();
   }
   function sauVe(moi) {
@@ -565,6 +565,8 @@
     var tt = G().trangThai;
     var mo = moi ? [] : Array.prototype.map.call(document.querySelectorAll(".cd-the[open]"), function (e) { return e.getAttribute("data-cd"); });
     $("ho-so").innerHTML = TV.htmlHoSo(tt.la, tt.nangCao);
+    var hnMo = Array.prototype.map.call(document.querySelectorAll(".hn[open]"), function (e) { return e.getAttribute("data-hn"); });
+    $("hoi-nhanh").innerHTML = TV.htmlHoiNhanh(tt.la, tt.nangCao, namNay(), moi ? [] : hnMo);
     $("cd-luoi").innerHTML = TV.htmlChuDe(tt.la, tt.van, tt.nangCao, mo);
     veTrangPhanHoi();
   }

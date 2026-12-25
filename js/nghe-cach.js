@@ -31,7 +31,7 @@
     var the = function (x) {
       return '<details class="cach-tag ' + x.type + '"><summary>' + esc(x.ten) + (x.type === "cat" && x.flag_pha_cach ? ' <span class="cach-pha">bị giảm lực</span>' : "") + "</summary><p>" + esc(x.y) + "</p>" +
         (x.phaCach.length ? "<p><b>Điều làm giảm lực:</b> " + esc(x.phaCach.join("; ")) + ".</p>" : "") +
-        (khac[x.code] ? "<p>⚠ Hai cách xem khác điều kiện: phần Cách đặc biệt ở Hồ sơ nhanh xét chặt hơn nên không tính cách này.</p>" : "") +
+        (khac[x.code] ? "<p>⚠ Hai cách xem khác điều kiện: phần Cách đặc biệt ở khối Bốn nét chính xét chặt hơn nên không tính cách này.</p>" : "") +
         (nangCao ? '<p class="cd-nhan">Căn cứ: ' + esc(x.canCu) + ". Nguồn: [Tổng hợp]</p>" : "") + "</details>";
     };
     var nhom = function (loai, ten) { var ds = k.cach.filter(function (x) { return x.type === loai; }); return ds.length ? '<h4>' + ten + '</h4><div class="cach-hang">' + ds.map(the).join("") + "</div>" : ""; };
@@ -46,7 +46,7 @@
     if (n.sat.loai === "bi_sat") h += "<p>" + (n.sat.sao.length ? "Sát tinh tối (" + esc(n.sat.sao.join(", ")) + ") đè lên chính tinh mềm" : "Lộc bị phá mà không có Khoa, sao giải hay Tứ Đức đỡ") + ": nghề nặng áp lực, nhiều rủi ro dễ làm bạn kiệt sức hoặc hao hụt, nên các nhóm đó đã được xếp lùi.</p>";
     if (loc && (m.mode !== "chuyen_gia" || n.topCareers.some(function (x) { return x.code === "CRYPTO_DAU_TU_MAO_HIEM"; }))) h += "<p>Lộc bị phá nên nếu tự làm hoặc làm nghề nhiều biến động, hãy có người giữ sổ sách và khoản dự phòng trước khi mở rộng.</p>";
     if (n.menhIsVCD) h += '<p class="nghe-vi">Mệnh không có chính tinh nên đã mượn sao cung Thiên Di, tính nhẹ hơn.</p>';
-    return h + '<p class="ghi-nho">Tính từ Quan Lộc, Mệnh, Thân, Tài Bạch, Thiên Di rồi so với mặt bằng chung các lá số. Đây là xu hướng để tham khảo; năng lực, sở thích và điều kiện thật của bạn quan trọng hơn.</p></section>';
+    return h + '<p class="ghi-nho">Tính từ Quan Lộc, Mệnh, Thân, Tài Bạch, Thiên Di rồi so với mặt bằng chung các lá số. Năng lực, sở thích và điều kiện thật của bạn quan trọng hơn sao.</p></section>';
   }
   TV.mapPalaces = mapPalaces; TV.xetNghe = xetNghe; TV.khacBoCu = khacBoCu; TV.htmlNghe = htmlNghe; TV._DOI_CACH = DOI;
 })(window);
