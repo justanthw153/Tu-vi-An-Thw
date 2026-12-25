@@ -217,6 +217,13 @@ window.TV = window.TV || {};
       chan.length ? "Mảng " + chan.join("; ") + ": việc dễ chậm lúc đầu, kiên nhẫn thì gỡ được." : "Nhận ra sớm điểm yếu thì phòng được phần lớn.",
       viec.length ? viec : ["Giữ thói quen kiểm tra lại trước khi quyết việc lớn."], ccRui, lienRui);
 
+    // Cách dụng người: ghép từ Quan Lộc, Thiên Di và mẫu người vòng Thái Tuế. Đây là cách ứng dụng của app, không phải một bài giảng riêng.
+    them("dung-nguoi", "Cách dụng người",
+      noi(rieng("Quan Lộc", "tich", 0) || dung(R["Quan Lộc"].manh[0]), dung(R["Thiên Di"].manh[0])),
+      mau ? mau.giao : noi(dung(R["Quan Lộc"].goiY)),
+      (mau ? mau.qua + " " : "") + "Đây là cách ghép của ứng dụng từ các ý đã có nguồn, chưa có bài giảng riêng về dụng người; chỉ dùng để gợi ý.",
+      cc(idx("Quan Lộc"), idx("Thiên Di")).concat(mau ? ["Mẫu người vòng Thái Tuế: " + mau.ten + " (Nam Việt); phần giao việc, quá tải là Mình suy ra"] : []), []);
+
     them("tong-ket", "Tổng kết & Lời khuyên hành động",
       noi(dung(R["Mệnh"].goiY)),
       duyNhat([P["Mệnh"].tich[0], P["Quan Lộc"].tich[0], P["Tài Bạch"].tich[0], dung(R["Mệnh"].manh[0]), dung(R["Phúc Đức"].manh[0])], 3),
@@ -230,11 +237,11 @@ window.TV = window.TV || {};
   // moSan: các id thẻ đang mở, để đổi năm xem không bị đóng lại.
   function lienKet(ds, nangCao) {
     if (!ds || !ds.length) return "";
-    return '<details class="cd-lk"' + (nangCao ? " open" : "") + "><summary>Các cung và sao liên kết với nhau</summary>" + ds.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + y(g.y); }).join("") + "</details>";
+    return '<details class="cd-lk"><summary>Các cung và sao liên kết với nhau</summary>' + ds.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + y(g.y); }).join("") + "</details>";
   }
   function htmlChuDe(la, van, nangCao, moSan) {
     return chuDe(la, van, nangCao).map(function (t, k) {
-      var nhan = t.id === "tong-ket" ? ["Việc làm trước", "3 việc nên phát huy", "3 việc nên tiết chế"] : ["Đặc điểm chính", "Cơ hội / Điểm mạnh", "Lưu ý thực tế"];
+      var nhan = t.id === "tong-ket" ? ["Việc làm trước", "3 việc nên phát huy", "3 việc nên tiết chế"] : t.id === "dung-nguoi" ? ["Môi trường và vai trò hợp", "Cách giao việc, phản hồi", "Dấu hiệu quá tải"] : ["Đặc điểm chính", "Cơ hội / Điểm mạnh", "Lưu ý thực tế"];
       return '<details class="cd-the" data-cd="' + t.id + '"' + (moSan && moSan.indexOf(t.id) >= 0 ? " open" : "") + "><summary><span>" + (k + 1) + "</span>" + esc(t.ten) + "</summary>" +
         '<div class="cd-noi"><h5>' + nhan[0] + "</h5>" + y(t.dacDiem) + "<h5>" + nhan[1] + "</h5>" + y(t.coHoi) + "<h5>" + nhan[2] + "</h5>" + y(t.luuY) + lienKet(t.lienKet, nangCao) +
         '<p class="cd-ph" data-ph="' + t.id + '"><span>Đoạn này có đúng với bạn không?</span><button type="button" data-v="dung">Đúng</button><button type="button" data-v="sai">Chưa đúng</button></p>' +
@@ -275,10 +282,10 @@ window.TV = window.TV || {};
   // (bốn tam hợp, bốn mẫu người). Lời lấy từ nguồn Nam Việt (NV-TTU-01..06), không phải bài giảng chính.
   var VONG_TUE = ["Thái Tuế", "Thiếu Dương", "Tang Môn", "Thiếu Âm", "Quan Phù", "Tử Phù", "Tuế Phá", "Long Đức", "Bạch Hổ", "Phúc Đức", "Điếu Khách", "Trực Phù"];
   var MAU_NGUOI = [
-    { ten: "Tuế Hổ Phù", dac: "Mẫu người đi thẳng đúng làn: chính trực, có nguyên tắc, coi trọng kỷ luật và làm tròn bổn phận.", yeu: "Khi quá giữ quy tắc thì dễ khép kín, cố chấp, khó thay đổi theo hoàn cảnh mới." },
-    { ten: "Dương Tử Phúc (Đào Không Sát)", dac: "Mẫu người tài năng, khôn ngoan, dám cạnh tranh và biết tìm đường tắt; thường thành công sớm, ham được ngưỡng mộ.", yeu: "Dễ lên nhanh rồi xuống nhanh nếu không biết dừng; đi đường lách khi gặp vận khó thì dễ vướng thị phi. Điểm yếu này lại là điểm mạnh của ba mẫu còn lại: kỷ luật, từng trải, nhẫn nhịn." },
-    { ten: "Tang Tuế Điếu", dac: "Mẫu người nặng tình, đồng cảm với người ở vị thế thấp hơn, từng trải và dám đổi; lúc bình thường làm cầm chừng, khi bị so sánh hay gặp thất bại mới bung sức.", yeu: "Dễ lan man, làm nhiều việc một lúc, tự ái, tính ăn thua; để tình cảm lẫn vào công việc thì kém chuyên nghiệp." },
-    { ten: "Âm Long Trực", dac: "Mẫu người nhẫn nhịn, kiên trì, ít nói và biết lắng nghe; ẩn mình nhưng vẫn có toan tính riêng, giỏi thu phục lòng người.", yeu: "Đi sau để học kinh nghiệm người đi trước thì ít rủi ro nhưng cũng giảm phần thành công; hay do dự, đa nghi, dễ lỡ cơ hội." }
+    { ten: "Tuế Hổ Phù", dac: "Mẫu người đi thẳng đúng làn: chính trực, có nguyên tắc, coi trọng kỷ luật và làm tròn bổn phận.", yeu: "Khi quá giữ quy tắc thì dễ khép kín, cố chấp, khó thay đổi theo hoàn cảnh mới.", duong: "đi thẳng đúng làn", giao: "Giao việc có quy trình, mục tiêu và thời hạn rõ; ghi nhận sự đáng tin cậy; báo trước khi có thay đổi lớn.", qua: "Cứng nhắc, khép kín, bực khi quy tắc bị phá." },
+    { ten: "Dương Tử Phúc (Đào Không Sát)", dac: "Mẫu người tài năng, khôn ngoan, dám cạnh tranh và biết tìm đường tắt; thường thành công sớm, ham được ngưỡng mộ.", yeu: "Dễ lên nhanh rồi xuống nhanh nếu không biết dừng; đi đường lách khi gặp vận khó thì dễ vướng thị phi. Điểm yếu này lại là điểm mạnh của ba mẫu còn lại: kỷ luật, từng trải, nhẫn nhịn.", duong: "tìm đường tắt, tìm kẽ hở", giao: "Giao việc có thử thách và để họ tự chọn cách làm; ghi nhận thành quả; đặt ranh giới rõ về pháp lý và uy tín từ đầu.", qua: "Đi đường lách, ham danh, thiếu điểm dừng." },
+    { ten: "Tang Tuế Điếu", dac: "Mẫu người nặng tình, đồng cảm với người ở vị thế thấp hơn, từng trải và dám đổi; lúc bình thường làm cầm chừng, khi bị so sánh hay gặp thất bại mới bung sức.", yeu: "Dễ lan man, làm nhiều việc một lúc, tự ái, tính ăn thua; để tình cảm lẫn vào công việc thì kém chuyên nghiệp.", duong: "rong chơi rồi tăng tốc khi bị vượt", giao: "Nói rõ ý nghĩa của việc và tin tưởng họ; tránh dàn trải nhiều việc một lúc; so sánh nhẹ hoặc ghi nhận đúng lúc để họ bung sức.", qua: "Lan man, tự ái, làm quên ngày đêm rồi nghỉ dài." },
+    { ten: "Âm Long Trực", dac: "Mẫu người nhẫn nhịn, kiên trì, ít nói và biết lắng nghe; ẩn mình nhưng vẫn có toan tính riêng, giỏi thu phục lòng người.", yeu: "Đi sau để học kinh nghiệm người đi trước thì ít rủi ro nhưng cũng giảm phần thành công; hay do dự, đa nghi, dễ lỡ cơ hội.", duong: "để người khác đi trước thử đường", giao: "Cho thời gian chuẩn bị và hỏi ý kiến trước khi giao; không thúc ép quyết ngay; khuyến khích họ chốt sớm khi thông tin đã đủ.", qua: "Do dự kéo dài, đa nghi, bỏ lỡ cơ hội." }
   ];
   function mauNguoi(la) {
     var i = 0, k = -1;
@@ -287,7 +294,7 @@ window.TV = window.TV || {};
     if (k < 0) return null;
     // tam hợp theo thứ tự vòng: 0,4,8 Tuế Hổ Phù; 1,5,9 Dương Tử Phúc; 2,6,10 Tang Tuế Điếu; 3,7,11 Âm Long Trực
     var m = MAU_NGUOI[k % 4];
-    return { ten: m.ten, dac: m.dac, yeu: m.yeu, sao: VONG_TUE[k] };
+    return { ten: m.ten, dac: m.dac, yeu: m.yeu, duong: m.duong, giao: m.giao, qua: m.qua, nhom: k % 4, sao: VONG_TUE[k] };
   }
   // Ba vòng sao (tam luân) ở một cung: mỗi vòng trả lời một câu hỏi khác nhau (nguồn: bài giảng B30, K3 buổi 14).
   var VONG_LOC = ["Bác Sĩ", "Lực Sĩ", "Thanh Long", "Tiểu Hao", "Tướng Quân", "Tấu Thư", "Phi Liêm", "Hỉ Thần", "Bệnh Phù", "Đại Hao", "Phục Binh", "Quan Phủ"];

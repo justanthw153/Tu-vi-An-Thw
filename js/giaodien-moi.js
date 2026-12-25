@@ -463,7 +463,7 @@
     var n = $("toc-ngang");
     if (n.getAttribute("data-xong")) return;
     n.setAttribute("data-xong", "1");
-    n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-chude" data-muc="chude">10 chủ đề</a><a href="#sec-tomtat" data-muc="tomtat">Tóm tắt</a>' +
+    n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-chude" data-muc="chude">Chủ đề</a><a href="#sec-tomtat" data-muc="tomtat">Tóm tắt</a>' +
       '<a href="#sec-luan" data-tab="0">Đọc nhanh</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
   }
   function sauVe(moi) {
@@ -506,6 +506,49 @@
     $("cd-luoi").innerHTML = TV.htmlChuDe(tt.la, tt.van, tt.nangCao, mo);
     veTrangPhanHoi();
   }
+  /* ---------- In bản một trang: hồ sơ nhanh và các thẻ, mở hết, bỏ căn cứ ---------- */
+  document.addEventListener("click", function (e) {
+    if (!e.target || e.target.id !== "in-gon") return;
+    Array.prototype.forEach.call(document.querySelectorAll(".cd-the"), function (d) { d.open = true; });
+    document.body.classList.add("in-gon");
+    window.addEventListener("afterprint", function () { document.body.classList.remove("in-gon"); }, { once: true });
+    window.print();
+  });
+
+  /* ---------- Tổng hợp phản hồi, ẩn danh ---------- */
+  function tongPhanHoi() {
+    var kho = docPhanHoi(), the = {}, la = {};
+    Object.keys(kho).forEach(function (k) { var p = k.split("#"), id = p[1]; la[p[0]] = 1; the[id] = the[id] || { dung: 0, sai: 0 }; the[id][kho[k]]++; });
+    return { soLa: Object.keys(la).length, the: the };
+  }
+  function vePhanHoiTong() {
+    var t = tongPhanHoi(), ids = Object.keys(t.the), b = $("ph-bang"); if (!b) return;
+    b.innerHTML = ids.length ? "<table><tr><th>Thẻ</th><th>Đúng</th><th>Chưa đúng</th></tr>" + ids.map(function (id) { return "<tr><td>" + esc(id) + "</td><td>" + t.the[id].dung + "</td><td>" + t.the[id].sai + "</td></tr>"; }).join("") + "</table>" : "<p>Chưa có phản hồi nào.</p>";
+  }
+  document.addEventListener("toggle", function (e) { if (e.target && e.target.id === "ph-tong" && e.target.open) vePhanHoiTong(); }, true);
+  document.addEventListener("click", function (e) {
+    if (!e.target || e.target.id !== "ph-xuat") return;
+    var a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(tongPhanHoi(), null, 2)], { type: "application/json" }));
+    a.href = u; a.download = "phan-hoi-an-danh.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+  });
+
+  /* ---------- So hai người ---------- */
+  function laTuLuu(f) { var x = MLStore.tuTuVi(f); return TV.anLaSo({ duong: { y: x.y, m: x.m, d: x.d, h: x.kg ? 12 : x.h }, gioiTinh: x.gioi }); }
+  function veSoSanh() {
+    var a = $("ss-a"), b = $("ss-b"); if (!a || !b) return;
+    var ds = docDs(), opt = '<option value="hien">Lá số đang xem</option>' + ds.map(function (f, i) { return '<option value="' + i + '">' + esc(f.ten || ("Lá số " + f.nam + "/" + f.thang + "/" + f.ngay)) + "</option>"; }).join("");
+    var va = a.value, vb = b.value; a.innerHTML = opt; b.innerHTML = opt;
+    a.value = va || "hien"; b.value = vb || (ds.length ? "0" : "hien");
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target || e.target.id !== "ss-nut") return;
+    var ds = docDs(), lay = function (v) { return v === "hien" ? { la: G().trangThai.la, ten: "Lá số đang xem" } : { la: laTuLuu(ds[+v]), ten: ds[+v] && ds[+v].ten || "Người " + (+v + 1) }; };
+    try {
+      var A = lay($("ss-a").value), B = lay($("ss-b").value);
+      $("ss-kq").innerHTML = TV.soHai(A.la, B.la, A.ten, B.ten).map(function (g) { return "<h6>" + esc(g.nhan) + "</h6><ul>" + g.y.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }).join("");
+    } catch (x) { $("ss-kq").textContent = "Chưa so sánh được: hãy chọn hai lá số hợp lệ."; }
+  });
+  document.addEventListener("toggle", function (e) { if (e.target && e.target.id === "so-sanh" && e.target.open) veSoSanh(); }, true);
   var phuAn = false;
   function datAnPhu(v) {
     // Nâng cao luôn hiện đủ chính tinh, phụ tinh, sao lưu: không cho ẩn.

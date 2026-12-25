@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="css/giaodien.css?v=51">
+<link rel="stylesheet" href="css/giaodien.css?v=53">
 <!-- Lớp tiện ích Tailwind 3.4.17 đã dựng sẵn; thêm lớp mới vào HTML hoặc JS thì viết thêm quy tắc vào giaodien.css. -->
 <link rel="stylesheet" href="css/tw.css">
 </head>
@@ -56,7 +56,7 @@
     <nav class="sticky top-[118px] max-h-[calc(100vh-140px)] overflow-y-auto pb-6">
       <h2>Mục lục</h2>
       <a href="#sec-laso" data-muc="laso">Lá số 12 cung</a>
-      <a href="#sec-chude" data-muc="chude">10 chủ đề đời sống</a>
+      <a href="#sec-chude" data-muc="chude">Chủ đề đời sống</a>
       <a href="#sec-tomtat" data-muc="tomtat">Tóm tắt nhanh</a>
       <a href="#sec-luan" data-muc="luan">Luận giải</a>
       <div class="nho">
@@ -83,11 +83,21 @@
     </section>
 
     <!-- Hồ sơ nhanh và 10 thẻ chủ đề -->
-    <section id="sec-chude" class="mt-6" hidden aria-label="Mười chủ đề đời sống">
+    <section id="sec-chude" class="mt-6" hidden aria-label="Chủ đề đời sống">
       <article class="the-goc ho-so"><h3>Hồ sơ nhanh 30 giây</h3><div id="ho-so" class="ho-so-luoi"></div></article>
-      <h3 class="cd-tieu">Bạn muốn xem gì?</h3>
+      <h3 class="cd-tieu">Bạn muốn xem gì? <button type="button" id="in-gon" class="nut-in-gon">In bản một trang</button></h3>
       <div id="cd-luoi" class="cd-luoi"></div>
       <p class="cd-ghi">Đây là luận theo bài giảng để đối chiếu, không phải sự thật đã định. Sức khỏe, pháp lý, tài chính: hãy hỏi người có chuyên môn.</p>
+      <details class="cd-ghi" id="ph-tong"><summary>Phản hồi của bạn về các thẻ</summary>
+        <p>Chỉ lưu trên máy này. Bảng dưới đếm các lần bạn bấm Đúng hoặc Chưa đúng; bản xuất không chứa ngày giờ sinh hay tên.</p>
+        <div id="ph-bang"></div>
+        <p><button type="button" id="ph-xuat">Xuất phản hồi ẩn danh (JSON)</button></p>
+      </details>
+      <details class="cd-ghi" id="so-sanh"><summary>So hai người (đồng nghiệp, đối tác, cấp trên và cấp dưới)</summary>
+        <p>Chọn hai lá số đã lưu. Kết quả chỉ ghép các ý đã có nguồn; phần "khi làm việc chung" là cách ghép của ứng dụng, dùng để gợi ý.</p>
+        <p class="ss-chon"><select id="ss-a" aria-label="Người thứ nhất"></select> <select id="ss-b" aria-label="Người thứ hai"></select> <button type="button" id="ss-nut">So sánh</button></p>
+        <div id="ss-kq" aria-live="polite"></div>
+      </details>
       <details class="cd-ghi"><summary>Cách xem một cung (theo bài giảng)</summary>
         <p>Một cung được xem theo năm lớp, theo thứ tự: (1) sao đóng tại cung, (2) cung tam hợp, (3) cung xung chiếu, (4) cung nhị hợp và lục hại, (5) hai cung giáp hai bên. Với Mệnh, Quan Lộc và Thiên Di nên xét đủ cả năm lớp, vì ba cung này cho ra bức tranh đầy đủ nhất.</p>
         <p>Vai trò ba cung: Mệnh là chủ thể, Quan Lộc là phương tiện làm việc, Tài Bạch là cách thức, Thiên Di là môi trường bên ngoài. Phúc Đức nói về duyên, nghiệp và môi trường tổ tiên.</p>
@@ -309,10 +319,11 @@
 <script src="js/luan-van.js"></script>
 <script src="js/tong-cung.js?v=3"></script>
 <script src="js/lien-ket.js?v=3"></script>
-<script src="js/chu-de.js?v=7"></script>
+<script src="js/so-sanh.js?v=1"></script>
+<script src="js/chu-de.js?v=8"></script>
 <script src="js/luan-cung-sau.js?v=6"></script>
 <script src="js/nam-w-hai-h.js?v=7"></script>
 <script src="js/giaodien.js?v=12"></script>
-<script src="js/giaodien-moi.js?v=17"></script>
+<script src="js/giaodien-moi.js?v=21"></script>
 </body>
 </html>

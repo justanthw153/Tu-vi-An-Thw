@@ -15,7 +15,7 @@ for (let n = 1950; n <= 2015; n += 5) for (const [m, d, h, g] of [[1, 5, 0, "nam
   const la = TV.anLaSo({ duong: { y: n, m, d, h }, gioiTinh: g });
   const the = TV.chuDe(la, TV.anVan(la.raw, 2026)), hs = TV.hoSoNhanh(la);
   dem++;
-  if (the.length !== 10) kiem("đủ 10 thẻ " + n + "-" + m, false);
+  if (the.length !== 11) kiem("đủ 11 thẻ " + n + "-" + m, false);
   for (const t of the) if (rong(t.dacDiem) || rong(t.coHoi) || rong(t.luuY) || loi.test([t.dacDiem, t.coHoi, t.luuY, t.canCu].flat().join(" "))) kiem("thẻ " + t.id + " của " + d + "/" + m + "/" + n + " " + g, false);
   if (hs.length < 3 || hs.length > 4 || hs.some((x) => !x[1] || loi.test(x[1]))) kiem("hồ sơ nhanh " + d + "/" + m + "/" + n, false);
 }
@@ -30,7 +30,7 @@ kiem("thẻ ngoại hình dùng bài giảng", !/Đang tải|chưa có mục/.te
 kiem("lời ở mức Cơ bản không mở đầu bằng tên sao", !the.some((t) => [t.dacDiem, t.coHoi].flat().some((s) => /^(Hóa |Có Thiên|Lộc Tồn|Cung )/.test(s))));
 kiem("HTML thường không bung căn cứ, Nâng cao thì bung", !/cd-cc" open/.test(TV.htmlChuDe(mau, null, false)) && /cd-cc" open/.test(TV.htmlChuDe(mau, null, true)));
 
-kiem("thẻ có phần liên kết cung chiếu và vòng Tràng Sinh", the.every((x) => x.id === "ngoai-hinh" || x.id === "tong-ket" || (x.lienKet || []).length > 0));
+kiem("thẻ có phần liên kết cung chiếu và vòng Tràng Sinh", the.every((x) => x.id === "ngoai-hinh" || x.id === "tong-ket" || x.id === "dung-nguoi" || (x.lienKet || []).length > 0));
 kiem("thẻ tính cách nêu Tràng Sinh của Mệnh", JSON.stringify(theo("tinh-cach").lienKet).includes("Vòng Tràng Sinh đóng"));
 kiem("không lọt câu chưa có trong bài giảng", !the.some((t) => [t.dacDiem, t.coHoi, t.luuY].flat().some((s) => /chưa có trong bài giảng|Phần riêng cho/.test(s))));
 kiem("không lặp cùng một câu giữa các thẻ", (() => { const m = new Map(); for (const t of the.filter((x) => x.id !== "tong-ket")) for (const s of [t.dacDiem, t.coHoi].flat()) if (s.length > 60) m.set(s, (m.get(s) || 0) + 1); return [...m.values()].every((n) => n === 1); })());

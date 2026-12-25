@@ -671,3 +671,15 @@ body.co-ban [data-muc="luan"], body.co-ban #toc-ngang [data-tab="0"], body.co-ba
 
 details.cd-ghi>summary{cursor:pointer;font-weight:600}
 details.cd-ghi p{margin:6px 0 0}
+#ph-bang table{border-collapse:collapse;font-size:.9rem}#ph-bang td,#ph-bang th{border:1px solid var(--line,#ddd);padding:2px 8px}
+.ss-chon select{max-width:46%}#ss-kq h6{margin:10px 0 4px;font-weight:700}
+.nut-in-gon{font-size:.8rem;font-weight:500;margin-left:.6rem;padding:2px 10px;border:1px solid currentColor;border-radius:999px;background:none;cursor:pointer}
+@media print{
+  body.in-gon #sec-laso,body.in-gon #sec-tomtat,body.in-gon #sec-luan,body.in-gon .cd-cc,body.in-gon .cd-lk,body.in-gon .cd-ph,body.in-gon .cd-ghi,body.in-gon .nut-in-gon,body.in-gon .thanh-la button{display:none!important}
+  body.in-gon{font-size:11px}
+  body.in-gon .cd-luoi{display:block;columns:2;column-gap:14px}
+  body.in-gon .cd-the{break-inside:avoid;margin:0 0 8px;border:1px solid #bbb;padding:4px 8px}
+  body.in-gon .cd-the summary{font-weight:700}
+  body.in-gon .cd-the p,body.in-gon .cd-the li{font-size:11px;line-height:1.35;margin:2px 0}
+  body.in-gon .cd-the h5{font-size:10px;margin:4px 0 1px}
+}
