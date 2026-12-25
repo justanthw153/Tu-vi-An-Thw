@@ -260,8 +260,21 @@ main,aside,.wrap>*,.tq-grid>*,.kv>*,.dt-grid>*{min-width:0}
 @media (max-width:520px){.cb-nam-hang,.cb-nam-hang.dv{grid-template-columns:1fr}.cb-nam{display:grid;grid-template-columns:92px 1fr 104px;align-items:center;text-align:left;padding:8px 10px}}
 .cb-hd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .cb-ngay{color:var(--mute);font-size:13px;margin:-4px 0 10px}
+.kc-mat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 12px}
+.kc-mat>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.kc-mat small,.kc-mat b,.kc-mat em{display:block} .kc-mat em{font-style:normal;font-size:12px;margin-top:2px}
+.kc-mat .r-t b{color:var(--ok)} .kc-mat .r-b b{color:var(--mid)} .kc-mat .r-k b{color:var(--bad)}
+.kc-nhan{font-weight:700;font-size:14px;margin:10px 0 6px}
+.kc-chac{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0} .kc-chac ul{margin:6px 0;padding-left:20px}
+.kc-chac p{margin:6px 0}
+.ds-nut{display:flex;gap:8px;margin-top:8px} .cb-hd{flex-wrap:wrap}
+#cb-dung-nguoi h4{margin:10px 0 4px} #cb-dung-nguoi ul{padding-left:20px;margin:6px 0} #cb-dung-nguoi li{margin:4px 0}
+.kc-form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:10px 0} .kc-form label{font-size:13px;flex:1 1 110px;min-width:0} .kc-form .rong{flex:3 1 200px} .kc-form input,.kc-form select{width:100%;box-sizing:border-box}
+.kc-chep{width:100%;height:120px;margin-top:8px;box-sizing:border-box}
+@media (max-width:520px){.kc-mat{grid-template-columns:1fr 1fr}}
 @media print{
   #cb-bar,.cb-link,.cb-muc,.cb-hd{display:none!important}
+  #nhat-ky,.kc-form{display:none!important}
   .cb-the{break-inside:avoid-page;border-color:#ccc}
   header,aside,.acts,.ln-ctl,#b-theme{display:none!important}
   .wrap{display:block;padding:0} body{background:#fff;color:#000}
@@ -354,11 +367,11 @@ main,aside,.wrap>*,.tq-grid>*,.kv>*,.dt-grid>*{min-width:0}
       <button class="btn full" type="submit">Xem hợp – khắc</button>
       <div id="h-msg" class="warn" hidden></div>
     </form>
-    <div class="card"><h2>Lá số đã lưu</h2><ul id="ds-luu"></ul><div class="hint">Lưu trên trình duyệt của bạn.</div></div>
+    <div class="card"><h2>Lá số đã lưu</h2><ul id="ds-luu"></ul><div class="hint">Lưu trên trình duyệt của bạn. Nên xuất file để dự phòng.</div><div class="ds-nut"><button type="button" class="btn ghost" id="ds-xuat">Xuất file</button><button type="button" class="btn ghost" id="ds-nhap">Nhập file</button><input type="file" id="ds-file" accept=".json,application/json" hidden></div><div class="hint" id="ds-msg" role="status" hidden></div></div>
   </aside>
   <div class="cot-phai"><div id="cb-bar" hidden><button type="button" id="cb-co" class="on">Cơ bản</button><button type="button" id="cb-nc">Nâng cao</button></div><div id="cb-view" hidden></div><main id="ket-qua">
     <div class="card empty-state"><div class="han">八字</div><p>Nhập ngày giờ sinh để lập lá số Tứ trụ và xem luận giải chi tiết:<br>tính cách, ngũ hành, dụng thần, thập thần, cách cục, thần sát, hôn nhân, sự nghiệp, sức khỏe, đại vận, lưu niên.</p></div>
-  </main></div>
+  </main><section class="card" id="nhat-ky" hidden></section></div>
 </div>
 <footer>Kiến thức tổng hợp từ khóa Bát Tự BTK1 (25 buổi) và lý thuyết Tứ trụ cổ điển. Bát tự là công cụ nhận thức vận mệnh để sống thuận theo quy luật – không phải để phán định tốt xấu.</footer>
 <script src="../shared/nav.js?v=3"></script>
@@ -366,11 +379,13 @@ main,aside,.wrap>*,.tq-grid>*,.kv>*,.dt-grid>*{min-width:0}
 <script src="js/lich.js?v=26"></script>
 <script src="js/coso.js?v=26"></script>
 <script src="js/thansat.js?v=26"></script>
-<script src="js/trithuc.js?v=27"></script>
-<script src="js/laso.js?v=33"></script>
-<script src="js/luangiai.js?v=32"></script>
+<script src="js/trithuc.js?v=43"></script>
+<script src="js/laso.js?v=34"></script>
+<script src="js/luangiai.js?v=43"></script>
+<script src="js/kiemchung.js?v=34"></script>
+<script src="js/hieunguoi.js?v=40"></script>
 <script src="js/hophon.js?v=26"></script>
-<script src="js/coban.js?v=30"></script>
-<script src="js/app.js?v=32"></script>
+<script src="js/coban.js?v=43"></script>
+<script src="js/app.js?v=41"></script>
 </body>
 </html>

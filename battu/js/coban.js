@@ -75,7 +75,7 @@
 
   // ===== Tổng quan =====
   function tongQuan(ls) {
-    var c = CAN[ls.nhatChu], dt = ls.dungThan, muc = [['tom-tat', 'Tóm tắt'], ['tong-quan', 'Tổng quan'], ['nhat-chu', 'Nhật chủ'], ['ngu-hanh', 'Ngũ hành'], ['dung-than', 'Dụng thần'], ['thap-than', 'Thập thần'], ['tu-tru', 'Tứ trụ'], ['than-sat', 'Thần sát'], ['hon-nhan', 'Tình cảm'], ['su-nghiep', 'Sự nghiệp'], ['suc-khoe', 'Sức khỏe'], ['dai-van', 'Đại vận'], ['luu-nien', 'Lưu niên']];
+    var c = CAN[ls.nhatChu], dt = ls.dungThan, muc = [['tom-tat', 'Tóm tắt'], ['tong-quan', 'Tổng quan'], ['nhat-chu', 'Nhật chủ'], ['ngu-hanh', 'Ngũ hành'], ['dung-than', 'Dụng thần'], ['thap-than', 'Thập thần'], ['tu-tru', 'Tứ trụ'], ['than-sat', 'Thần sát'], ['hon-nhan', 'Tình cảm'], ['su-nghiep', 'Sự nghiệp'], ['dung-nguoi', 'Hiểu và dùng người'], ['suc-khoe', 'Sức khỏe'], ['dai-van', 'Đại vận'], ['luu-nien', 'Lưu niên']];
     var nh = xepGiam(ls.nhom)[0][1];
     var ten = (ls.input.ten || '').replace(/[<>&"]/g, '');
     return '<section class="card cb-dau" id="cb-tong-quan"><h2>Tổng quan ' + (ten ? (/^lá số/i.test(ten) ? ten : 'lá số của ' + ten) : 'lá số') + '</h2>' + ngaySinh(ls) + bangTru(ls) +
@@ -83,8 +83,8 @@
       '<li><b>Sức của lá số:</b> ' + ls.vuongSuy.muc + '.</li>' +
       '<li><b>Hành nên tăng:</b> ' + tag(dt.dung) + ' (dụng thần). <b>Nên hạn chế:</b> ' + dt.ky.map(tag).join(', ') + '.</li>' +
       '<li><b>Thế mạnh nổi bật:</b> ' + NHOM[nh].ten + '.</li></ul>' +
-      '<nav class="cb-muc">' + muc.map(function (m) { return '<a href="#cb-' + m[0] + '">' + m[1] + '</a>'; }).join('') + '</nav>' +
-      '<div class="cb-hd"><button type="button" class="btn ghost" id="cb-luu">Lưu lá số</button><button type="button" class="btn ghost" id="cb-in">In / PDF</button></div>' +
+      '<nav class="cb-muc">' + muc.map(function (m) { return '<a href="#cb-' + m[0] + '">' + m[1] + '</a>'; }).join('') + '<a href="#nhat-ky">Nhật ký kiểm chứng</a></nav>' +
+      '<div class="cb-hd"><button type="button" class="btn ghost" id="cb-luu">Lưu lá số</button><button type="button" class="btn ghost" id="cb-in">In / PDF</button><button type="button" class="btn ghost" id="cb-ai">Sao chép cho AI</button></div>' +
       '<p class="cb-chu">Đây là xu hướng để tham khảo; lựa chọn của bạn mới là điều quyết định.</p></section>';
   }
   // ===== Tóm tắt về bạn: 5 ý theo hình ảnh khu vườn, dựng từ cùng kết quả tính của lá số =====
@@ -174,15 +174,20 @@
   }
 
   // ===== Ngũ hành =====
+  function amDuongCB(ls) {
+    var a = BT.lg.amDuong(ls);
+    return '<div class="kc-chac"><b>Âm dương của lá số:</b> ' + a.loai + '<p>' + a.noi + '</p>' + (a.thuan ? '<p>' + T.amDuong.thuan + '</p><p>' + T.amDuong[a.thuan] + '</p>' : '<p>Ai cũng có cả hai mặt: âm là phần tĩnh, kín đáo; dương là phần động, lộ ra ngoài.</p>') + '<p><b>Theo hành</b> (video bổ sung): ' + a.theoHanh.cau + ' ' + a.theoHanh.nhatChu + '</p></div>';
+  }
   function nguHanh(ls) {
     var pct = ls.nguHanh.pct, dt = ls.dungThan, xep = xepGiam(pct), nhieu = xep[0][1], it = xep[4][1], tot = [dt.dung].concat(dt.hy === undefined || dt.hy === null ? [] : dt.hy);
     var bars = '<div class="cb-thanh-nhom">' + pct.map(function (v, i) { return thanh(cs.HANH[i], v, 'f-' + ['moc', 'hoa', 'tho', 'kim', 'thuy'][i]); }).join('') + '</div>';
     var lam = tot.indexOf(it) >= 0 ? 'Hành ' + tag(it) + ' vừa ít vừa có lợi cho bạn, nên bổ sung: ' + T.hanh[it].hoatDong.toLowerCase() + '.'
       : (dt.ky.indexOf(it) >= 0 ? 'Hành ' + tag(it) + ' tuy ít nhưng chưa phải hành cần thêm, vì nó không có lợi cho lá số này. Hãy xem hành nên tăng ở mục Dụng thần ngay bên dưới.'
         : 'Có thể bổ sung nhẹ hành ' + tag(it) + ': ' + T.hanh[it].hoatDong.toLowerCase() + '. Hành ưu tiên nằm ở mục Dụng thần ngay bên dưới.');
-    return the('ngu-hanh', 'Ngũ hành', 'Năm hành Mộc, Hỏa, Thổ, Kim, Thủy cho biết năng lượng nào trong bạn nhiều, năng lượng nào ít.',
+    var html = the('ngu-hanh', 'Ngũ hành', 'Năm hành Mộc, Hỏa, Thổ, Kim, Thủy cho biết năng lượng nào trong bạn nhiều, năng lượng nào ít.',
       'Nổi bật nhất là hành ' + tag(nhieu) + ': ' + BAN_CHAT[nhieu] + '. Ít nhất là hành ' + tag(it) + ': ' + THIEU[it] + '.',
       'Mỗi can chi trong lá số mang một hành, cộng lại thành tỷ lệ trên. Điều đáng xem là độ chênh giữa các hành, không phải từng con số.', lam, bars);
+    return html.replace('<button class="cb-link"', amDuongCB(ls) + '<button class="cb-link"');
   }
 
   // ===== Vượng suy & Dụng thần =====
@@ -206,7 +211,7 @@
     var html = the('dung-than', 'Vượng suy & Dụng thần', 'Vượng suy là sức gánh của bạn, không phải điểm tốt xấu của lá số. Dụng thần là hành giúp bạn cân bằng nhất, hỷ thần là hành hỗ trợ, kỵ thần là hành nên hạn chế.',
       kq, 'Mức sức của bạn là ' + ls.vuongSuy.muc + '. ' + sucLuc + ' Lá số nhiều hành ' + tag(nhieu) + ' nhất (' + pct[nhieu].toFixed(0) + '%).',
       viecTheoSuc(ls.vuongSuy.muc) + ' Thêm hành ' + tag(dt.dung) + ' vào đời sống một cách vừa phải: ' + h.hoatDong.toLowerCase() + '. Màu hợp: ' + h.mau.toLowerCase() + '. Hướng hợp: ' + h.huong + '. Nghề gần với hành này: ' + h.nghe.toLowerCase() + '.', chip);
-    return html.replace('<button class="cb-link"', kyThanCB(ls) + '<button class="cb-link"');
+    return html.replace('<button class="cb-link"', BT.kc.htmlChac(ls) + kyThanCB(ls) + '<button class="cb-link"');
   }
 
   function kyThanCB(ls) {
@@ -322,7 +327,7 @@
     ds.forEach(function (t, i) { if (y >= t.namBatDau) idx = i; });
     var hang = ds.map(function (t, i) {
       var r = BT.lg.danhGiaTru(ls, t.can, t.chi);
-      return '<div class="cb-nam ' + r.lop + (i === idx ? ' dang' : '') + '"><b>' + t.namBatDau + '–' + (t.namBatDau + 9) + '</b><small>' + cs.CAN[t.can] + ' ' + cs.CHI[t.chi] + (i === idx ? ' · hiện tại' : '') + '</small><span>' + r.muc + '</span></div>';
+      return '<div class="cb-nam ' + r.lop + (i === idx ? ' dang' : '') + '"><b>' + t.namBatDau + '–' + (t.namBatDau + 9) + '</b><small>' + cs.CAN[t.can] + ' ' + cs.CHI[t.chi] + (i === idx ? ' · hiện tại' : '') + '</small><span>' + r.muc + (BT.lg.satKhiNhuoc(ls, t.can, t.chi) ? ' · để ý an toàn' : '') + '</span></div>';
     }).join('');
     var t = ds[idx], gd = GIAI_DOAN[nhomCua(cs.thapThan(ls.nhatChu, t.can))];
     var chua = y < t.namBatDau;
@@ -353,11 +358,11 @@
       var satH = BT.lg.satKhiNhuoc(ls, tt.can, tt.chi, BT.ls.daiVanTaiNam(ls, y + i));
       hang += '<div class="cb-nam ' + r.lop + '"><b>' + (y + i) + '</b><small>' + cs.CAN[tt.can] + ' ' + cs.CHI[tt.chi] + '</small><span>' + r.muc + (satH ? ' · để ý an toàn' : '') + '</span></div>';
     }
-    return the('luu-nien', 'Lưu niên', 'Lưu niên là từng năm. Năm tác động ngắn hơn đại vận, nhưng rõ khi nó xung hoặc hợp với lá số. Mức đánh giá chỉ là xu hướng để chuẩn bị.', kq, vs, lam, '<div class="cb-nam-hang">' + hang + '</div>');
+    return the('luu-nien', 'Lưu niên', 'Lưu niên là từng năm. Năm tác động ngắn hơn đại vận, nhưng rõ khi nó xung hoặc hợp với lá số. Mức đánh giá chỉ là xu hướng để chuẩn bị.', kq, vs, lam, '<p class="kc-nhan">Năm ' + y + ' theo từng mặt</p>' + BT.kc.htmlMat(ls, tn.can, tn.chi, BT.ls.daiVanTaiNam(ls, y), true) + '<p class="kc-nhan">Mức chung 5 năm tới</p><div class="cb-nam-hang">' + hang + '</div>');
   }
 
   function html(ls) {
-    return tongQuan(ls) + tomTat(ls) + banThan(ls) + nguHanh(ls) + dungThan(ls) + thapThan(ls) + tuTru(ls) + thanSat(ls) + tinhCam(ls) + congViec(ls) + sucKhoe(ls) + daiVan(ls) + luuNien(ls);
+    return tongQuan(ls) + tomTat(ls) + banThan(ls) + nguHanh(ls) + dungThan(ls) + thapThan(ls) + tuTru(ls) + thanSat(ls) + tinhCam(ls) + congViec(ls) + BT.hn.html(ls, true) + sucKhoe(ls) + daiVan(ls) + luuNien(ls);
   }
   BT.cb = { html: html };
 })();

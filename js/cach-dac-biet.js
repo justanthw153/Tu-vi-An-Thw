@@ -39,7 +39,7 @@ window.TV = window.TV || {};
     if (giai.length >= 2) them("tam-giai", "Tam Giải", [(giai.length === 3 ? "Đủ ba sao giải" : "Có " + giai.length + "/3 sao giải") + " hội về Mệnh: nhóm sao giải ách trừ tai, việc xấu đến thì dễ có lối thoát."], "LQL-07 [Bài giảng]; ngưỡng ≥2 sao là Mình suy ra", ds(giai));
 
     // 4. Lục cát hội Mệnh Tài Quan (LQL-05).
-    var cat = dem(la, ["Tả Phụ", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt"], tam);
+    var cat = dem(la, ["Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt"], tam);
     if (cat.length >= 4) them("luc-cat", "Lục cát hội tụ", ["Mệnh, Tài, Quan hội " + cat.length + "/6 sao cát (Tả Hữu, Xương Khúc, Khôi Việt): được người giúp, có tài, gặp việc dễ có người nâng đỡ." + (cat.length === 6 ? " Đủ cả sáu sao thì sách cho là rất đẹp." : "")], "LQL-05 [Bài giảng]; ngưỡng ≥4 sao là Mình suy ra", ds(cat));
 
     // 5. Ân Quang Thiên Quý; Thiên Quan Thiên Phúc hội Mệnh Tài Quan: cát cách chưa đến đại thượng cách (LQL-05).
@@ -60,8 +60,113 @@ window.TV = window.TV || {};
     // 7. Tử Vi hoặc Thiên Phủ hội Thiên Mã trong tam phương Mệnh: "kim dư giá" (LQL-05).
     var tp = dem(la, ["Tử Vi", "Thiên Phủ"], tamX), mt = dem(la, ["Thiên Mã"], tamX);
     if (tp.length && mt.length) them("kim-du-gia", "Kim dư giá", ["Tử Vi hoặc Thiên Phủ hội Thiên Mã trong tam phương Mệnh: sách cổ ví như ngựa quý kéo xe vua, cho là cách đẹp, nhất là khi Mã được các sao tốt đi kèm."], "LQL-05 [Bài giảng]; vùng tam phương (tam hợp và xung chiếu) là Mình suy ra", ds(tp.concat(mt)));
+    // 8. Cách bổ sung từ tệp "Các Cách Cục Đặc Biệt Tử Vi" (bản tổng hợp từ sách và trang mạng, không phải bài giảng).
+    // Các khẳng định về vị trí sao trong tệp đã được kiểm bằng bộ an sao của app. Lời bài giảng khác thì giữ cả hai, đánh dấu ⚠.
+    var TH = "Tệp Các Cách Cục Đặc Biệt [Tổng hợp]";
+    var m12 = function (x) { return ((x % 12) + 12) % 12; };
+    var o = function (sao) { var r = cungCo(la, sao); return r.length ? r[0] : -1; };
+    var coO = function (i, sao) { return cungCo(la, sao).indexOf(i) >= 0; };
+    var trong = function (vung, i) { return vung.indexOf(i) >= 0; };
+    var chi = function (i) { return la.cung[i].chi; };
+    var sang = function (sao) { var r = ""; la.cung.forEach(function (c) { c.sao.forEach(function (s) { if (s.ten === sao) r = s.doSang; }); }); return r === "M" || r === "V" || r === "Đ"; };
+    var giap = function (a, b, i) { return a >= 0 && b >= 0 && ((a === m12(i + 1) && b === m12(i - 1)) || (a === m12(i - 1) && b === m12(i + 1))); };
+    var hoa = [0, 1, 2, 3].map(function (k) { return o(hoaTen(k)); }), vcd = !la.cung[iM].sao.length;
+    // Điều làm giảm lực: xét tại chính các cung chứa sao của cách; Hóa Kỵ xét cả tam phương Mệnh.
+    var giamLuc = function (cungs) {
+      var r = [], cc = cungs.filter(function (x, i, a) { return x >= 0 && a.indexOf(x) === i; });
+      if (trong(tamX, hoa[3]) || trong(cc, hoa[3])) r.push("Hóa Kỵ ở " + ten(la, hoa[3]));
+      cc.forEach(function (i) {
+        var c = la.cung[i], x = [];
+        if (c.tuan) x.push("Tuần"); if (c.triet) x.push("Triệt");
+        ["Địa Không", "Địa Kiếp", "Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh"].forEach(function (s) { if (coO(i, s)) x.push(s); });
+        if (x.length) r.push(ds(x) + " ở " + c.ten);
+      });
+      return r;
+    };
+    var noiGiam = function (cungs) { var r = giamLuc(cungs); return r.length ? "Điều làm giảm lực trên lá số này: " + r.join("; ") + "." : "Không thấy yếu tố phá cách rõ ở các cung liên quan."; };
+    ra.forEach(function (x) {
+      if (x.id === "tam-hoa") { x.y.push(noiGiam(hoa.slice(0, 3))); x.nguon += "; phần giảm lực: " + TH; }
+      if (x.id === "song-loc" || x.id === "minh-loc") { x.y.push(noiGiam([hoa[0], o("Lộc Tồn")])); x.nguon += "; phần giảm lực: " + TH; }
+    });
+
+    // Tam Kỳ gồm cả Thiên Di; tam hợp đủ cả ba thì đã là Tam Hóa ở trên. Tam Hóa Liên Châu: ba Hóa cát ở Mệnh, Phụ Mẫu, Huynh Đệ, mỗi cung một sao.
+    var catHoa = hoa.slice(0, 3), lien = [iM, m12(iM + 1), m12(iM - 1)];
+    if (catHoa.every(function (i) { return trong(tamX, i); }) && !ra.some(function (x) { return x.id === "tam-hoa"; }))
+      them("tam-ky", "Tam Kỳ Gia Hội", ["Lộc, Quyền, Khoa cùng hội về Mệnh, có tính cả cung Thiên Di: tài, quyền và danh cùng được nâng, nhất là khi ra ngoài. Ba Hóa là lực nâng chứ không phải lá chắn, không xóa được cách xấu sẵn có.", noiGiam(catHoa)], TH, catHoa.map(function (i, k) { return "Hóa " + ["Lộc", "Quyền", "Khoa"][k] + " ở " + ten(la, i); }).join(", "));
+    if (catHoa.every(function (i, k) { return trong(lien, i) && catHoa.indexOf(i) === k; })) {
+      var dut = trong(lien, hoa[3]) || lien.some(function (i) { return la.cung[i].tuan || la.cung[i].triet; });
+      them("lien-chau", "Tam Hóa Liên Châu", ["Lộc, Quyền, Khoa nằm liền nhau ở Mệnh, Phụ Mẫu, Huynh Đệ: người thân cận như cha mẹ, anh em, đồng nghiệp cùng sáng và nâng đỡ bạn.", dut ? "Chuỗi bị đứt vì có Hóa Kỵ hoặc Tuần, Triệt chen vào ba cung này, nên sức nâng giảm rõ." : "Chuỗi không bị Hóa Kỵ hay Tuần, Triệt cắt ngang."], TH, catHoa.map(function (i, k) { return "Hóa " + ["Lộc", "Quyền", "Khoa"][k] + " ở " + ten(la, i); }).join(", "));
+    }
+
+    // Tam Không theo cách xem thứ hai: Mệnh vô chính diệu, ba sao Không chia ra các cung chiếu về Mệnh.
+    if (vcd && !ra.some(function (x) { return x.id === "tam-khong" && x.canCu.indexOf("Mệnh:") === 0; })) {
+      var tk = o("Thiên Không"), dk = o("Địa Không"), tuan = [];
+      la.cung.forEach(function (c, i) { if (c.tuan) tuan.push(i); });
+      var du = function (vung) { return trong(vung, tk) && trong(vung, dk) && tuan.some(function (i) { return trong(vung, i); }); };
+      var thu = tk === iM || dk === iM || trong(tuan, iM), hanh = la.banMenh.hanh;
+      var viTri = "Thiên Không ở " + ten(la, tk) + ", Địa Không ở " + ten(la, dk) + ", Tuần ở " + tuan.map(function (i) { return ten(la, i); }).join(" và ") + "; bản mệnh " + hanh;
+      var khac = " ⚠ Bài giảng chỉ tính Đắc Tam Không khi ba sao cùng ở một cung không có chính tinh.";
+      if (thu && du(tam)) them("tam-khong-hop", "Đắc Tam Không (thế hợp chiếu)", ["Mệnh không có chính tinh, một sao Không đóng ở Mệnh, các sao còn lại từ Tài Bạch, Quan Lộc chiếu về. Có cách xem cho rằng đây là thế bật lên đột ngột từ nền trống, biến khó thành dễ.",
+        hanh === "Hỏa" ? "Bản mệnh Hỏa là hợp cách này nhất." : hanh === "Kim" ? "Bản mệnh Kim hợp cách này, chỉ sau mệnh Hỏa." : hanh === "Mộc" ? "Bản mệnh Mộc lại kém hợp, dễ hao sức vì chính cách này." : "Bản mệnh " + hanh + " không thuộc nhóm hợp nhất (Hỏa, rồi đến Kim), nên đừng trông vào sự đột phá.", khac.trim()], TH + "; khác VCD-06 [Bài giảng]", viTri);
+      else if (thu && du(tamX)) them("tam-khong-kien", "Kiến Tam Không", ["Mệnh không có chính tinh, các sao Không rải ở Mệnh, Thiên Di, Tài Bạch, Quan Lộc. Cách này dễ làm việc tốt thành hụt: ý tưởng lớn mà khó giữ thành quả, có rồi lại trôi.", "Nên chốt từng phần nhỏ, có giấy tờ và người cùng giữ." + khac], TH + "; khác VCD-06 [Bài giảng]", viTri);
+      else if (!thu && du(tamX)) them("tam-khong-ngo", "Ngộ Tam Không", ["Mệnh không có chính tinh, cả ba sao Không từ ngoài chiếu vào. Đây là thế khó nhất trong ba thế Tam Không: đường đời nhiều thăng trầm, dễ mất thứ tưởng đã chắc.", "Nên có khoản dự phòng và tránh dồn hết vào một chỗ." + khac], TH + "; khác VCD-06 [Bài giảng]", viTri);
+    }
+
+    // Lộc Mã: sao đi cùng Thiên Mã đổi sắc thái của cách.
+    ra.forEach(function (x) {
+      if (x.id !== "loc-ma-giao" && x.id !== "loc-doi-ma") return;
+      var i = o("Thiên Mã"), y = [];
+      if (coO(i, "Đà La")) y.push("Mã đi cùng Đà La gọi là Triết Túc Mã, ngựa đau chân: muốn đi mà hay bị kéo lại, dễ ham chơi hơn làm.");
+      if (coO(i, "Hỏa Tinh") || coO(i, "Linh Tinh")) y.push("Mã đi cùng Hỏa Tinh hoặc Linh Tinh: có tiền nhờ bôn ba, lao lực.");
+      if (coO(i, "Văn Xương") || coO(i, "Văn Khúc")) y.push("Mã đi cùng Văn Xương hoặc Văn Khúc: làm ra nhẹ nhàng hơn, nhờ chữ nghĩa và tài nghệ.");
+      if (y.length) { x.y = x.y.concat(y); x.nguon += "; sao đi cùng Mã: " + TH; }
+    });
+
+    // Nhật Nguyệt: các thế có tên, xét tại Mệnh.
+    var D = o("Thái Dương"), A = o("Thái Âm"), cM = chi(iM), nn = false;
+    var nhat = function (id, t, y) { nn = true; them(id, t, [y], TH, "Mệnh ở " + cM + "; Thái Dương ở " + chi(D) + ", Thái Âm ở " + chi(A)); };
+    if (vcd && cM === "Mùi" && chi(D) === "Mão" && chi(A) === "Hợi") nhat("minh-chau", "Minh Châu Xuất Hải", "Mệnh ở Mùi không có chính tinh, Thái Dương ở Mão và Thái Âm ở Hợi đều sáng, cùng chiếu về: học và làm đều dễ nổi, sôi nổi và có tiếng.");
+    else if ((cM === "Sửu" && chi(D) === "Tỵ" && chi(A) === "Dậu") || (vcd && cM === "Ngọ" && chi(D) === "Dần" && chi(A) === "Tý")) nhat("tinh-minh", "Nhật Nguyệt Tịnh Minh", "Thái Dương và Thái Âm đều sáng, cùng chiếu về Mệnh: đầu óc sáng, học tốt, hợp vai trò phò tá, cố vấn cho người đứng đầu.");
+    else if (vcd && trong(tamX, D) && trong(tamX, A) && sang("Thái Dương") && sang("Thái Âm")) nhat("hu-khong", "Nhật Nguyệt Chiếu Hư Không", "Mệnh không có chính tinh mà được Thái Dương, Thái Âm sáng chiếu về: thông minh, học một hiểu nhiều.");
+    if (D === iM && cM === "Ngọ") nhat("nhat-le", "Nhật Lệ Trung Thiên", "Thái Dương ở Ngọ tại Mệnh, mặt trời giữa trưa: rực rỡ, dễ được chú ý; đi kèm là khó giấu mình và dễ quá tay.");
+    if (D === iM && cM === "Mão") nhat("loi-mon", "Nhật Xuất Lôi Môn", "Thái Dương ở Mão tại Mệnh, mặt trời mới mọc: đang lên, danh tiếng khi đã vang thì vang rộng, cả tiếng tốt lẫn tiếng xấu.");
+    if (A === iM && cM === "Hợi") nhat("thien-mon", "Nguyệt Lãng Thiên Môn", "Thái Âm ở Hợi tại Mệnh, trăng sáng ở cửa trời: vị trí sáng nhất của Thái Âm, tinh tế và sâu.");
+    if (A === iM && cM === "Tý") nhat("thuong-hai", "Nguyệt Cư Thương Hải", "Thái Âm ở Tý tại Mệnh, trăng trên biển: nhạy cảm, tinh tế, nội tâm phong phú.");
+    if (D === iM && coO(iM, "Cự Môn")) nhat("cu-nhat", "Cự Nhật đồng cung", "Cự Môn và Thái Dương cùng ở Mệnh tại " + cM + ": cá tính mạnh, nói giỏi, hợp truyền thông, luật, ngoại giao, giảng dạy." + (cM === "Thân" ? " Ở Thân mặt trời đã xế nên kém hơn ở Dần: hăng lúc đầu, dễ đuối về sau." : " Ở Dần mặt trời đang lên nên đẹp hơn ở Thân."));
+
+    // Khôi Việt, Tả Hữu quanh Mệnh.
+    var kh = o("Thiên Khôi"), vi = o("Thiên Việt");
+    if ((kh === iM && vi === m12(iM + 6)) || (vi === iM && kh === m12(iM + 6))) them("toa-quy", "Tọa Quý Hướng Quý", ["Thiên Khôi và Thiên Việt, một sao ở Mệnh, một sao ở Thiên Di đối diện: ở nhà hay ra ngoài đều dễ gặp người bề trên nâng đỡ và mở cơ hội."], TH, "Khôi ở " + ten(la, kh) + ", Việt ở " + ten(la, vi));
+    if (giap(kh, vi, iM)) them("giap-khoi-viet", "Khôi Việt giáp Mệnh", ["Thiên Khôi và Thiên Việt kẹp hai bên Mệnh: người lớn, cấp trên hay mở lối cho bạn."], TH, "Khôi ở " + ten(la, kh) + ", Việt ở " + ten(la, vi));
+    if (giap(o("Tả Phù"), o("Hữu Bật"), iM)) them("giap-ta-huu", "Tả Hữu giáp Mệnh", ["Tả Phù và Hữu Bật kẹp hai bên Mệnh: có người kề vai, đồng đội và cấp dưới giúp sức."], TH, "Tả Phù ở " + ten(la, o("Tả Phù")) + ", Hữu Bật ở " + ten(la, o("Hữu Bật")));
+
+    // Tam Minh và Song Long.
+    var tmi = dem(la, ["Đào Hoa", "Hồng Loan", "Thiên Hỉ"], tamX);
+    if (tmi.length === 3) {
+      var iDao = cungCo(la, "Đào Hoa").concat(cungCo(la, "Hồng Loan")), am = ["Thiên Riêu", "Đà La", "Hóa Kỵ"].filter(function (s) { return iDao.some(function (i) { return s === "Hóa Kỵ" ? hoa[3] === i : coO(i, s); }); });
+      them("tam-minh", "Tam Minh", ["Đào Hoa, Hồng Loan, Thiên Hỉ cùng hội về Mệnh: duyên dáng, dễ được mến, dễ nổi tiếng khi còn trẻ." + (iDao.some(function (i) { return coO(i, "Phục Binh"); }) ? " Đào Hồng đi cùng Phục Binh: tình cảm dễ có chuyện lén lút, người thứ ba." : "") + (am.length ? " Đào Hồng đi cùng " + ds(am) + ": dễ gặp lừa dối trong tình cảm." : "")], TH, ds(tmi));
+    }
+    if (coO(iM, "Long Đức") && coO(iM, "Thanh Long")) them("song-long", "Song Long", ["Long Đức và Thanh Long cùng ở Mệnh: hiền hòa, hay gặp may, việc khó thường có người gỡ."], TH, "Mệnh: Long Đức, Thanh Long");
+
+    // Cách khó và cách hai mặt: nói thẳng, chỉ xét ở các cung chính.
+    var CHINH = ["Mệnh", "Tài Bạch", "Quan Lộc"], cungChinh = function (i) { return i >= 0 && (CHINH.indexOf(ten(la, i)) >= 0 || la.cung[i].laThan); };
+    var tt = o("Thiên Tướng"), ke = ["Kình Dương", "Thiên Hình"].filter(function (s) { return giap(o(s), hoa[3], tt); });
+    if (ke.length && cungChinh(tt)) them("hinh-ky", "Hình Kỵ Giáp Ấn", ["Thiên Tướng (con dấu, quyền hạn) ở cung " + ten(la, tt) + " bị " + ds(ke) + " và Hóa Kỵ kẹp hai bên: quyền hạn dễ bị bó, dễ vướng giấy tờ, pháp lý hoặc thị phi nặng.", "Nên đọc kỹ trước khi ký, không đứng tên hay bảo lãnh thay người khác."], TH, ds(ke) + " và Hóa Kỵ giáp " + ten(la, tt));
+    var tl = o("Tham Lang");
+    ["Hỏa Tinh", "Linh Tinh"].forEach(function (s) {
+      if (coO(tl, s) && cungChinh(tl)) them(s === "Hỏa Tinh" ? "hoa-tham" : "linh-tham", s === "Hỏa Tinh" ? "Hỏa Tham" : "Linh Tham", ["Tham Lang gặp " + s + " ở cung " + ten(la, tl) + ": dễ bứt phá nhanh và bất ngờ khi gặp thời." + (sang("Tham Lang") ? "" : " Tham Lang ở đây không sáng nên dễ thành nóng vội, lên nhanh xuống cũng nhanh."), noiGiam([tl].filter(function () { return hoa[3] === tl || coO(tl, "Địa Không") || coO(tl, "Địa Kiếp"); }))].slice(0, hoa[3] === tl || coO(tl, "Địa Không") || coO(tl, "Địa Kiếp") ? 2 : 1), TH, ten(la, tl) + ": Tham Lang, " + s);
+    });
+    var kd = o("Kình Dương"), chieu = [kd, m12(kd + 4), m12(kd + 8), m12(kd + 6)];
+    if (chi(kd) === "Ngọ" && (ten(la, kd) === "Mệnh" || ten(la, kd) === "Quan Lộc") && trong(chieu, o("Thiên Hình")) && trong(chieu, o("Thiên Mã"))) {
+      var tot = [["Hóa Lộc", hoa[0]], ["Lộc Tồn", o("Lộc Tồn")], ["Hóa Quyền", hoa[1]], ["Thiên Khôi", kh]].filter(function (x) { return trong(chieu, x[1]); }).map(function (x) { return x[0]; });
+      them("ma-dau", "Mã Đầu Đới Kiếm", ["Kình Dương ở Ngọ tại cung " + ten(la, kd) + ", có Thiên Hình và Thiên Mã hội: một cách có hai kết cục. Có sao tốt đỡ thì gan góc, hợp nơi nguy hiểm, xa nhà, việc cần kỷ luật; không có thì dễ va chạm, thương tích.", tot.length ? "Lá số này có " + ds(tot) + " hội vào nên nghiêng về mặt mạnh, dù vẫn cần giữ an toàn." : "Lá số này không thấy sao Lộc, Quyền hay Khôi hội vào nên nghiêng về mặt khó: giữ an toàn khi đi lại và làm việc với máy móc, vật sắc. Đây là luận, thực tế quan trọng hơn."], TH, ten(la, kd) + " ở Ngọ: Kình Dương; hội Thiên Hình, Thiên Mã");
+    }
+    if (cungChinh(hoa[3]) && giap(o("Địa Không"), o("Địa Kiếp"), hoa[3])) them("khong-kiep-ky", "Không Kiếp giáp Kỵ", ["Hóa Kỵ ở cung " + ten(la, hoa[3]) + " bị Địa Không, Địa Kiếp kẹp hai bên: vất vả, dễ hao hụt lớn và bất ngờ.", "Nên giữ khoản dự phòng, tránh vay nặng và tránh quyết định vội."], TH, "Địa Không, Địa Kiếp giáp " + ten(la, hoa[3]));
+
     // Thứ tự nổi bật cho Hồ sơ nhanh: 1 hiếm hoặc có tên nổi, 4 phổ biến hoặc chưa đủ bộ.
-    var MUC = { "tam-khong": 1, "tam-hoa": 1, "song-loc": 2, "minh-loc": 2, "loc-ma-giao": 2, "loc-doi-ma": 3, "kim-du-gia": 2, "luc-cat": 2, "an-quy": 3, "quan-phuc": 3 };
+    var MUC = { "tam-khong": 1, "tam-hoa": 1, "song-loc": 2, "minh-loc": 2, "loc-ma-giao": 2, "loc-doi-ma": 3, "kim-du-gia": 2, "luc-cat": 2, "an-quy": 3, "quan-phuc": 3,
+      "tam-ky": 1, "lien-chau": 1, "tam-khong-hop": 1, "tam-khong-kien": 1, "tam-khong-ngo": 1, "minh-chau": 1, "tinh-minh": 1, "hu-khong": 2, "nhat-le": 2, "loi-mon": 2, "thien-mon": 2, "thuong-hai": 2, "cu-nhat": 2,
+      "toa-quy": 1, "giap-khoi-viet": 2, "giap-ta-huu": 2, "tam-minh": 3, "song-long": 3, "hinh-ky": 1, "hoa-tham": 2, "linh-tham": 2, "ma-dau": 1, "khong-kiep-ky": 1 };
     ra.forEach(function (x, k) {
       x.muc = MUC[x.id] || (x.id === "tu-duc" ? (/^Đủ/.test(x.y[0]) ? 1 : 4) : x.id === "tam-giai" ? (/^Đủ/.test(x.y[0]) ? 2 : 4) : 4); x.k = k;
     });

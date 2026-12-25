@@ -93,6 +93,16 @@
     ghi.push("Bản tính theo phù ức, điều hầu và thông quan, chưa xét bệnh dược; cần người luận kiểm tra lại.");
     return { id: "tb", ten: "Tử Bình (phù ức, điều hầu)", dung: r.dung, hy: r.hy, ky: r.ky, ghi: ghi };
   }
+  // Độ chắc chắn của Dụng Thần, chấm từng mặt theo năm: dùng chung bộ máy với trang Bát Tự (battu/js/kiemchung.js).
+  function btTheo(bt, tp) { return tp === "tb" ? BT.ls.lapLaSo(Object.assign({}, bt.input, { phep: "tb" })) : bt; }
+  function doChacDT(bt, tp, T) {
+    if (!T.dung.length) return { muc: "Thấp", lop: "xau", y: ["Thân gần cân bằng nên cách này chưa kết luận được Dụng Thần; mọi nhận định dựa vào Hỉ, Dụng, Kỵ chỉ nên coi là gợi ý."] };
+    var ls = btTheo(bt, tp), k = BT.kc.doChac(ls), y = [];
+    y.push(k.soDoi ? "Tăng giảm nhẹ từng hành 10% thì Dụng Thần đổi " + k.soDoi + "/10 lần, sang " + tenH(k.khac) + "." : "Tăng giảm nhẹ từng hành 10%, Dụng Thần vẫn là " + HANH[ls.dungThan.dung] + " trong cả 10 lần thử.");
+    if (k.khongGio) y.push("Chưa rõ giờ sinh. Thử đủ 12 giờ thì Dụng Thần là " + Object.keys(k.khongGio).map(function (h) { return HANH[h] + " (" + k.khongGio[h] + " giờ)"; }).join(", ") + ".");
+    else y.push(k.gio.length ? "Nếu giờ sinh thật " + k.gio.map(function (g) { return g[0] + " thì Dụng Thần thành " + HANH[g[1]]; }).join("; ") + ". Nên hỏi lại giờ sinh." : "Giờ sinh lệch một canh, sớm hay muộn, cũng không đổi Dụng Thần.");
+    return { muc: k.muc, lop: { Cao: "ok", "Vừa": "vua", "Thấp": "xau" }[k.muc], y: y };
+  }
   function esc0(s) { return String(s || ""); } // ghi chú được esc khi dựng HTML
   function diemHanh(h, tp) { return tp.dung.indexOf(h) >= 0 ? 2 : tp.hy.indexOf(h) >= 0 ? 1 : tp.ky.indexOf(h) >= 0 ? -1 : 0; }
   var tenH = function (ds) { return ds.length ? ds.map(function (h) { return HANH[h]; }).join(", ") : "chưa kết luận"; };
@@ -269,7 +279,7 @@
   }
 
   function buoc1(kq) {
-    var bt = kq.bt, tv = kq.tv, nh = cs.CAN_HANH[bt.nhatChu];
+    var bt = kq.bt, tv = kq.tv, nh = cs.CAN_HANH[bt.nhatChu], ad = BT.lg.amDuong(bt);
     var tru = bt.tru.map(function (t, i) {
       return [NHAN_TRU[i], '<b class="h' + cs.CAN_HANH[t.can] + '">' + CAN[t.can] + "</b> <b class=\"h" + cs.CHI_HANH[t.chi] + '">' + CHI[t.chi] + "</b>", esc(t.napAm), i === 2 ? "Nhật chủ" : esc(cs.THAP_THAN[t.thapThanCan] || ""),
         t.tangCan.map(function (x) { return CAN[x.can]; }).join(", ")];
@@ -277,7 +287,8 @@
     var out = '<div class="ht-hai"><div><h3>Bát Tự</h3>' + bang(["Trụ", "Can Chi", "Nạp âm", "Thập thần (can)", "Tàng can"], tru) +
       ul(["Nhật chủ: <b>" + CAN[bt.nhatChu] + " " + HANH[nh] + "</b>, tháng lệnh trạng thái <b>" + esc(bt.vuongSuy.trangThaiLenh) + "</b> (" + (bt.vuongSuy.dacLenh ? "đắc lệnh" : "không đắc lệnh") + ").",
         "Vượng suy: <b>" + esc(bt.vuongSuy.muc) + "</b> (điểm " + bt.vuongSuy.score.toFixed(0) + "), phe ta (Tỷ Kiếp cộng Ấn) khoảng " + Math.round(bt.nhom[0] + bt.nhom[4]) + "%.",
-        "Ngũ hành: " + HANH.map(function (h, i) { return h + " " + Math.round(bt.nguHanh.pct[i]) + "%"; }).join(" · ") + "."]) + "</div>";
+        "Ngũ hành: " + HANH.map(function (h, i) { return h + " " + Math.round(bt.nguHanh.pct[i]) + "%"; }).join(" · ") + ".",
+        "Âm dương tứ trụ: <b>" + esc(ad.loai) + "</b>. " + esc(ad.theoHanh.cau)]) + "</div>";
     if (tv) {
       var c = tv.cung, nhH = tv.banMenh.hanh, cuH = tv.cuc.hanh, ih = HANH.indexOf(cuH), im = HANH.indexOf(nhH);
       var qh = ih === im ? "Cục và Mệnh cùng hành (tỷ hòa)" : m5(ih + 1) === im ? "Cục sinh Mệnh (thuận)" : m5(im + 1) === ih ? "Mệnh sinh Cục (hao)" : m5(ih + 2) === im ? "Cục khắc Mệnh (bất lợi)" : "Mệnh khắc Cục";
@@ -302,6 +313,8 @@
       '<div class="' + (tp === "tb" ? "chon" : "") + '"><b>' + esc(tb.ten) + (tp === "tb" ? " " + tag("đang dùng", "ok") : "") + "</b><p>" + dt(tb) + "</p>" + ul(tb.ghi.map(esc)) + "</div>" +
       '<div class="' + (tp === "thay" ? "chon" : "") + '"><b>' + esc(thay.ten) + (tp === "thay" ? " " + tag("đang dùng", "ok") : "") + "</b><p>" + dt(thay) + "</p>" + ul(thay.ghi.map(esc)) + "</div></div>";
     n += giaiThichLech(bt, tb, thay);
+    var ch = doChacDT(bt, tp, cach[tp]);
+    n += "<p><b>Độ chắc chắn của Dụng Thần đang dùng:</b> " + tag(ch.muc, ch.lop) + "</p>" + ul(ch.y.map(esc)) + '<p class="ht-ghi">Đây là độ ổn định của phép tính, không phải xác suất đúng. Độ chắc càng thấp thì phần vận hạn ở bước 5 càng cần đối chiếu với việc đã xảy ra.</p>';
     n += "</div>";
     n += '<div class="ht-the"><h3>Cách cục và Manh Phái</h3>' + ul([
       "Cách cục theo app: <b>" + esc(cc.ten) + "</b>. " + esc(cc.moTa) + " (" + esc(cc.coDien) + ").",
@@ -523,7 +536,7 @@
       var m = s + 2, b = tinHieuBT(bt, m, T), t = tv ? tinHieuTV(tv, m) : { t: "Chưa có Tử Vi", d: 0 }, k = ketLuan(b.d, t.d);
       hang.push(['<b>' + s + " đến " + (s + 4) + "</b>" + (nowY >= s && nowY <= s + 4 ? " " + tag("hiện tại", "ok") : ""), esc(b.t), esc(t.t), "<b>" + esc(k[0]) + "</b><br>" + esc(k[1])]);
     }
-    var n = '<div class="ht-the"><h3>Năm đang xem</h3><div class="ht-nam"><button type="button" data-nam="-1" aria-label="Năm trước">‹</button><input id="ht-nam" type="number" value="' + namXem + '" min="' + dv0 + '" max="2100"><button type="button" data-nam="1" aria-label="Năm sau">›</button></div>' + nam4(kq, T, namXem) + "</div>";
+    var n = '<div class="ht-the"><h3>Năm đang xem</h3><div class="ht-nam"><button type="button" data-nam="-1" aria-label="Năm trước">‹</button><input id="ht-nam" type="number" value="' + namXem + '" min="' + dv0 + '" max="2100"><button type="button" data-nam="1" aria-label="Năm sau">›</button></div>' + nam4(kq, T, namXem, tp) + htmlTheoMat(kq, tp, T, namXem) + "</div>";
     var moc = mocDoiVan(bt, tv, nowY - 10, nowY + 25);
     if (tv && moc.length) n += '<div class="ht-the"><h3>Mốc đổi đại vận của hai hệ</h3>' + bang(["Bát Tự đổi vận", "Tử Vi đổi vận", "Ghi chú"], moc.map(function (r) { return [r.bt, r.tv, r.gan ? tag("hai hệ đổi gần nhau", "vua") : "lệch " + Math.abs(r.bt - r.tv) + " năm"]; })) + "</div>";
     n += '<details class="ht-the ht-cc"><summary>Bảng chồng lớp theo giai đoạn năm</summary>' + bang(["Giai đoạn năm", "Tín hiệu Bát Tự (chiến lược)", "Tín hiệu Tử Vi (chiến thuật)", "Kết luận hợp tham và hành động"], hang) +
@@ -531,7 +544,39 @@
     return khung(5, "Vận hạn theo năm dương lịch", n);
   }
 
-  function nam4(kq, T, y) {
+  // Năm y theo từng mặt: Bát Tự chấm thập thần và trụ; Tử Vi xét cung cùng chủ đề, cộng Lưu Tứ Hóa rơi vào cung đó.
+  var MAT_CUNG = { cv: "Quan Lộc", tien: "Tài Bạch", tinh: "Phu Thê", sk: "Tật Ách" };
+  function namTheoMat(kq, tp, y) {
+    var tv = kq.tv, ls = btTheo(kq.bt, tp), can = cs.mod(y - 4, 10), chi = cs.mod(y - 4, 12), v = tv ? TV.anVan(tv.raw, y) : null;
+    return BT.kc.tungMat(ls, can, chi, btDaiVan(ls, y)).map(function (m) {
+      var r = { ma: m.ma, ten: m.ten, bt: m.muc, nhan: m.nhan, ly: m.ly, cung: MAT_CUNG[m.ma], tv: null, tvTxt: "Chưa có Tử Vi", kl: "Chỉ có Bát Tự", lop: "vua" };
+      if (!tv) return r;
+      var i = chiSo(tv, r.cung), d = diemCung(tv, i).diem, luu = Object.keys(v.sao).filter(function (k) { return k.indexOf("L.Hóa") === 0 && v.sao[k] === i; });
+      luu.forEach(function (k) { d += /Kỵ/.test(k) ? -1.5 : 1; });
+      r.tv = Math.sign(dauDiem(d));
+      r.tvTxt = "Cung " + r.cung + ": " + ["cần để ý", "bình", "thuận"][r.tv + 1] + (luu.length ? "; năm nay có " + luu.map(function (k) { return "Lưu " + k.slice(2); }).join(", ") + " vào" : "; không có Lưu Tứ Hóa vào, chỉ là nền gốc");
+      r.kl = r.bt === r.tv ? (r.bt > 0 ? "Hai môn cùng thuận" : r.bt < 0 ? "Hai môn cùng nhắc cẩn thận" : "Không nổi bật") : r.bt * r.tv < 0 ? "Hai môn trái nhau" : "Một bên có tín hiệu";
+      r.lop = r.bt === r.tv ? (r.bt < 0 ? "xau" : "ok") : r.bt * r.tv < 0 ? "xau" : "vua";
+      return r;
+    });
+  }
+  function htmlTheoMat(kq, tp, T, y) {
+    var ch = doChacDT(kq.bt, tp, T);
+    return "<h4>Năm " + y + " theo từng mặt</h4>" + bang(["Mặt", "Bát Tự", "Tử Vi", "Hợp tham"], namTheoMat(kq, tp, y).map(function (r) {
+      return ["<b>" + esc(r.ten) + "</b>", "<b>" + esc(r.nhan) + "</b>" + (r.ly.length ? ": " + esc(r.ly.join("; ")) : ""), esc(r.tvTxt), tag(r.kl, r.lop)];
+    })) + '<p class="ht-ghi">Mức nặng nhẹ do ứng dụng tự đặt, chưa kiểm chứng.' + (ch.muc === "Thấp" ? " <b>Dụng Thần của lá số này có độ chắc thấp</b>, nên cột Bát Tự chỉ là gợi ý." : "") + "</p>";
+  }
+
+  // Câu chốt năm dựa nhiều vào đại vận (10 năm). Khi bốn mặt của riêng năm đó nghiêng ngược lại thì phải nói ra, không để hai phần chỏi nhau.
+  function chinhTheoMat(k, mat) {
+    var xau = mat.filter(function (m) { return m.bt < 0; }), tot = mat.filter(function (m) { return m.bt > 0; });
+    var ten = function (a) { return a.map(function (m) { return m.ten.toLowerCase(); }).join(", "); };
+    if (k[0] === "Đồng nhất tốt" && xau.length >= 2 && xau.length > tot.length) return ["Nền thuận, năm này cần thận trọng", "Đại vận của hai môn nghiêng thuận, nhưng riêng năm này Bát Tự nhắc để ý " + ten(xau) + ": giữ nhịp, chọn việc chắc, chưa nên mở lớn."];
+    if (k[0] === "Đồng nhất cần thận trọng" && tot.length >= 2 && tot.length > xau.length) return ["Nền khó, năm này có chỗ sáng", "Đại vận của hai môn nhắc thận trọng, nhưng riêng năm này Bát Tự thấy thuận về " + ten(tot) + ": tận dụng đúng mảng đó, các mảng khác vẫn giữ kỹ."];
+    return k;
+  }
+
+  function nam4(kq, T, y, tp) {
     var bt = kq.bt, tv = kq.tv, can = cs.mod(y - 4, 10), chi = cs.mod(y - 4, 12), L = [];
     var th = cs.THAP_THAN[cs.thapThan(bt.nhatChu, can)], hanhCan = cs.CAN_HANH[can], hanhChi = cs.CHI_HANH[chi];
     var QH = function (q) { return TEN_QH[q.loai] || LOAI[q.loai] || (q.loai === "phucngam" ? "phục ngâm" : q.loai === "thienkhacdiaxung" ? "thiên khắc địa xung" : q.loai === "hop" ? "hợp" : q.loai); };
@@ -556,6 +601,7 @@
       vt ? "Tiểu vận cung <b>" + tv.cung[vt.cungTieuVan].ten + "</b> (" + moTaDiem(diemCung(tv, vt.cungTieuVan), tv.cung[vt.cungTieuVan].ten) + "); Lưu Thái Tuế cung <b>" + tv.cung[vt.cungLuuThaiTue].ten + "</b>." : "Chưa có Tử Vi."]);
     L.push(["Lớp 4. Sao lưu", "Bát Tự xét sao lưu qua hình, xung, hợp, hại ở lớp 3.", esc(sao || "Chưa có.")]);
     var k = ketLuan(Math.round((dvB.d + diemHanh(hanhCan, T)) / 2), tv ? dvT.d : 0);
+    if (tv) k = chinhTheoMat(k, namTheoMat(kq, tp, y));
     var chot = "Năm " + y + " (" + CAN[can] + " " + CHI[chi] + "): " + k[1] + " Bát Tự: can năm là " + th + (tt.length ? ", " + tt[0] : "") + ".";
     if (vt) {
       var lh = Object.keys(vt.sao).filter(function (x) { return x.indexOf("L.Hóa") === 0; }).map(function (x) { return x.slice(2) + " ở " + tv.cung[vt.sao[x]].ten; });
@@ -572,5 +618,5 @@
     return { html: dau + buoc4(kq, tp, cach) + buoc5(kq, tp, cach, namXem) + can, cach: cach, maTran: maTran(kq, tp, cach) };
   }
 
-  window.HT = { tinh: tinh, trang: trang, truongThay: truongThay, truongPhuUc: truongPhuUc, ketLuan: ketLuan, ketLuanChung: ketLuanChung, diemCung: diemCung, quanHeTru: quanHeTru, mocDoiVan: mocDoiVan };
+  window.HT = { tinh: tinh, trang: trang, truongThay: truongThay, truongPhuUc: truongPhuUc, ketLuan: ketLuan, ketLuanChung: ketLuanChung, diemCung: diemCung, quanHeTru: quanHeTru, mocDoiVan: mocDoiVan, namTheoMat: namTheoMat, doChacDT: doChacDT, chinhTheoMat: chinhTheoMat };
 })();

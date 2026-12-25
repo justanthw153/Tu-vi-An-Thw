@@ -3,7 +3,7 @@
 globalThis.window = globalThis;
 const goc_ = new URL("../", import.meta.url);
 async function nap(p) { (0, eval)(await Deno.readTextFile(new URL(p, goc_))); }
-for (const f of ["lich", "coso", "thansat", "trithuc", "laso", "luangiai", "hophon", "coban"]) await nap("battu/js/" + f + ".js");
+for (const f of ["lich", "coso", "thansat", "trithuc", "laso", "luangiai", "kiemchung", "hieunguoi", "hophon", "coban"]) await nap("battu/js/" + f + ".js");
 for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "luan-menh", "luan-than", "luan-tat", "luan-quan", "luan-tai", "luan-phu", "luan-cung", "luan-hoa", "luan-tonghop", "luan-van", "tong-cung"]) await nap("js/" + f + ".js");
 await nap("shared/gio.js");
 await nap("hop-tham/hoptham.js");
@@ -37,6 +37,18 @@ kiem("mốc đại vận hai hệ 2025 và 2023 được đánh dấu gần nhau
 kiem("HTML có bảng mốc đổi vận", r.html.includes("Mốc đổi đại vận của hai hệ"));
 kiem("căn cứ nằm trong details#ht-cancu", r.html.indexOf('id="ht-cancu"') < r.html.indexOf("Cách ra điểm từng cung"));
 
+const mat = HT.namTheoMat(kq, "tb", 2027);
+kiem("năm theo bốn mặt, đủ hai môn", mat.length === 4 && mat.every((x) => [-1, 0, 1].includes(x.bt) && [-1, 0, 1].includes(x.tv)));
+kiem("mặt nào trái dấu thì ghi trái nhau", mat.every((x) => (x.bt * x.tv < 0) === (x.kl === "Hai môn trái nhau")));
+kiem("HTML có độ chắc, âm dương, từng mặt", ["Độ chắc chắn của Dụng Thần", "Âm dương tứ trụ", "theo từng mặt"].every((x) => r.html.includes(x)));
+{
+  const kg = HT.tinh({ ten: "", y: 2002, m: 3, d: 15, h: 12, mi: 0, gioi: "nu", kinhDo: 108.2, khongGio: true });
+  kiem("không rõ giờ: từng mặt chỉ có Bát Tự", HT.namTheoMat(kg, "tb", 2027).every((x) => x.tv === null) && HT.doChacDT(kg.bt, "thay", HT.truongThay(kg.bt)).y.join().includes("Chưa rõ giờ sinh"));
+}
+kiem("câu chốt năm không chỏi với bảng từng mặt", [2024, 2026, 2027, 2030, 2033].every((y) => {
+  const m = HT.namTheoMat(kq, "tb", y), x = m.filter((a) => a.bt < 0).length, t = m.filter((a) => a.bt > 0).length, h = HT.trang(kq, "tb", y).html.match(/ht-ket"><b>([^<]*)\.<\/b> Năm/)[1];
+  return !(h === "Đồng nhất tốt" && x >= 2 && x > t) && !(h === "Đồng nhất cần thận trọng" && t >= 2 && t > x);
+}));
 kiem("nhãn kết luận chung", HT.ketLuanChung(1, 1) === "tot" && HT.ketLuanChung(-1, -1) === "canLuuY" && HT.ketLuanChung(0, 0) === "canLuuY" && HT.ketLuanChung(1, -1) === "lechPha" && HT.ketLuanChung(0, 1) === "lechPha");
 kiem("Hợp Tham nói rõ cách ghép là của ứng dụng", /cách ghép hai hệ/.test(r.html) && /chưa có trong bài giảng/.test(r.html));
 console.log("Đạt " + dat + ", hỏng " + hong);

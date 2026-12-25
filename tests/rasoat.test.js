@@ -3,7 +3,7 @@
 globalThis.window = globalThis;
 const goc_ = new URL("../", import.meta.url);
 async function nap(p) { (0, eval)(await Deno.readTextFile(new URL(p, goc_))); }
-for (const f of ["lich", "coso", "thansat", "trithuc", "laso", "luangiai", "hophon", "coban"]) await nap("battu/js/" + f + ".js");
+for (const f of ["lich", "coso", "thansat", "trithuc", "laso", "luangiai", "kiemchung", "hieunguoi", "hophon", "coban"]) await nap("battu/js/" + f + ".js");
 for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "luan-menh", "luan-than", "luan-tat", "luan-quan", "luan-tai", "luan-phu", "luan-cung", "luan-hoa", "luan-tonghop", "luan-van", "tong-cung"]) await nap("js/" + f + ".js");
 await nap("shared/gio.js");
 await nap("hop-tham/hoptham.js");

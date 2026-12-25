@@ -8,6 +8,35 @@
   function luuDS() { return MLStore.ds().map(function (x) { return { id: x.id, input: MLStore.sangBatTu(x) }; }); }
   function ghiDS(ds) { MLStore.ghi(ds.map(function (e) { var x = MLStore.tuBatTu(e.input); if (e.id && String(e.id).indexOf('|') < 0) x.id = e.id; return x; })); }
 
+  // Xuất / nhập: để không mất lá số khi xóa dữ liệu trình duyệt hoặc đổi máy
+  var KEY_NK = 'battu.nhatky.v1';
+  function idLa(i) { return i.ten + '|' + i.y + i.m + i.d + i.h + i.mi; }
+  function docNK() { try { return JSON.parse(localStorage.getItem(KEY_NK) || '{}') || {}; } catch (e) { return {}; } }
+  function baoDS(t) { $('ds-msg').textContent = t; $('ds-msg').hidden = !t; }
+  function xuatFile() {
+    var ds = luuDS(), nk = docNK();
+    if (!ds.length && !Object.keys(nk).length) { baoDS('Chưa có lá số hay nhật ký nào để xuất.'); return; }
+    var b = new Blob([JSON.stringify({ app: 'battu-anthu', phienBan: 1, laSo: ds.map(function (x) { return x.input; }), nhatKy: nk }, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a'), n = new Date();
+    a.href = URL.createObjectURL(b); a.download = 'battu-anthu-' + n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2) + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    baoDS('Đã xuất ' + ds.length + ' lá số. File có tên và ngày sinh, nên giữ riêng.');
+  }
+  function nhapFile(f) {
+    if (!f) return;
+    if (f.size > 2000000) { baoDS('File quá lớn, không giống file của app này.'); return; }
+    f.text().then(function (t) {
+      var x = null; try { x = BT.hn.locFile(JSON.parse(t)); } catch (e) { }
+      if (!x) { baoDS('File này không phải file xuất từ app Bát Tự An Thư.'); return; }
+      var ds = luuDS(), co = ds.map(function (d) { return idLa(d.input); }), them = 0, thua = 0;
+      x.laSo.forEach(function (i) { var id = idLa(i); if (co.indexOf(id) >= 0) return; if (ds.length >= 50) { thua++; return; } ds.push({ id: id, input: i }); co.push(id); them++; });
+      var nk = docNK(), suKien = BT.hn.gopNhatKy(nk, x.nhatKy);
+      try { ghiDS(ds); localStorage.setItem(KEY_NK, JSON.stringify(nk)); } catch (e) { baoDS('Trình duyệt không cho lưu nên chưa nhập được.'); return; }
+      veDS(); if (hienTai) BT.kc.veNhatKy(hienTai, $('nhat-ky'));
+      baoDS('Đã thêm ' + them + ' lá số và ' + suKien + ' sự kiện nhật ký. Lá đã có thì giữ nguyên.' + (thua ? ' Bỏ qua ' + thua + ' lá vì danh sách chỉ chứa 50.' : ''));
+    }, function () { baoDS('Không đọc được file.'); });
+  }
+
   function docForm() {
     var lich = document.querySelector('input[name=lich]:checked').value;
     var d = +$('f-ngay').value, m = +$('f-thang').value, y = +$('f-nam').value;
@@ -99,8 +128,8 @@
     hienTai = ls;
     MLStore.datDang(MLStore.tuBatTu(ls.input));
     var inp = ls.input, info = thongTin(ls);
-    $('ket-qua').innerHTML = '<section class="card" id="la-so"><div class="ls-head"><h2>Lá số Bát Tự</h2><div class="acts"><button class="btn ghost" id="b-luu">Lưu lá số</button><button class="btn ghost" id="b-in">In / PDF</button></div></div>' + info + '<div class="scroll-x">' + veBangTuTru(ls) + '</div></section>' + lg.tatCa(ls);
-    $('toc').innerHTML = [['la-so', 'Lá số'], ['tong-quan', 'Tổng quan'], ['nhat-chu', 'Nhật chủ'], ['ngu-hanh', 'Ngũ hành'], ['dung-than', 'Dụng thần'], ['thap-than', 'Thập thần'], ['cach-cuc', 'Cấu trúc'], ['tu-tru', 'Tương tác'], ['than-sat', 'Thần sát'], ['hon-nhan', 'Hôn nhân'], ['su-nghiep', 'Sự nghiệp'], ['suc-khoe', 'Sức khỏe'], ['dai-van', 'Đại vận'], ['luu-nien', 'Lưu niên']]
+    $('ket-qua').innerHTML = '<section class="card" id="la-so"><div class="ls-head"><h2>Lá số Bát Tự</h2><div class="acts"><button class="btn ghost" id="b-luu">Lưu lá số</button><button class="btn ghost" id="b-in">In / PDF</button><button class="btn ghost" id="b-ai">Sao chép cho AI</button></div></div>' + info + '<div class="scroll-x">' + veBangTuTru(ls) + '</div></section>' + lg.tatCa(ls);
+    $('toc').innerHTML = [['la-so', 'Lá số'], ['tong-quan', 'Tổng quan'], ['nhat-chu', 'Nhật chủ'], ['ngu-hanh', 'Ngũ hành'], ['dung-than', 'Dụng thần'], ['thap-than', 'Thập thần'], ['cach-cuc', 'Cấu trúc'], ['tu-tru', 'Tương tác'], ['than-sat', 'Thần sát'], ['hon-nhan', 'Hôn nhân'], ['su-nghiep', 'Sự nghiệp'], ['dung-nguoi', 'Hiểu và dùng người'], ['suc-khoe', 'Sức khỏe'], ['dai-van', 'Đại vận'], ['luu-nien', 'Lưu niên'], ['nhat-ky', 'Nhật ký kiểm chứng']]
       .map(function (x) { return '<a href="#' + x[0] + '">' + x[1] + '</a>'; }).join('');
     $('toc').hidden = false;
     // Đại vận đang chạy
@@ -114,11 +143,13 @@
       ds.unshift({ id: id, input: inp });
       ghiDS(ds.slice(0, 50)); veDS();
     };
+    $('b-ai').onclick = function () { BT.hn.saoChep(ls, this); };
     $('b-in').onclick = function () { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); window.print(); };
     document.querySelectorAll('.dv-cell').forEach(function (b) { b.onclick = function () { chonDaiVan(+b.dataset.dv); }; });
     $('ln-xem').onclick = function () { xemNam(+$('ln-nam').value); };
     ganBangLN();
     $('cb-view').innerHTML = BT.cb.html(ls);
+    BT.kc.veNhatKy(ls, $('nhat-ky'));
     $('cb-bar').hidden = false;
     var co = laCoBan();
     datCheDo(co);
@@ -269,10 +300,14 @@
     $('cb-nc').onclick = function () { chonCheDo(false); };
     $('cb-view').onclick = function (e) {
       if (e.target.id === 'cb-luu') { $('b-luu').click(); e.target.textContent = '✓ Đã lưu'; return; }
+      if (e.target.id === 'cb-ai') { BT.hn.saoChep(hienTai, e.target); return; }
       if (e.target.id === 'cb-in') { $('b-in').click(); return; }
       var t = e.target.closest('.cb-link'); if (!t) return;
       datCheDo(false); var d = $(t.dataset.toi); if (d) d.scrollIntoView();
     };
+    $('ds-xuat').onclick = xuatFile;
+    $('ds-nhap').onclick = function () { $('ds-file').click(); };
+    $('ds-file').onchange = function () { nhapFile(this.files[0]); this.value = ''; };
     capNhatLich(); veDS();
     var dang = MLStore.moDau();
     if (dang) { ganForm(MLStore.sangBatTu(dang)); $('form').requestSubmit(); }
