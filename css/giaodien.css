@@ -724,3 +724,29 @@ details.cd-ghi p{margin:6px 0 0}
   .nam-bang td[data-l]::before { content: attr(data-l) ": "; color: var(--chu-3); font-size: 12px; }
 }
 @media print { .nam-chon, .nam-bang-nut { display: none !important; } }
+
+/* Cách cục, nhóm ngành, xu hướng làm việc */
+.nghe-khoi h4 { margin: 14px 0 7px; font: 600 14px var(--sans); color: var(--chu); }
+#nghe-cach { scroll-margin-top: 130px; }
+.khoi.nghe-khoi ol.nghe-luoi > li { display: block; } /* thắng quy tắc rút gọn 2 dòng của .khoi */
+body:not(.co-ban) .chi-co-ban { display: none; }
+.nghe-khoi > p { max-width: 72ch; font-size: 14.5px; color: var(--chu-2); }
+.cach-hang { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px; }
+.cach-tag { max-width: 100%; border: 1px solid #d9c190; border-radius: 16px; background: #f6ead0; color: #6b4a1a; font-size: 13.5px; }
+.cach-tag.hung { border-color: #dfb3a4; background: #fbeee8; color: #8e3626; }
+.cach-tag > summary { padding: 6px 13px; cursor: pointer; list-style: none; font-weight: 600; }
+.cach-tag > summary::-webkit-details-marker { display: none; }
+.cach-tag > summary::after { content: " +"; opacity: .65; }
+.cach-tag[open] { flex-basis: 100%; }
+.cach-tag[open] > summary::after { content: " –"; }
+.cach-tag > p { max-width: 72ch; padding: 0 13px 8px; color: var(--chu-2); }
+.cach-pha { font-weight: 400; font-size: 12px; color: #8e3626; }
+.khoi ol.nghe-luoi { display: grid; gap: 10px; padding: 0; list-style: none; }
+.khoi ol.nghe-luoi li { max-width: none; padding: 11px 14px; border: 1px solid var(--ke); border-radius: 12px; background: var(--the-2); }
+.khoi ol.nghe-luoi li::before { content: none; }
+.nghe-luoi b { color: var(--chu); }
+.nghe-vi { font-size: 13px; color: var(--chu-3); }
+.nghe-thang { display: flex; max-width: 420px; margin-bottom: 8px; border: 1px solid var(--ke-dam); border-radius: 999px; overflow: hidden; }
+.nghe-thang span { flex: 1; padding: 6px 8px; text-align: center; font-size: 13px; color: var(--chu-3); }
+.nghe-thang .nghe-chon { background: #ecd9ad; color: #5d3f12; font-weight: 600; }
+@media (min-width: 900px) { .khoi ol.nghe-luoi { grid-template-columns: repeat(3, 1fr); } }

@@ -236,6 +236,7 @@
   function datTab(n, tuBanPhim) {
     // Cơ bản chỉ có phần vận hạn; giữ tab đang chọn để trở lại khi sang Nâng cao.
     if (nangCao()) tabHienTai = n; else n = 2;
+    $("nghe-cach").hidden = nangCao() && n !== 0; // Nâng cao: đi cùng tab Đọc nhanh; Cơ bản: luôn hiện
     for (var k = 0; k < 3; k++) {
       var on = k === n;
       $("tab-" + k).hidden = !on;
@@ -321,6 +322,7 @@
   }
   function veTab0() {
     var tt = G().trangThai, d = TV.luanTongHop(tt.la), b = d.bo, g = d.thienThoi;
+    $("nghe-cach").innerHTML = TV.htmlNghe(tt.la, tt.nangCao);
     var the = TV.htmlTongQuan4(tt.la, tt.van), mo = tt.nangCao && moGoc;
     $("tq-day").hidden = !mo;
     if (!tt.nangCao) { $("tq-luoi").innerHTML = the; return; }
@@ -523,7 +525,8 @@
     if (n.getAttribute("data-xong")) return;
     n.setAttribute("data-xong", "1");
     n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-chude" data-muc="chude">Chủ đề</a><a href="#sec-tomtat" data-muc="tomtat">Tóm tắt</a>' +
-      '<a href="#sec-luan" data-tab="0">Đọc nhanh</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
+      '<a href="#nghe-cach" class="chi-co-ban">Hướng nghề</a><a href="#sec-luan" data-tab="0">Đọc nhanh</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
+    n.querySelector('[data-muc="tomtat"]').hidden = !nangCao();
   }
   function sauVe(moi) {
     if (moi) { dvChon = null; bangTu = null; }
