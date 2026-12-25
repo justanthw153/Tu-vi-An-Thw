@@ -148,11 +148,12 @@ window.TV = window.TV || {};
       noi(hutNB ? dung(R["Nô Bộc"].manh[0]) : "", "Vóc dáng còn phụ thuộc di truyền, nếp sống và sức khỏe; hãy xem đây là nét để đối chiếu"),
       cc(idx("Mệnh"), iThan, idx("Phụ Mẫu")).concat("Bản mệnh " + la.banMenh.ten), []);
 
+    var mau = mauNguoi(la);
     them("tinh-cach", "Tính cách & Nội tâm",
-      noi(rieng("Mệnh", "kq", 0), rieng("Phúc Đức", "kq", 0)),
+      noi(rieng("Mệnh", "kq", 0), rieng("Phúc Đức", "kq", 0)) + (mau ? " " + mau.dac : ""),
       noi(rieng("Mệnh", "tich", 0) || dung(R["Mệnh"].manh[0]), rieng("Phúc Đức", "tich", 0) || dung(R["Phúc Đức"].manh[0])),
-      noi(rieng("Mệnh", "tieu", 0) || dung(R["Mệnh"].than[0]), rieng("Tật Ách", "tieu", 0), rieng("Mệnh", "nen", 0)),
-      cc(idx("Mệnh"), idx("Phúc Đức"), idx("Tật Ách")), lk("Mệnh"));
+      noi(rieng("Mệnh", "tieu", 0) || dung(R["Mệnh"].than[0]), rieng("Tật Ách", "tieu", 0), rieng("Mệnh", "nen", 0)) + (mau ? " " + mau.yeu : ""),
+      cc(idx("Mệnh"), idx("Phúc Đức"), idx("Tật Ách")).concat(baVong(la, idx("Mệnh")).map(function (x) { return "Ba vòng sao ở Mệnh: " + x; })).concat(mau ? ["Vòng Thái Tuế: " + mau.sao + " ở Mệnh, mẫu " + mau.ten + " (nguồn Nam Việt, chưa có trong bài giảng chính)"] : []), lk("Mệnh"));
 
     them("su-nghiep", "Sự nghiệp & Hướng phát triển",
       noi(rieng("Quan Lộc", "kq", 0)),
@@ -270,6 +271,40 @@ window.TV = window.TV || {};
     });
   }
 
+  // Mẫu người theo vòng Thái Tuế: sao vòng Thái Tuế đóng ở Mệnh cho biết Mệnh thuộc tam hợp nào
+  // (bốn tam hợp, bốn mẫu người). Lời lấy từ nguồn Nam Việt (NV-TTU-01..06), không phải bài giảng chính.
+  var VONG_TUE = ["Thái Tuế", "Thiếu Dương", "Tang Môn", "Thiếu Âm", "Quan Phù", "Tử Phù", "Tuế Phá", "Long Đức", "Bạch Hổ", "Phúc Đức", "Điếu Khách", "Trực Phù"];
+  var MAU_NGUOI = [
+    { ten: "Tuế Hổ Phù", dac: "Mẫu người đi thẳng đúng làn: chính trực, có nguyên tắc, coi trọng kỷ luật và làm tròn bổn phận.", yeu: "Khi quá giữ quy tắc thì dễ khép kín, cố chấp, khó thay đổi theo hoàn cảnh mới." },
+    { ten: "Dương Tử Phúc (Đào Không Sát)", dac: "Mẫu người tài năng, khôn ngoan, dám cạnh tranh và biết tìm đường tắt; thường thành công sớm, ham được ngưỡng mộ.", yeu: "Dễ lên nhanh rồi xuống nhanh nếu không biết dừng; đi đường lách khi gặp vận khó thì dễ vướng thị phi. Điểm yếu này lại là điểm mạnh của ba mẫu còn lại: kỷ luật, từng trải, nhẫn nhịn." },
+    { ten: "Tang Tuế Điếu", dac: "Mẫu người nặng tình, đồng cảm với người ở vị thế thấp hơn, từng trải và dám đổi; lúc bình thường làm cầm chừng, khi bị so sánh hay gặp thất bại mới bung sức.", yeu: "Dễ lan man, làm nhiều việc một lúc, tự ái, tính ăn thua; để tình cảm lẫn vào công việc thì kém chuyên nghiệp." },
+    { ten: "Âm Long Trực", dac: "Mẫu người nhẫn nhịn, kiên trì, ít nói và biết lắng nghe; ẩn mình nhưng vẫn có toan tính riêng, giỏi thu phục lòng người.", yeu: "Đi sau để học kinh nghiệm người đi trước thì ít rủi ro nhưng cũng giảm phần thành công; hay do dự, đa nghi, dễ lỡ cơ hội." }
+  ];
+  function mauNguoi(la) {
+    var i = 0, k = -1;
+    for (var a = 0; a < 12; a++) if (la.cung[a].ten === "Mệnh") i = a;
+    la.cung[i].phu.forEach(function (p) { var j = VONG_TUE.indexOf(p.ten); if (j >= 0) k = j; });
+    if (k < 0) return null;
+    // tam hợp theo thứ tự vòng: 0,4,8 Tuế Hổ Phù; 1,5,9 Dương Tử Phúc; 2,6,10 Tang Tuế Điếu; 3,7,11 Âm Long Trực
+    var m = MAU_NGUOI[k % 4];
+    return { ten: m.ten, dac: m.dac, yeu: m.yeu, sao: VONG_TUE[k] };
+  }
+  // Ba vòng sao (tam luân) ở một cung: mỗi vòng trả lời một câu hỏi khác nhau (nguồn: bài giảng B30, K3 buổi 14).
+  var VONG_LOC = ["Bác Sĩ", "Lực Sĩ", "Thanh Long", "Tiểu Hao", "Tướng Quân", "Tấu Thư", "Phi Liêm", "Hỉ Thần", "Bệnh Phù", "Đại Hao", "Phục Binh", "Quan Phủ"];
+  var Y_LOC = { "Bác Sĩ": "uyên bác, giải quyết việc người khác khó làm", "Lực Sĩ": "nỗ lực, xông xáo", "Thanh Long": "tin mừng", "Tiểu Hao": "đam mê, khả năng chuyển đổi", "Tướng Quân": "uy vũ, đứng ra tổ chức", "Tấu Thư": "được người khác yêu thích, giỏi văn thư trình bày", "Phi Liêm": "nhanh, lao đi", "Hỉ Thần": "duyên, tin vui", "Bệnh Phù": "nhìn ra vấn đề và hay lo", "Đại Hao": "đam mê lớn, dễ thành năng lực buôn bán", "Phục Binh": "biết xung quanh đang cần gì" };
+  var Y_SINH = { "Đế Vượng": "nơi tự hào nhất, đã ở đỉnh", "Suy": "cố quá sức nên mệt, hao tâm sức", "Bệnh": "hay lo, thấy nơi này chưa ổn", "Tử": "phớt lờ khía cạnh này, tìm giải pháp ở chỗ khác" };
+  function baVong(la, i) {
+    var c = la.cung[i], tue = "", loc = "";
+    c.phu.forEach(function (p) { if (VONG_TUE.indexOf(p.ten) >= 0) tue = p.ten; if (VONG_LOC.indexOf(p.ten) >= 0 && !loc) loc = p.ten; });
+    var s = c.truongSinh;
+    var ra = [];
+    if (tue) ra.push("Vòng Thái Tuế (thiên thời, cách quản trị và đối nhân xử thế): " + tue + "; bốn góc của vòng ngang giá trị, mỗi góc hợp một loại tình thế");
+    if (s) ra.push("Vòng Trường Sinh (mức năng lượng, tâm sức dành cho cung này): " + s + (Y_SINH[s] ? ", " + Y_SINH[s] : ""));
+    if (loc) ra.push("Vòng Lộc Tồn (tài lực, tài năng thiên phú, chu trình gieo rồi nhận; không chỉ là tiền): " + loc + (Y_LOC[loc] ? ", " + Y_LOC[loc] : ""));
+    return ra;
+  }
+  TV.baVong = baVong;
+  TV.mauNguoi = mauNguoi;
   TV.gomMucLap = gomMucLap;
   TV.hoSoNhanh = hoSo;
   TV.chuDe = chuDe;

@@ -90,5 +90,26 @@ kiem("bản rút gọn nhỏ hơn 200 KB", (await Deno.stat(new URL("js/luan-nhh
   kiem("ba sao cùng lời thành một mục có đủ tên", tri.length === 1 && /Văn Xương, Văn Khúc, Thiên Khôi ở Mệnh/.test(tri[0].t) && /Xương Khúc, Khôi Việt/.test(tri[0].y[0]) && /Văn Xương, Văn Khúc, Thiên Khôi là một trong/.test(tri[0].y[0]));
 }
 
+// Mẫu người theo vòng Thái Tuế: mọi lá số có Mệnh đều ra đúng một mẫu, khớp tam hợp.
+{
+  const ten = ["Tuế Hổ Phù", "Dương Tử Phúc", "Tang Tuế Điếu", "Âm Long Trực"];
+  let ok = 0, so = 0;
+  for (let y = 1950; y < 2010; y += 2) for (const h of [0, 6, 12, 18]) {
+    const l = TV.anLaSo({ duong: { y, m: 5, d: 5, h }, gioiTinh: "nam" }), m = TV.mauNguoi(l), the = TV.chuDe(l, null).find((x) => x.id === "tinh-cach");
+    so++; if (m && m.ten.startsWith(ten[["Thái Tuế","Thiếu Dương","Tang Môn","Thiếu Âm","Quan Phù","Tử Phù","Tuế Phá","Long Đức","Bạch Hổ","Phúc Đức","Điếu Khách","Trực Phù"].indexOf(m.sao) % 4]) && the.dacDiem.includes(m.dac) && !/thầy/i.test(the.dacDiem + the.luuY)) ok++;
+  }
+  kiem("mẫu người vòng Thái Tuế có ở thẻ Tính cách, đúng tam hợp (" + ok + "/" + so + ")", ok === so);
+}
+
+// Ba vòng sao: mọi lá số có đủ 3 dòng ở Mệnh, không có "undefined", không có chữ thầy.
+{
+  let ok = 0, so = 0;
+  for (let y = 1950; y < 2010; y += 3) {
+    const l = TV.anLaSo({ duong: { y, m: 3, d: 9, h: 10 }, gioiTinh: "nu" }), b = TV.baVong(l, l.cung.findIndex((c) => c.ten === "Mệnh"));
+    so++; if (b.length === 3 && !/undefined|thầy/i.test(b.join(" "))) ok++;
+  }
+  kiem("ba vòng sao ở Mệnh đủ 3 dòng (" + ok + "/" + so + ")", ok === so);
+}
+
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);
