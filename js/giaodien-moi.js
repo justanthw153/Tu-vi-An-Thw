@@ -46,6 +46,14 @@
     if (!dangNap) dangNap = napTep("js/luan-lql.js?v=4").then(function () { return napTep("js/luan-nhhx.js?v=3"); }).catch(function (e) { dangNap = null; throw e; });
     return dangNap;
   }
+  // Mức Cơ bản chỉ cần ngoại hình và sức khỏe: nạp bản rút gọn (~140 KB) thay cho hai tệp ~1,1 MB.
+  var dangNapCoBan = null;
+  function coDuLieuCoBan() { return !!TV.nhNgoaiHinh; }
+  function napCoBan() {
+    if (coDuLieuCoBan()) return Promise.resolve();
+    if (!dangNapCoBan) dangNapCoBan = napTep("js/luan-nhhx-co-ban.js?v=1").catch(function (e) { dangNapCoBan = null; throw e; });
+    return dangNapCoBan;
+  }
   function nangCao() { return G().trangThai.nangCao; }
 
   /* ---------- Kiến thức bổ sung (bài giảng Lê Quang Lăng, js/luan-lql.js) ---------- */
@@ -471,7 +479,9 @@
     veThanhLa(); veChuDe(moi); apDungPhu();
     veTab0(); veTab1(); veTab2();
     if (!$("tra-cuu-khoi").hidden) veTraCuu();
-    if (!coDuLieu()) napDuLieu().then(function () { veChuDe(); veTab0(); veTab1(); veTab2(); if (cungMo) moCung(cungMo); }).catch(function () {});
+    var sauNap = function () { veChuDe(); veTab0(); veTab1(); veTab2(); if (cungMo) moCung(cungMo); };
+    if (tt.nangCao) { if (!coDuLieu()) napDuLieu().then(sauNap).catch(function () {}); }
+    else if (!coDuLieuCoBan()) napCoBan().then(function () { veChuDe(); }).catch(function () {});
     capNhatLuuNut();
     if (moi) { tabHienTai = 0; datTab(0); dongNgan(); setTimeout(function () { $("sec-laso").scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
     else {

@@ -60,5 +60,18 @@ for (let n = 1950; n <= 2015; n += 13) for (const g of ["nam", "nu"]) {
   }
 }
 
+// Bản rút gọn cho Cơ bản phải cho đúng cùng thẻ Ngoại hình và Sức khỏe như bản đầy đủ.
+const cuaThe = (la) => { const t = TV.chuDe(la, TV.anVan(la.raw, 2026)); return JSON.stringify(["ngoai-hinh", "suc-khoe"].map((id) => t.find((x) => x.id === id))); };
+let lech = 0;
+for (let n = 1960; n <= 2010; n += 7) for (const g of ["nam", "nu"]) {
+  const la = TV.anLaSo({ duong: { y: n, m: 5, d: 9, h: 10 }, gioiTinh: g });
+  const day = cuaThe(la), nhNH = TV.nhNgoaiHinh, nhSK = TV.nhSucKhoe;
+  await nap("js/luan-nhhx-co-ban.js");
+  if (cuaThe(la) !== day) lech++;
+  TV.nhNgoaiHinh = nhNH; TV.nhSucKhoe = nhSK;
+}
+kiem("bản rút gọn cho cùng hai thẻ như bản đầy đủ", lech === 0);
+kiem("bản rút gọn nhỏ hơn 200 KB", (await Deno.stat(new URL("js/luan-nhhx-co-ban.js", goc_))).size < 200 * 1024);
+
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);
