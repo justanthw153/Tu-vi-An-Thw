@@ -111,5 +111,20 @@ kiem("bản rút gọn nhỏ hơn 200 KB", (await Deno.stat(new URL("js/luan-nhh
   kiem("ba vòng sao ở Mệnh đủ 3 dòng (" + ok + "/" + so + ")", ok === so);
 }
 
+// Cách đặc biệt: mọi lá số ra HTML hợp lệ; Cơ bản tối đa 3 cách, không có tên sao thừa; Nâng cao có nguồn.
+{
+  await nap("js/cach-dac-biet.js");
+  let ok = 0, so = 0, tam = 0;
+  for (let y = 1950; y < 2010; y += 2) for (const h of [2, 8, 14, 20]) {
+    const l = TV.anLaSo({ duong: { y, m: 1 + (y % 12), d: 9, h }, gioiTinh: "nu" }), cb = TV.htmlHoSo(l, false), nc = TV.htmlHoSo(l, true);
+    so++;
+    const soCach = (cb.match(/<li>/g) || []).length;
+    if (soCach <= 3 && !/undefined|thầy/i.test(cb + nc) && /Cách đặc biệt/.test(cb) && TV.cachDacBiet(l).every((x) => nc.includes(x.nguon.slice(0, 6)))) ok++;
+    if (TV.cachDacBiet(l).length) tam++;
+  }
+  kiem("cách đặc biệt hiển thị đúng ở Cơ bản và Nâng cao (" + ok + "/" + so + ")", ok === so);
+  kiem("có lá số có cách đặc biệt", tam > 0);
+}
+
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

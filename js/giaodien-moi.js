@@ -502,7 +502,7 @@
   function veChuDe(moi) {
     var tt = G().trangThai;
     var mo = moi ? [] : Array.prototype.map.call(document.querySelectorAll(".cd-the[open]"), function (e) { return e.getAttribute("data-cd"); });
-    $("ho-so").innerHTML = TV.htmlHoSo(tt.la);
+    $("ho-so").innerHTML = TV.htmlHoSo(tt.la, tt.nangCao);
     $("cd-luoi").innerHTML = TV.htmlChuDe(tt.la, tt.van, tt.nangCao, mo);
     veTrangPhanHoi();
   }

@@ -683,3 +683,5 @@ details.cd-ghi p{margin:6px 0 0}
   body.in-gon .cd-the p,body.in-gon .cd-the li{font-size:11px;line-height:1.35;margin:2px 0}
   body.in-gon .cd-the h5{font-size:10px;margin:4px 0 1px}
 }
+.ho-so-cach{grid-column:1/-1;border-top:1px solid var(--line,#ddd);padding-top:8px}
+.ho-so-cach ul{margin:4px 0 0;padding-left:1.1rem;list-style:disc}.ho-so-cach li{font-size:14px;line-height:1.55;margin:3px 0}

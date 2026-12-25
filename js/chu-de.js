@@ -248,8 +248,17 @@ window.TV = window.TV || {};
         '<details class="cd-cc"' + (nangCao ? " open" : "") + "><summary>Xem căn cứ sao</summary>" + t.canCu.map(function (s) { return '<span class="cd-nhan">' + esc(s) + "</span>"; }).join("") + "</details></div></details>";
     }).join("");
   }
-  function htmlHoSo(la) {
-    return hoSo(la).map(function (x) { return "<div><h5>" + x[0] + "</h5><p>" + esc(x[1]) + "</p></div>"; }).join("");
+  // Cách đặc biệt: Cơ bản chỉ nêu tối đa 3 cách nổi bật; Nâng cao nêu đủ kèm nguồn và căn cứ.
+  function htmlCach(la, nangCao) {
+    if (!TV.cachDacBiet) return "";
+    var ds = TV.cachDacBiet(la), dung = nangCao ? ds : ds.filter(function (x) { return x.muc <= 3; }).slice(0, 3);
+    if (!dung.length) return '<div class="ho-so-cach"><h5>Cách đặc biệt</h5><p>Chưa thấy cách nào có tên nổi bật trên lá số này; điều đó không có nghĩa là kém, chỉ là lá số đi theo cách thường.</p></div>';
+    return '<div class="ho-so-cach"><h5>Cách đặc biệt' + (nangCao || ds.length <= dung.length ? "" : " (nổi bật, còn " + (ds.length - dung.length) + " cách ở Nâng cao)") + "</h5><ul>" + dung.map(function (x) {
+      return "<li><b>" + esc(x.ten) + "</b>: " + esc(x.y.join(" ")) + (nangCao ? ' <span class="cd-nhan">' + esc(x.nguon) + (x.canCu ? "; " + esc(x.canCu) : "") + "</span>" : "") + "</li>";
+    }).join("") + "</ul></div>";
+  }
+  function htmlHoSo(la, nangCao) {
+    return hoSo(la).map(function (x) { return "<div><h5>" + x[0] + "</h5><p>" + esc(x[1]) + "</p></div>"; }).join("") + htmlCach(la, nangCao);
   }
 
   TV.docCung = docCung;
