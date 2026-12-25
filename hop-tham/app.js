@@ -7,6 +7,23 @@
     $("ht-form").addEventListener("submit", function (e) { e.preventDefault(); });
     return;
   }
+  // Một tệp tải hỏng (mạng chập chờn, hoặc trình duyệt còn giữ bản cũ) thì nói rõ tệp nào và cho tải lại.
+  var CAN = [["battu/js/coso.js", "BT.cs"], ["battu/js/trithuc.js", "BT.tt"], ["battu/js/laso.js", "BT.ls"], ["battu/js/luangiai.js", "BT.lg"], ["battu/js/kiemchung.js", "BT.kc"],
+    ["battu/js/hieunguoi.js", "BT.hn"], ["battu/js/coban.js", "BT.cb"], ["js/ansao.js", "TV.anLaSo"], ["js/luan-van.js", "TV.luanVan"], ["js/tong-cung.js", "TV.tongCung"], ["shared/gio.js", "MLGio"]];
+  function thieuTep() {
+    return CAN.filter(function (x) { return !x[1].split(".").reduce(function (o, k) { return o && o[k]; }, window); }).map(function (x) { return x[0]; });
+  }
+  function baoThieu(ds) {
+    var loi = $("ht-loi");
+    loi.textContent = "Trang chưa tải đủ mã (" + ds.join(", ") + "). ";
+    var nut = document.createElement("button");
+    nut.type = "button"; nut.textContent = "Tải lại bản mới";
+    nut.onclick = function () {
+      var tep = Array.prototype.map.call(document.scripts, function (x) { return x.src; }).filter(Boolean).concat(location.href);
+      Promise.all(tep.map(function (u) { return fetch(u, { cache: "reload" }).catch(function () {}); })).then(function () { location.reload(); });
+    };
+    loi.appendChild(nut);
+  }
   var KHONG_LUU = "Trình duyệt không cho lưu: lá số và cách chọn Dụng Thần sẽ không được nhớ.";
   function doc() {
     var kg = $("f-kg").checked;
@@ -63,6 +80,7 @@
   $("ht-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var i = doc(), loi = hopLe(i); $("ht-loi").textContent = loi; if (loi) return;
+    var thieu = thieuTep(); if (thieu.length) { baoThieu(thieu); return; }
     try { i.tp = $("f-tp").value; luu(i); cur = { kq: HT.tinh(i), nam: new Date().getFullYear() }; ve(cur.nam); $("b4") && $("b4").scrollIntoView({ behavior: "smooth" }); }
     catch (err) { $("ht-loi").textContent = "Không lập được lá số: " + err.message; }
   });
