@@ -753,8 +753,7 @@ body:not(.co-ban) .chi-co-ban { display: none; }
 
 /* Lời mở đầu, hỏi nhanh */
 .gioi-thieu { margin: 8px auto 26px; max-width: 820px; padding: 8px 8px 0; text-align: center; }
-.gioi-thieu .gt-ten { font: 600 12px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--vang); }
-.gt-trich { margin: 14px 0 0; }
+.gt-trich { margin: 0; }
 .gt-trich blockquote { margin: 0; font: 700 clamp(27px, 4.2vw, 42px)/1.25 var(--serif); color: var(--chu); text-wrap: balance; }
 .gt-trich figcaption { margin-top: 8px; font: italic 500 17px/1.4 var(--serif); color: var(--chu-3); }
 .gt-trich figcaption::before { content: "— "; }

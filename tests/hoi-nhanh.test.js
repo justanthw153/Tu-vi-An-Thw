@@ -10,7 +10,7 @@ const kiem = (ten, ok) => { if (ok) dat++; else { hong++; console.log("HỎNG:",
 const dau = (s) => html.indexOf(s);
 kiem("bàn sao đứng trước khối chủ đề", dau('id="sec-laso"') > 0 && dau('id="sec-laso"') < dau('id="sec-chude"'));
 kiem("miễn trừ chỉ một lần", html.split("không phải sự thật đã định").length === 2);
-kiem("có lời mở đầu", html.includes("Biết mình để đi xa hơn"));
+kiem("có lời mở đầu", html.includes("Mệnh do ngã lập"));
 kiem("lý thuyết năm lớp nằm trong Tra cứu, đóng sẵn", dau("Cách xem một cung") > dau('id="tra-cuu-khoi"') && !/<details[^>]*nam-lop[^>]*open/.test(html));
 kiem("hết tên cũ", !/Hồ sơ nhanh 30 giây|Tóm tắt nhanh|Đọc nhanh/.test(html));
 
