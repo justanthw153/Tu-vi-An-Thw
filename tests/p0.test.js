@@ -111,5 +111,11 @@ for (let y = 1950; y < 2010; y += 7) for (let m = 1; m <= 12; m++) for (const gi
 kiem("không cung nào trống trên " + soLa2 + " lá (" + thieu + " cung thiếu)", thieu === 0);
 kiem("không có lời phán cứng, hù dọa", !/yểu|khắc chồng|khắc vợ|phá sản|nghèo|mất nhà|chết|ly hôn|undefined/i.test(cau));
 
+// Thấu can, thông gốc (bài 003).
+{
+  const tc = BT.ls.thauCan(BT.ls.lapLaSo(mauBT));
+  kiem("thấu can: đủ bốn can và bốn chi", tc.can.length === 4 && tc.chi.length === 4);
+  kiem("thấu can: gốc và can cùng hành với chi", tc.can.every((x) => x.goc.every((g) => BT.cs.TANG_CAN[g.chi].some((t) => BT.cs.CAN_HANH[t[0]] === BT.cs.CAN_HANH[x.can]))) && tc.chi.every((x) => x.can.every((c) => BT.cs.CAN_HANH[c] === BT.cs.CHI_HANH[x.chi])));
+}
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

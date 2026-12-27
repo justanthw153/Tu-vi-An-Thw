@@ -3,6 +3,28 @@
   var cs = BT.cs, L = BT.lich, mod = cs.mod;
   var TEN_TIET = ['Lập Xuân', 'Kinh Trập', 'Thanh Minh', 'Lập Hạ', 'Mang Chủng', 'Tiểu Thử', 'Lập Thu', 'Bạch Lộ', 'Hàn Lộ', 'Lập Đông', 'Đại Tuyết', 'Tiểu Hàn'];
 
+  // Thấu can, thông gốc (bài 003). Địa chi thấu can: trên trời có can cùng hành với chi.
+  // Can thông gốc: có can cùng hành tàng trong một chi; ở bản khí là gốc mạnh, trung khí hay tạp khí là gốc yếu.
+  // Chỉ đánh dấu chi đang bị lục xung; hợp hóa và hình làm mất gốc thì chưa xét.
+  function thauCan(ls) {
+    var tru = ls.tru.filter(Boolean);
+    var xung = function (t) { return tru.some(function (u) { return u !== t && mod(u.chi - t.chi, 12) === 6; }); };
+    return {
+      chi: tru.map(function (t) {
+        return { viTri: t.viTri, chi: t.chi, xung: xung(t), can: tru.filter(function (u) { return cs.CAN_HANH[u.can] === cs.CHI_HANH[t.chi]; }).map(function (u) { return u.can; }) };
+      }),
+      can: tru.map(function (t) {
+        var goc = [];
+        tru.forEach(function (u) {
+          var k = -1;
+          u.tangCan.some(function (tc, i) { if (cs.CAN_HANH[tc.can] === cs.CAN_HANH[t.can]) { k = i; return true; } return false; });
+          if (k >= 0) goc.push({ viTri: u.viTri, chi: u.chi, manh: k === 0, xung: xung(u) });
+        });
+        return { viTri: t.viTri, can: t.can, goc: goc };
+      })
+    };
+  }
+
   function taoTru(s, b, d, viTri) {
     var gz = cs.ganzhiIndex(s, b);
     var tru = { can: s, chi: b, gz: gz, viTri: viTri, napAm: cs.napAm(gz) };
@@ -404,7 +426,7 @@
 
   BT.ls = {
     phep: 'tb',
-    lapLaSo: lapLaSo, taoTru: taoTru, diemHanh: diemHanh, tuongTacVoiLaSo: tuongTacVoiLaSo,
+    lapLaSo: lapLaSo, taoTru: taoTru, thauCan: thauCan, diemHanh: diemHanh, tuongTacVoiLaSo: tuongTacVoiLaSo,
     tinhVuongSuy: tinhVuongSuy, tinhDungThan: tinhDungThan, truNam: truNam, daiVanTaiNam: daiVanTaiNam, TEN_TIET: TEN_TIET
   };
 })();

@@ -609,7 +609,7 @@
     var ds = docDs(), lay = function (v) { return v === "hien" ? { la: G().trangThai.la, ten: "Lá số đang xem" } : { la: laTuLuu(ds[+v]), ten: ds[+v] && ds[+v].ten || "Người " + (+v + 1) }; };
     try {
       var A = lay($("ss-a").value), B = lay($("ss-b").value);
-      $("ss-kq").innerHTML = TV.soHai(A.la, B.la, A.ten, B.ten).map(function (g) { return "<h6>" + esc(g.nhan) + "</h6><ul>" + g.y.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }).join("");
+      $("ss-kq").innerHTML = TV.soHai(A.la, B.la, A.ten, B.ten).concat(TV.boSung.hai(A.la, B.la, A.ten || "Người thứ nhất", B.ten || "Người thứ hai")).map(function (g) { return "<h6>" + esc(g.nhan) + "</h6><ul>" + g.y.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }).join("");
     } catch (x) { $("ss-kq").textContent = "Chưa so sánh được: hãy chọn hai lá số hợp lệ."; }
   });
   document.addEventListener("toggle", function (e) { if (e.target && e.target.id === "so-sanh" && e.target.open) veSoSanh(); }, true);

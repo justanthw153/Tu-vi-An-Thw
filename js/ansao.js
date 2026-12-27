@@ -131,6 +131,9 @@ window.TV = TV;
     if (input.gioiTinh !== "nam" && input.gioiTinh !== "nu") throw new Error("Thiếu giới tính");
 
     var nam = canChiNam(am.y);
+    // Ngày dương của lá số, để lấy can chi ngày sinh.
+    var duong = input.duong || window.BT.lich.lunar2Solar(am.d, am.m, am.y, am.nhuan, 7);
+    var jd = duong ? window.BT.lich.jdFromDate(duong.d, duong.m, duong.y) : null;
     var thang = thangAn(am.m, am.nhuan, am.d, input.thangNhuan);
     var menh = anMenh(thang, gio), than = anThan(thang, gio);
     var canMenh = canCung(nam.can, menh);
@@ -190,6 +193,7 @@ window.TV = TV;
       raw: {
         can: nam.can, chi: nam.chi, namAm: am.y, thang: thang, gio: gio, menh: menh,
         soCuc: cuc.so, nam: input.gioiTinh === "nam",
+        chiNgay: jd === null ? undefined : mod(jd + 1, 12), canNgay: jd === null ? undefined : mod(jd + 9, 10),
         viTriGoc: Object.assign({}, viTri, pt.sao)
       }
     };

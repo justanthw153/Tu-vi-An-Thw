@@ -463,6 +463,7 @@
 
   function veLuanTai() {
     var d = TV.luanTai(trangThai.la);
+    if (trangThai.nangCao) d.ghi = d.ghi.concat(TV.boSung.tai(trangThai.la));
     var moTa = d.vcd ? "vô chính diệu" : d.sao.map(function (s) { return s.ten + " " + (TEN_SANG[s.doSang] || s.doSang); }).join(" · ");
     var h = '<div class="lm-the"><h2 id="t-ltai"><span class="so">VIII</span> Cung Tài Bạch của bạn</h2>';
     if (d.ghiDau.length) h += '<div class="lm-ghi">' + d.ghiDau.map(cau).join("") + "</div>";
@@ -493,6 +494,7 @@
   function veCacCung() {
     Object.keys(TV.LUAN_CUNG_DATA).forEach(function (tenCung) {
       var d = TV.luanCung(tenCung, trangThai.la);
+      if (tenCung === "Tử Tức" && trangThai.nangCao) d.nangCao = d.nangCao.concat(TV.boSung.tuTuc(trangThai.la));
       var moTa = d.vcd ? "vô chính diệu" : d.sao.map(function (s) { return s.ten + " " + (TEN_SANG[s.doSang] || s.doSang); }).join(" · ");
       var h = '<div class="lm-the"><h2 id="t-l' + d.id + '"><span class="so">' + d.so + "</span> Cung " + esc(tenCung) + " của bạn</h2>";
       if (d.ghiDau.length) h += '<div class="lm-ghi">' + d.ghiDau.map(cau).join("") + "</div>";
@@ -588,6 +590,8 @@
       if (v.saoLuu) h += muc("SAO LƯU CỦA NĂM", ds(v.saoLuu));
       if (v.namTrung) h += muc("NĂM ĐỂ LẠI DẤU ẤN", cau(v.namTrung));
       if (v.nangCao.length) h += muc("DẤU HIỆU TRONG VẬN", ds(v.nangCao));
+      var theoNam = TV.boSung.van(l, v.nam);
+      if (theoNam.length) h += muc("XUNG TUỔI VÀ GIỮ SỨC", ds(theoNam));
     }
     h += '<p class="lm-luu">Đây là gợi ý để chuẩn bị, không phải lời phán. Khi có dấu hiệu bất thường về sức khỏe, hãy hỏi bác sĩ. Quyết định tài chính nên dựa trên thông tin thực tế.</p>';
     o.innerHTML = h + "</article></div>";
@@ -679,6 +683,8 @@
       kq.sao.forEach(function (s) { html += than(s, tieuSao(s)); });
     }
     if (kq.vcd) html += than(kq.vcd, "<h3>Mệnh vô chính diệu</h3>", muc("NÊN ĐỌC THÊM", ds(kq.vcd.doc)));
+    var them = trangThai.nangCao ? TV.boSung.menh(trangThai.la) : [];
+    if (them.length) html += muc("NẾP NGHĨ NGẦM VÀ TOÀN BÀN", ds(them));
     $("luan-menh").innerHTML = html + "</div>";
     $("luan-menh").hidden = false;
     // Giữ trạng thái mở khi đổi năm xem hoặc đổi Cơ bản, Nâng cao.

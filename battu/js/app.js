@@ -86,7 +86,22 @@
     h += row('Tự tọa', function (t) { return '<small>' + cs.TRUONG_SINH[t.tuToa] + '</small>'; });
     h += row('Thần sát', function (t) { return t.thanSat.map(function (s) { return '<span class="ts ' + (BT.tt.saoTot.indexOf(s.ten) >= 0 ? 'tot' : 'xau') + '">' + s.ten + '</span>'; }).join(''); }, 'ts-row');
     h += '</tbody></table>';
-    return h;
+    return h + veThauCan(ls);
+  }
+
+  function veThauCan(ls) {
+    var k = BT.ls.thauCan(ls), ten = ['Năm', 'Tháng', 'Ngày', 'Giờ'];
+    var tru = function (v) { return typeof v === 'number' ? ten[v] : v; };
+    var can = k.can.map(function (x) {
+      return '<li><b>' + cs.CAN[x.can] + '</b> (can ' + tru(x.viTri).toLowerCase() + '): ' + (x.goc.length ? 'có gốc ở ' + x.goc.map(function (g) {
+        return cs.CHI[g.chi] + ' (' + (g.manh ? 'gốc mạnh' : 'gốc yếu') + (g.xung ? ', chi đang bị xung' : '') + ')';
+      }).join(', ') : 'không có gốc') + '.</li>';
+    }).join('');
+    var chi = k.chi.filter(function (x) { return x.can.length; }).map(function (x) {
+      return '<li><b>' + cs.CHI[x.chi] + '</b> thấu can ' + x.can.map(function (c) { return cs.CAN[c]; }).filter(function (c, i, a) { return a.indexOf(c) === i; }).join(', ') + (x.xung ? ' (chi đang bị xung, lực giảm)' : '') + '.</li>';
+    }).join('');
+    return '<details class="thau-can"><summary>Thấu can, thông gốc</summary><p>Can là ngọn, chi là gốc: can có gốc thì đứng vững, chi thấu can thì sức lộ ra ngoài.</p><ul>' + can + '</ul>' +
+      (chi ? '<ul>' + chi + '</ul>' : '<p>Không chi nào thấu can.</p>') + '<p><small>Mới xét lục xung; hợp hóa, hình cũng có thể làm mất gốc.</small></p></details>';
   }
 
   function thongTin(ls) {
