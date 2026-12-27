@@ -1,6 +1,6 @@
 // Hợp bàn hai lá số (js/hop-ban). Chạy: deno run -A tests/hop-ban.test.js
 globalThis.window = globalThis;
-for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "../shared/gio", "hop-ban/quan-he", "hop-ban/tinh", "hop-ban/canh-bao-gio", "hop-ban/tom-tat", "hop-ban/hoi-dap", "../battu/js/coso", "../battu/js/thansat", "../battu/js/laso", "hop-ban/bat-tu"]) (0, eval)(await Deno.readTextFile(new URL("../js/" + f + ".js", import.meta.url)));
+for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "../shared/gio", "hop-ban/quan-he", "hop-ban/tinh", "hop-ban/canh-bao-gio", "hop-ban/tom-tat", "hop-ban/hoi-dap", "../battu/js/coso", "../battu/js/thansat", "../battu/js/laso", "hop-ban/bat-tu"]) (0, eval)(await Deno.readTextFile(new URL("../js/" + f + ".js", import.meta.url)));
 let dat = 0, hong = 0;
 const kt = (ten, ok) => { if (ok) dat++; else { hong++; console.log("HỎNG:", ten); } };
 const HB = TV.hopBan;
@@ -113,6 +113,18 @@ for (let i = 0; i < 280; i++) {
   if (h.length !== soCau || h.some((t) => !t.y.length) || /undefined|thầy|chết|ly hôn|ly dị|giàu|nghèo|Hóa |phi |cung [A-ZĐ]/.test(chu)) te = n.id + " #" + i + " " + chu;
 }
 kt("hỏi đáp đủ câu, lời thường " + te.slice(0, 300), !te);
+
+// Câu "khi nào": ba năm liền, lời thường, không phải năm nào cũng giống nhau.
+const dem = {};
+let te2 = "";
+for (let i = 0; i < 140; i++) {
+  const x = lap(1955 + (i % 50), 1 + (i % 12), 1 + (i % 27), (i * 5) % 24), y = lap(1970 + ((i * 7) % 35), 1 + ((i * 5) % 12), 1 + ((i * 3) % 27), (i * 7) % 24);
+  const n = HB.NHOM[i % 7], kq = HB.tinh(x, y, n.id, "An", "Bình"), t = HB.hoiDap(kq, x, y, "An", "Bình", n.id, "", 2026).find((c) => c.id === "HB-HD-KHI");
+  if (!t || t.y.length !== 4 || !t.y[1].startsWith("Năm 2026 âm lịch") || /undefined|sẽ|chết|giàu|nghèo|sức khỏe/.test(t.y.join())) te2 = "#" + i + " " + JSON.stringify(t);
+  else t.y.slice(1).forEach((s) => { const k = s.split(": ")[1].split(".")[0]; dem[k] = (dem[k] || 0) + 1; });
+}
+console.log("Phân bố:", JSON.stringify(dem));
+kt("câu khi nào đủ ba năm " + te2.slice(0, 300), !te2);
 
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

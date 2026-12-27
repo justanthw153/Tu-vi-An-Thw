@@ -39,7 +39,36 @@
     return y;
   }
 
-  function hoiDap(kq, laA, laB, tenA, tenB, idNhom, vai) {
+  // Khi nào nên bàn chuyện lớn: chỉ xét Lộc và Kỵ lưu niên ở cung Mệnh và các cung đối chiếu chính của nhóm.
+  // Cả hai tính cung sao rơi vào và cung đối diện (chiếu, xung), để không nghiêng về bên nào. Điểm mỗi năm = số chỗ được đỡ trừ số chỗ vướng, chỉ dùng để so ba năm với nhau.
+  function theoNam(nhom, laA, laB, tenA, tenB, namAm) {
+    var xet = ["Mệnh"];
+    nhom.cheo.forEach(function (p) { p.forEach(function (c) { if (xet.indexOf(c) < 0) xet.push(c); }); });
+    var cham = function (la, y) {
+      var v = TV.anVan(la.raw, y), do_ = [], vuong = [];
+      var loc = v.sao["L.Hóa Lộc"], ky = v.sao["L.Hóa Kỵ"];
+      if (loc !== undefined) [la.cung[loc].ten, la.cung[(loc + 6) % 12].ten].forEach(function (c) { if (xet.indexOf(c) >= 0) do_.push(c); });
+      if (ky !== undefined) [la.cung[ky].ten, la.cung[(ky + 6) % 12].ten].forEach(function (c) { if (xet.indexOf(c) >= 0) vuong.push(c); });
+      return { do_: do_, vuong: vuong };
+    };
+    var nam = [0, 1, 2].map(function (k) {
+      var y = namAm + k, x = cham(laA, y), z = cham(laB, y);
+      var mang = function (ten, ds) { return ds.length ? ten + " (" + ds.map(function (c) { return HB.LINH_VUC[c]; }).join("; ") + ")" : ""; };
+      var ke = function (truong) { return [mang(tenA, x[truong]), mang(tenB, z[truong])].filter(Boolean).join(", "); };
+      // Mỗi người tối đa một điểm được đỡ, một điểm vướng: Kỵ chạm hai cung không bị đếm đôi.
+      var mot = function (ds) { return ds.length ? 1 : 0; };
+      var diem = mot(x.do_) + mot(z.do_) - mot(x.vuong) - mot(z.vuong), coGi = x.do_.length + z.do_.length + x.vuong.length + z.vuong.length;
+      var cau = diem > 0 ? "thuận để bàn và chốt." : diem < 0 ? "nên bàn kỹ, chưa vội chốt." : coGi ? "được mất ngang nhau, chốt từng phần và ghi lại." : "không có tín hiệu riêng, quyết theo thực tế.";
+      var d = ke("do_"), v = ke("vuong");
+      return { y: y, diem: diem, chu: "Năm " + y + " âm lịch: " + cau + (d ? " Được đỡ: " + d + "." : "") + (v ? " Dễ vướng: " + v + "." : "") };
+    });
+    var cao = Math.max.apply(null, nam.map(function (n) { return n.diem; })), tot = nam.filter(function (n) { return n.diem === cao; });
+    // Năm đứng đầu mà điểm chưa dương thì chỉ là "ít vướng hơn", không gọi là thuận.
+    var dau = tot.length === 1 ? "Trong ba năm này, năm " + tot[0].y + (cao > 0 ? " thuận hơn cả." : " ít vướng hơn cả.") : "Ba năm này không có năm nào hơn hẳn.";
+    return [dau].concat(nam.map(function (n) { return n.chu; }));
+  }
+
+  function hoiDap(kq, laA, laB, tenA, tenB, idNhom, vai, namAm) {
     var tt = HB.tomTat(kq, tenA, tenB), na = netCua(laA), nb = netCua(laB);
     var ra = [], them = function (id, hoi, y) { ra.push({ id: "HB-HD-" + id, tieuDe: hoi, y: y, goiY: [], canLuuY: false }); };
 
@@ -63,6 +92,7 @@
       tuAi ? "Người mở lời nhắc lại ý của người kia trước, rồi mới nói ý mình." : "Mỗi người nói một điều mình cần, không kể lại lỗi cũ.",
       "Chốt một việc sẽ làm khác đi, và ngày xem lại."
     ]);
+    if (namAm && TV.anVan) them("KHI", "Khi nào nên bàn chuyện lớn?", theoNam(kq.nhom, laA, laB, tenA, tenB, namAm));
     them("LAM", "Ba việc nên làm từ hôm nay", tt.viec);
     return ra;
   }
