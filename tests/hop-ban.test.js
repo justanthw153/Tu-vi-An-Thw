@@ -1,6 +1,6 @@
 // Hợp bàn hai lá số (js/hop-ban). Chạy: deno run -A tests/hop-ban.test.js
 globalThis.window = globalThis;
-for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "../shared/gio", "hop-ban/quan-he", "hop-ban/tinh", "hop-ban/canh-bao-gio", "hop-ban/tom-tat", "../battu/js/coso", "../battu/js/thansat", "../battu/js/laso", "hop-ban/bat-tu"]) (0, eval)(await Deno.readTextFile(new URL("../js/" + f + ".js", import.meta.url)));
+for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "../shared/gio", "hop-ban/quan-he", "hop-ban/tinh", "hop-ban/canh-bao-gio", "hop-ban/tom-tat", "hop-ban/hoi-dap", "../battu/js/coso", "../battu/js/thansat", "../battu/js/laso", "hop-ban/bat-tu"]) (0, eval)(await Deno.readTextFile(new URL("../js/" + f + ".js", import.meta.url)));
 let dat = 0, hong = 0;
 const kt = (ten, ok) => { if (ok) dat++; else { hong++; console.log("HỎNG:", ten); } };
 const HB = TV.hopBan;
@@ -103,6 +103,16 @@ const dc = bt.the[4].y.join(" "), ts = bt.the[5].y;
 kt("ghép đủ tam hợp Mộc và tam hội Hỏa", dc.includes("tam hợp Mộc") && dc.includes("tam hội Hỏa"));
 kt("Ngọ là Lộc Thần của Kỷ, Thân là Quý Nhân của Kỷ", /Ngọ \(trụ Năm\)[^;]*Lộc Thần/.test(ts[0]) && /Thân \(trụ Giờ\)[^;.]*Quý Nhân/.test(ts[0]));
 kt("Tỵ là Quý Nhân, Hợi là Lộc Thần của Nhâm", /Hợi \(trụ Ngày\)[^;]*Lộc Thần/.test(ts[1]) && /Tỵ \(trụ Giờ\)[^;.]*Quý Nhân/.test(ts[1]));
+
+// Phần hỏi đáp đời thường: đủ câu theo nhóm, không thuật ngữ, không lời cấm.
+let te = "";
+for (let i = 0; i < 280; i++) {
+  const x = lap(1950 + (i % 60), 1 + (i % 12), 1 + (i % 27), (i * 5) % 24), y = lap(1965 + ((i * 7) % 45), 1 + ((i * 5) % 12), 1 + ((i * 3) % 27), (i * 7) % 24);
+  const n = HB.NHOM[i % 7], v = n.vai && i % 2 ? "tren" : "", kq = HB.tinh(x, y, n.id, "An", "Bình", v), h = HB.hoiDap(kq, x, y, "An", "Bình", n.id, v), chu = JSON.stringify(h);
+  const soCau = 6 + (/congso|hocthuat|giadinh/.test(n.id) ? 1 : 0) + (/congso|hocthuat/.test(n.id) ? 0 : 1);
+  if (h.length !== soCau || h.some((t) => !t.y.length) || /undefined|thầy|chết|ly hôn|ly dị|giàu|nghèo|Hóa |phi |cung [A-ZĐ]/.test(chu)) te = n.id + " #" + i + " " + chu;
+}
+kt("hỏi đáp đủ câu, lời thường " + te.slice(0, 300), !te);
 
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

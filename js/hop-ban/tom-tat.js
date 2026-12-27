@@ -26,11 +26,14 @@
       if (t.canLuuY && !vuong.length) { them(vuong, t.cung[0], "Chuyện " + HB.LINH_VUC[t.cung[0]] + " là chỗ hai người dễ va."); cungVuong.push(t.cung[0]); }
     });
     var viec = [];
-    cungVuong.slice(0, 2).map(function (c) { return HB.GOI_Y[c]; }).concat(kq.nhom.viec).forEach(function (v) {
+    // Quan hệ công việc, học hành không gợi ý chuyện sức khỏe.
+    var viecLam = /^(congso|hocthuat|kinhdoanh)$/.test(kq.nhom.id);
+    cungVuong.filter(function (c) { return !(viecLam && c === "Tật Ách"); }).slice(0, 2).map(function (c) { return HB.GOI_Y[c]; }).concat(kq.nhom.viec).forEach(function (v) {
       if (viec.length < 3 && viec.indexOf(v) < 0) viec.push(v);
     });
     var cau = function (ds, trong) { return ds.length ? ds.map(function (x) { return x.cau; }) : [trong]; };
     return {
+      cungManh: manh.map(function (x) { return x.khoa; }), cungVuong: vuong.map(function (x) { return x.khoa; }),
       manh: cau(manh, "Chưa thấy điểm tựa nổi bật; phối hợp tốt nhờ thỏa thuận rõ ngay từ đầu."),
       vuong: cau(vuong, "Chưa thấy chỗ vướng nổi bật; vẫn nên nói rõ mong đợi với nhau."),
       viec: viec

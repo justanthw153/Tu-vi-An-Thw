@@ -858,3 +858,7 @@ table.hb-phi .hb-xau { background: #f9e3df; }
   .hb-phieu #ss-ai { order: 2; grid-column: 1 / -1; }
   .hb-phieu #ss-nut { grid-column: 1 / -1; justify-self: start; }
 }
+.hb-hoi .hb-the h5 { font-size: 15px; }
+.hb-hoi .hb-the:first-child { background: #fbf4e6; border-color: #B4833E; }
+.hb-can-cu { margin-top: 12px; border-top: 1px dashed var(--ke-dam); padding-top: 8px; }
+.hb-can-cu > summary { font-weight: 600; cursor: pointer; }

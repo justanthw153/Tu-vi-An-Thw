@@ -5,7 +5,7 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function ul(a) { return "<ul>" + a.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }
-  function nhan(n) { return '<span class="hb-nhan">' + NHAN[n] + "</span>"; }
+  function nhan(n) { return n ? '<span class="hb-nhan">' + NHAN[n] + "</span>" : ""; }
   function doc(k, mac) { try { return JSON.parse(localStorage.getItem(k)) || mac; } catch (e) { return mac; } }
 
   function songSinh(x, y) {
@@ -30,12 +30,6 @@
       ds.map(function (t) { return "<tr><th>" + esc(t.nguonTen) + "</th>" + t.o.map(o).join("") + "</tr>"; }).join("") + "</table></div>" +
       "<p><small>Ô trong bảng là cung của " + esc(den) + " nhận sao. Xanh: điểm thuận. Đỏ: Kỵ vào chỗ cần để ý.</small></p>" +
       '<details><summary>Diễn giải và cách gỡ</summary>' + ds.map(function (t) { return the(t, khoaCap); }).join("") + "</details></article>";
-  }
-
-  function khoiTom(tt) {
-    var muc = function (ten, ds) { return "<h6>" + ten + "</h6>" + ul(ds); };
-    return '<article class="hb-the hb-tom"><h5>Tóm tắt nhanh cho người thường ' + nhan("ungdung") + "</h5>" +
-      muc("Điểm mạnh khi phối hợp", tt.manh) + muc("Điểm dễ vướng", tt.vuong) + muc("Ba việc nên làm ngay", tt.viec) + "</article>";
   }
 
   // Hai Tứ Trụ đặt cạnh nhau; lỗi ở phần này không được làm mất phần Tử Vi.
@@ -74,13 +68,16 @@
     if (songSinh(A.hs, B.hs)) bao.push("Hai lá số trùng ngày và giờ sinh: cổ pháp không có cách tách thống nhất cho song sinh cùng giới; khác giới chỉ khác chiều đại vận.");
     var goc = TV.soHai(A.la, B.la, A.ten, B.ten).concat(TV.boSung.hai(A.la, B.la, A.ten, B.ten));
     var gap = function (ten, noiDung) { return '<details class="hb-sau"><summary>' + ten + "</summary>" + noiDung + "</details>"; };
-    o.innerHTML = '<div class="hb-bao-cao"><h4>' + esc(A.ten) + " và " + esc(B.ten) + " · " + esc(kq.nhom.ten) + "</h4><p><i>" + esc(kq.nhom.hoi) + "</i></p>" +
-      (bao.length ? '<div class="hb-canh"><b>⚠ Dữ liệu giờ sinh cần để ý</b>' + ul(bao) + "</div>" : "") + khoiTom(HB.tomTat(kq, ten[0], ten[1])) +
-      "<p><small>Cung nên đọc cho nhóm này: " + esc(kq.nhom.xet.join(", ")) + ". Đây là gợi ý để hiểu nhau, không phải điều đã định.</small></p>" +
+    var hd = HB.hoiDap(kq, A.la, B.la, A.ten, B.ten, loai, vai).map(function (t) { return the(t, k); }).join("");
+    o.innerHTML = '<div class="hb-bao-cao"><h4>' + esc(ten[0]) + " và " + esc(ten[1]) + " · " + esc(kq.nhom.ten) + "</h4>" +
+      (bao.length ? '<div class="hb-canh"><b>⚠ Dữ liệu giờ sinh cần để ý</b>' + ul(bao) + "</div>" : "") + '<div class="hb-hoi">' + hd + "</div>" +
+      "<p><small>Các câu trả lời là gợi ý ứng dụng ghép từ hai lá số, không phải điều đã định.</small></p>" +
+      '<details class="hb-can-cu"><summary>Vì sao nói vậy? Xem căn cứ từ hai lá số</summary>' +
+      "<p><small>Cung đọc cho nhóm này: " + esc(kq.nhom.xet.join(", ")) + ".</small></p>" +
       gap("Đối chiếu cung theo vai trò (" + kq.cheo.length + " cặp)", the(HB.cungRoi(A.la, B.la, ten[0], ten[1]), k) + kq.cheo.map(function (t) { return the(t, k); }).join("")) + gap("Năm nét tính cách", khoiNet(kq, ten)) + gap("Bát Tự: hai Tứ Trụ đặt cạnh nhau", khoiBatTu(A, B, ten, k)) +
       gap("Góc nhìn chung", '<article class="hb-the">' + goc.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + ul(g.y); }).join("") + "</article>") +
       "<details class=\"hb-sau\"><summary>Phi Tinh hai chiều: " + esc(A.ten) + " → " + esc(B.ten) + " và ngược lại</summary>" + bangPhi(kq.phiAB, ten[0], ten[1], k) + bangPhi(kq.phiBA, ten[1], ten[0], k) + "</details>" +
-      "<details class=\"hb-sau\"><summary>Dòng Tứ Hóa trong từng lá số</summary>" + khoiLien(kq.xuyenLien[0], kq.tuHoa[0], A.ten) + khoiLien(kq.xuyenLien[1], kq.tuHoa[1], B.ten) + "</details>" +
+      "<details class=\"hb-sau\"><summary>Dòng Tứ Hóa trong từng lá số</summary>" + khoiLien(kq.xuyenLien[0], kq.tuHoa[0], A.ten) + khoiLien(kq.xuyenLien[1], kq.tuHoa[1], B.ten) + "</details></details>" +
       '<p><button type="button" class="nut-phu" id="hb-in">In báo cáo hợp bàn</button></p></div>';
     cuoi = [A, B];
     try { localStorage.setItem(KHOA, JSON.stringify({ loai: loai })); } catch (e) { }
