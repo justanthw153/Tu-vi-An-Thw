@@ -451,6 +451,17 @@
     var thongQuan = dtl.ky.indexOf(mod(dtl.dung - 1, 5)) >= 0 && hyl.indexOf(mod(dtl.dung + 1, 5)) >= 0;
     var loaiDT = dtl.cachDac ? 'thuanThe' : (thongQuan ? 'thongQuan' : ((dtl.dieuHau && !dtl.dieuHau.xungDot && dtl.dieuHau.hanh === dtl.dung) ? 'dieuHau' : ((rd === 0 || rd === 4) ? 'phu' : 'uc')));
     out += '<h4>Loại dụng thần (video bổ sung 002)</h4>' + li([T.dungThanLoai[loaiDT] + ' Đây là cách gần nhất với dụng thần của lá số này.', 'Bốn loại: thông quan, phù ức, thuận thế, điều hậu. Lá số tĩnh, còn đại vận và lưu niên làm ngũ hành thay đổi, nên có giai đoạn cần xem lại dụng thần; mức Trung hòa càng phải tùy vận.']);
+    var goc = [], dh0 = cs.CAN_HANH[ls.nhatChu];
+    ls.tru.forEach(function (t, i) {
+      if (!t) return;
+      t.tangCan.some(function (z, k) {
+        if (cs.CAN_HANH[z.can] !== dh0) return false;
+        var dong = ls.tuongTac.some(function (x) { return x.tang === 'chi' && (x.a === i || x.b === i) && ['xung', 'pha', 'hai', 'hinh'].indexOf(x.q.loai) >= 0; });
+        goc.push('<b>' + cs.CHI[t.chi] + '</b> (trụ ' + VI_TRI[i] + '): ' + cs.CAN[z.can] + ' là ' + ['bản khí – gốc mạnh', 'trung khí – gốc vừa', 'dư khí – gốc yếu'][k] + (dong ? ', nhưng chi này đang bị xung/phá/hại/hình nên gốc bị lung lay' : ''));
+        return true;
+      });
+    });
+    out += '<h4>Gốc của Nhật chủ (video bổ sung 003, 005)</h4>' + (goc.length ? li(goc) : p('Nhật chủ không có gốc ở địa chi nào (vô căn).')) + p('<i>Video 005 nêu hai cách hiểu “đắc địa”: theo vòng trường sinh, hoặc theo việc có gốc hay không (người giảng chọn cách sau). Phần này chỉ để tham khảo, không đổi cách tính vượng suy, dụng thần ở trên.</i>');
     return sec('dung-than', 'Vượng suy & Dụng thần', out, 'Giải thích từng bước theo 4 điều kiện xét vượng suy của buổi 24: lệnh tháng, Ấn/Tỷ Kiếp sinh trợ, thấu căn (chi ngày), hợp hóa/tam hợp sinh trợ.');
   }
 
@@ -501,6 +512,39 @@
       if (x) pos.push('<b>' + ttName(k) + ' tàng ở chi ' + VI_TRI[i] + '</b> (' + cs.CHI[t.chi] + '): ' + x);
     });
     out += '<h4>Thập thần theo vị trí</h4>' + li(pos);
+    var sau = [], daCo = {};
+    ls.tru.forEach(function (t, i) {
+      if (!t) return;
+      (i === 2 ? [t.tangCan[0].thapThan] : [t.thapThanCan, t.tangCan[0].thapThan]).forEach(function (k) {
+        var n = Math.floor(k / 2), khoa = n + '-' + i;
+        if (daCo[khoa]) return;
+        daCo[khoa] = 1;
+        sau.push('<b>' + cs.NHOM[n] + ' ở trụ ' + VI_TRI[i] + '</b>: ' + T.nhomTru[n][i]);
+      });
+    });
+    out += '<h4>Từng trụ theo bài giảng (buổi 17–21)</h4>' + li(sau);
+    var co = function (t, k) { return t && ((t.viTri !== 'Ngày' && t.thapThanCan === k) || t.tangCan[0].thapThan === k); };
+    var kieu = [], thuc = [];
+    ls.tru.forEach(function (t, i) { if (t) { if (t.thapThanCan === 8 && i !== 2 || t.tangCan[0].thapThan === 8) kieu.push(i); if (t.thapThanCan === 2 && i !== 2 || t.tangCan[0].thapThan === 2) thuc.push(i); } });
+    if (kieu.length && thuc.length) {
+      var gan = 3, o = 0;
+      kieu.forEach(function (a) { thuc.forEach(function (b) { if (Math.abs(a - b) < gan) { gan = Math.abs(a - b); o = b; } }); });
+      out += '<h4>Kiêu thần đoạt Thực theo vị trí (buổi 19)</h4>' + li([(gan === 0 ? 'Thiên Ấn và Thực Thần cùng một trụ – tác động mạnh nhất' : (gan === 1 ? 'Thiên Ấn và Thực Thần ở hai trụ kề nhau' : 'Thiên Ấn và Thực Thần ở xa nhau – tác động nhẹ')) + '; Thực Thần ở ' + T.kieuTru[o] + '.', T.kieuGo]);
+    }
+    var cb = [], canAn = [];
+    ls.tru.forEach(function (t, i) {
+      if (!t) return;
+      (i === 2 ? [] : [t.can]).concat(t.tangCan.map(function (z) { return z.can; })).forEach(function (c) {
+        if (Math.floor(cs.thapThan(ls.nhatChu, c) / 2) === 4 && canAn.indexOf(c) < 0) canAn.push(c);
+      });
+    });
+    if (canAn.length) cb.push('Cách học hợp với bạn theo can đóng vai Ấn: ' + canAn.map(function (c) { return '<b>' + cs.CAN[c] + '</b> – ' + T.hocTheoAn[c]; }).join('; ') + '.');
+    else cb.push('Lá số không có Ấn: thường học qua làm – thử, sai rồi rút ra.');
+    ls.nhom.forEach(function (v, n) {
+      if (v >= 30) cb.push(T.canBang[n]);
+      else if (v < 4 && T.boNhom[n]) cb.push('Nuôi thêm ' + cs.NHOM[n] + ': ' + T.boNhom[n] + '.');
+    });
+    out += '<h4>Cách học và cân bằng (buổi 17–21)</h4>' + li(cb);
     var dl = '<p>Mỗi thập thần là một lối suy nghĩ và một nguồn động lực: <b>Quan Sát</b> làm việc vì trách nhiệm – liêm chính; <b>Tỷ Kiếp</b> vì niềm kiêu hãnh – tự hào; <b>Ấn</b> vì bao dung – yêu thương; <b>Tài</b> vì thù lao rõ ràng – xứng đáng; <b>Thực Thương</b> vì được sáng tạo – thể hiện. Biết lá số có nhiều lối suy nghĩ cho bạn lựa chọn để nghĩ khác đi và chia sẻ bớt áp lực.</p>';
     out += dl;
     return sec('thap-than', 'Thập Thần', out, 'Thập thần là tương tác giữa ngũ hành của Nhật chủ với các ngũ hành khác – cho biết nguồn lực của bạn phân bổ ra sao.');
@@ -590,6 +634,8 @@
         p('Thiên can ' + cs.CAN[t.can] + (i === 2 ? ' (Nhật chủ)' : ' là <b>' + ttName(t.thapThanCan) + '</b>') + '; địa chi ' + cs.CHI[t.chi] + ' tàng ' + t.tangCan.map(function (tc) { return cs.CAN[tc.can] + ' (' + cs.THAP_THAN_TAT[tc.thapThan] + ')'; }).join(', ') + '. Nhật chủ tại đây: ' + cs.TRUONG_SINH[t.truongSinh] + '.') +
         p((daNoi[kcc] ? 'Cách can – chi: <b>' + TEN_CACH_CC[kcc] + '</b>, giống trụ ' + daNoi[kcc] + ' đã giải thích ở trên.' : T.canChi[kcc] + ' <i>' + T.canChiLuc[kcc] + '</i>') + rieng + (i !== 2 ? ' <i>(ứng vào giai đoạn và lĩnh vực của trụ ' + VI_TRI[i] + ')</i>' : '') + na) +
         (i !== 2 ? p('<small>Chữ ' + cs.CHI[t.chi] + ' ở trụ ' + VI_TRI[i] + ' (buổi 7): ' + T.chi[t.chi].replace(/^[^:]+: /, '') + '</small>') : '') + '</div>';
+      var cn = i === 0 ? T.canTruNam[t.can] : (i === 1 ? T.canTruThang[t.can] : '');
+      if (cn) out = out.replace(/<\/div>$/, p(cn) + '</div>');
       daNoi[kcc] = daNoi[kcc] || VI_TRI[i];
     });
     var qh = ls.tuongTac;
@@ -713,6 +759,18 @@
     }
     if (ls.nhom[2] > 30 && ls.nhom[4] >= 3) out.push('Tài tinh nhiều khắc Ấn (Ấn là mẹ): người mẹ thường vất vả, sức khỏe mẹ cần được quan tâm.');
     if (ls.nhom[2] < 3) out.push('Thiếu Tài tinh (buổi 21): ít ý thức quản lý tiền bạc, hay phát sinh vấn đề với người cha.');
+    var ts = { benh: [], vuong: false, quan: [] };
+    ls.tru.forEach(function (t, i) {
+      if (!t) return;
+      var coK = function (k) { return (i !== 2 && t.thapThanCan === k) || t.tangCan[0].thapThan === k; };
+      var st = cs.truongSinh(ls.nhatChu, t.chi);
+      if (coK(5) && st === 7) ts.benh.push(VI_TRI[i]);
+      if ((coK(4) || coK(5)) && st === 4) ts.vuong = true;
+      if (coK(7) && (st === 6 || st === 7)) ts.quan.push(VI_TRI[i]);
+    });
+    if (ts.benh.length) out.push('Chính Tài ngồi Tử ở trụ ' + ts.benh.join(', ') + ' (buổi 20, 25): ' + (nam ? 'nên để ý sức khỏe của vợ' : 'nên để ý sức khỏe của cha, nhất là tuổi trung niên') + ', nhắc nhau khám định kỳ. Đây là luận, thực tế quan trọng hơn.');
+    if (nam && ts.vuong) out.push('Tài tinh ngồi Đế vượng (buổi 20): người vợ thường giỏi giang, “cao tay”.');
+    if (!nam && ts.quan.length) out.push('Chính Quan ngồi Bệnh hoặc Tử ở trụ ' + ts.quan.join(', ') + ': bài giảng dùng vòng trường sinh của Chính Quan để xem sức khỏe chồng theo giai đoạn của trụ (buổi 21) <i>(cách chọn Bệnh, Tử là app suy ra)</i>.');
     var tc = D.tangCan[0].thapThan;
     out.push('Chi ngày tàng ' + ttName(tc) + ': ' + (T.thapThanTru[tc].Ngày || 'phối ngẫu mang màu sắc của ' + ttName(tc) + '.'));
     ls.tuongTac.forEach(function (x) {
@@ -767,6 +825,12 @@
     if (vs.score >= 56 && nhom[2] < 10) out.push('Thân vượng mà Tài yếu: năng lực có thừa nhưng cần học cách định giá và thương mại hóa năng lực.');
     var g = ls.tru[3];
     if (g && (g.thapThanCan === 9 || g.tangCan[0].thapThan === 9)) out.push('Chính Ấn ở trụ giờ: khi đầu tư sẽ kiểm tra thông tin rất kỹ, hợp sản phẩm bền vững – an toàn.');
+    var coAn = ls.nhom[4] >= 4, thuongQuan = ls.thapThan.pct[3];
+    if (nhom[3] >= 25 && thuongQuan < 3 && coAn) out.push('Nhà cửa (buổi 17): Quan Sát mạnh, không bị Thương Quan khắc và có Ấn – dễ mua được nhà nhờ công việc, chức vụ.');
+    var th = ls.tru[1];
+    if (th.thapThanCan === 9 || th.tangCan[0].thapThan === 9) out.push('Nhà cửa (buổi 17): Chính Ấn ở trụ tháng – dễ được cha mẹ cho nhà hoặc tự mua được sớm.');
+    var kd = function (t) { var n = nhomChi(t.chi); return T.kinhDoanhChi[n] + (n === 'chinh' ? ' – ' + T.kinhDoanhChinh[t.chi] + '.' : ''); };
+    out.push('Chiến lược kinh doanh theo chi tháng ' + cs.CHI[ls.tru[1].chi] + ' (buổi 7): ' + kd(ls.tru[1]) + (g && g.chi !== ls.tru[1].chi ? ' Nếu làm sản xuất, xét thêm chi giờ ' + cs.CHI[g.chi] + ': ' + kd(g) : ''));
     var dt = ls.dungThan;
     out.push('Theo dụng thần ' + cs.HANH[dt.dung] + ': ' + T.hanh[dt.dung].nghe + '. Hỷ thần ' + cs.HANH[dt.hy] + ': ' + T.hanh[dt.hy].nghe + '.');
     out.push('Theo bản chất Nhật chủ ' + cs.CAN[ls.nhatChu] + ': ' + T.can[ls.nhatChu].congViec);
@@ -780,6 +844,13 @@
       if (v >= 32) out.push(tagHanh(i) + ' thừa (' + v.toFixed(0) + '%): chú ý ' + T.hanh[i].coQuan.toLowerCase() + '; hành bị ' + cs.HANH[i] + ' khắc là ' + tagHanh(mod(i + 2, 5)) + ' (' + T.hanh[mod(i + 2, 5)].coQuan.toLowerCase() + ') cũng dễ bị ảnh hưởng.');
       else if (v < 7) out.push(tagHanh(i) + ' thiếu (' + v.toFixed(0) + '%): ' + T.hanh[i].coQuan.toLowerCase() + ' là điểm yếu tiềm ẩn; bổ sung bằng ' + T.hanh[i].hoatDong.toLowerCase() + '.');
     });
+    if (T.canSucKhoe[ls.nhatChu]) out.push('Theo Nhật can <b>' + cs.CAN[ls.nhatChu] + '</b> (bài giảng): ' + T.canSucKhoe[ls.nhatChu] + '.');
+    ls.tuongTac.forEach(function (x) {
+      if (x.tang !== 'chi') return;
+      var t = T.capSucKhoe[x.q.loai + ':' + cs.key(x.x, x.y)];
+      if (t) out.push(t + ' (hai trụ ' + VI_TRI[x.a] + ' – ' + VI_TRI[x.b] + ').');
+    });
+    if (ls.nhom[4] < 1 && ls.nhom[3] < 1) out.push('Lá số thiếu cả Ấn lẫn Quan Sát (buổi 17): khả năng phục hồi không mạnh, nên khám sớm, hỏi thêm ý kiến khi có dấu hiệu lạ. Đây là luận, thực tế quan trọng hơn.');
     var sao = [];
     ls.tru.forEach(function (t) { if (t) t.thanSat.forEach(function (s) { sao.push(s.ten); }); });
     if (sao.indexOf('Kình Dương') >= 0 || sao.indexOf('Kiếp Sát') >= 0) out.push('Có Kình Dương/Kiếp Sát: cẩn thận va chạm, dao kéo, phẫu thuật; các năm kích hoạt sao này nên chú ý an toàn.');
@@ -795,7 +866,7 @@
   // ===== Vận hạn =====
   var LN_TT = [
     'Tỷ Kiên: năm tự chủ, khẳng định bản sắc; bạn bè – anh em xuất hiện nhiều, cạnh tranh ngang hàng, chi tiêu tăng.',
-    'Kiếp Tài: năm cạnh tranh, mở rộng quan hệ; dễ hao tài vì bạn bè – hùn hạp, cần giữ tiền cẩn thận.',
+    'Kiếp Tài: năm cạnh tranh, mở rộng quan hệ, hay phải ra trước công chúng, đồ mình làm ra được người khác dùng – nên cởi mở chia sẻ; dễ hao tài vì bạn bè – hùn hạp, cần giữ tiền cẩn thận.',
     'Thực Thần: năm sáng tạo, hưởng thụ, ăn uống (dễ tăng cân); thuận học kỹ năng, làm sản phẩm; nữ: chuyện con cái.',
     'Thương Quan: năm bứt phá, thể hiện bản thân; dễ va chạm cấp trên – quy định, thị phi lời nói.',
     'Thiên Tài: năm cơ hội tiền bạc, đầu tư, buôn bán; nam: duyên tình cảm; cẩn trọng rủi ro.',
@@ -866,6 +937,13 @@
         if (q.loai === 'xung' && x.b === 1 && coSao(ls.tru[1], 'Kình Dương')) out.push('<b>Xung chữ Dương Nhẫn</b> ở tháng sinh: dễ gặp tai nạn, sự cố trong giai đoạn này (buổi 22).');
       } else if (x.tang === 'chi' && q.loai === 'luchop') {
         if (loai === 'Lưu niên' && x.b === 2) out.push('<b>Hợp động cung phối ngẫu</b> (video bổ sung 006.3c1): năm có chuyển động rõ trong tình cảm, hôn nhân – người chưa có đôi dễ có người yêu hoặc kết hôn; người đã có gia đình cần để ý những thay đổi trong quan hệ.');
+        var hDen = x.q.hanh, hDi = cs.CHI_HANH[ls.tru[x.b].chi], hop = [];
+        if (hDen !== undefined && hDen !== null) hop.push(BT.ls.diemHanh(ls, hDen) > 0 ? '“hợp đến” hành ' + cs.HANH[hDen] + ' là hành có lợi' : (BT.ls.diemHanh(ls, hDen) < 0 ? '“hợp đến” hành ' + cs.HANH[hDen] + ' là hành bất lợi' : ''));
+        if (BT.ls.diemHanh(ls, hDi) > 0) hop.push('chữ ' + cs.CHI[ls.tru[x.b].chi] + ' (hành có lợi) bị trói, sức hữu ích giảm – “hợp đi”');
+        if (BT.ls.diemHanh(ls, hDi) < 0) hop.push('chữ ' + cs.CHI[ls.tru[x.b].chi] + ' (hành bất lợi) bị trói, bớt gây hại – “hợp đi”');
+        hop = hop.filter(Boolean);
+        if (hop.length) out.push('Xét thêm theo video bổ sung 006.3c: ' + hop.join('; ') + '. Lục hợp là lực yếu nhất, sau tam hội, tam hợp, bán tam hợp.');
+        if (loai === 'Lưu niên' && x.b === 2 && dg.qh.some(function (z) { return z.tang === 'can' && z.b === 2 && z.q.loai === 'hop'; })) out.push('<b>Thiên địa cùng hợp trụ ngày</b> (video bổ sung 006.3c1): cả can lẫn chi đều hợp – dấu hiệu thời điểm hôn nhân rõ hơn.');
         out.push('<b>Lục hợp trụ ' + vt + '</b>: thuận hòa, gắn kết trong ' + LV_TRU[x.b] + '. ' + moTaQuanHe(x));
       } else if (x.tang === 'chi' && q.loai === 'banhop' && q.conTrungTam) {
         out.push('<b>Bán hợp ' + cs.HANH[q.hanh] + ' với trụ ' + vt + '</b>: khí ' + cs.HANH[q.hanh] + ' được tăng cường (' + (BT.ls.diemHanh(ls, q.hanh) >= 0 ? 'có lợi' : 'bất lợi') + ').');
@@ -886,6 +964,19 @@
     if (sao.indexOf('Quan Phù') >= 0 || (sao.indexOf('Cách Giác') >= 0 && nhuocVan && (ls.thapThan.pct[6] >= 15 || ls.nhom[1] >= 25 || saoGoc.indexOf('Kình Dương') >= 0))) out.push('<b>' + (sao.indexOf('Quan Phù') >= 0 ? 'Quan Phù' : 'Cách Giác') + '</b>: dễ có chuyện tranh chấp, giấy tờ, pháp luật – nên làm mọi việc rõ ràng, có hợp đồng.');
     if ((sao.indexOf('Câu Sát') >= 0 && saoGoc.indexOf('Giảo Sát') >= 0) || (sao.indexOf('Giảo Sát') >= 0 && saoGoc.indexOf('Câu Sát') >= 0)) out.push('<b>Đủ Câu – Giảo</b> cùng lá số gốc: dễ vướng kiện tụng, hao tài; tránh đứng tên, bảo lãnh cho người khác.');
     if (sao.indexOf('Huyết Nhẫn') >= 0 && nhuocVan) out.push('<b>Huyết Nhẫn</b> khi thân nhược: dễ ứng chuyện va quẹt, phẫu thuật trong giai đoạn này; đi lại cẩn thận.');
+    var hAn = cs.hanhCuaNhom(cs.CAN_HANH[d], 4);
+    if (mod(hAn - hc, 5) === 2 || mod(hAn - hb, 5) === 2) out.push('<span class="tag-lv">Sức khỏe</span> Hành Ấn (' + cs.HANH[hAn] + ') bị khắc (buổi 17): để ý ' + (T.anBiKhac[hAn] || T.hanh[hAn].coQuan.toLowerCase() + ' <i>(suy theo ngũ hành)</i>') + '.');
+    if (T.hoaGiapVan[s + '-' + b]) out.push(T.hoaGiapVan[s + '-' + b]);
+    if (ls.tru.some(function (t) { return t && ((t.chi === 0 && b === 3) || (t.chi === 3 && b === 0)); })) out.push(T.hinhTyMaoVan);
+    if ((ttC === 0 || ttB === 0) && ls.gioiTinh === 'nam') out.push('Vận, năm Tỷ Kiên với nam (buổi 24): để ý chuyện với vợ, bạn gái.');
+    var lap = sao.filter(function (x, k) { return saoGoc.indexOf(x) >= 0 && sao.indexOf(x) === k; });
+    if (lap.length) out.push('Sao có sẵn trong lá số được lặp lại: <b>' + lap.join(', ') + '</b> – tính chất của sao thể hiện rõ hơn (buổi 22).');
+    var yeu = [];
+    dg.qh.forEach(function (x) {
+      if (x.tang !== 'chi' || ['xung', 'pha', 'hai'].indexOf(x.q.loai) < 0) return;
+      ls.tru[x.b].thanSat.forEach(function (z) { if (yeu.indexOf(z.ten) < 0) yeu.push(z.ten); });
+    });
+    if (yeu.length) out.push('Chữ mang sao bị xung, phá hay hại nên sức của <b>' + yeu.join(', ') + '</b> giảm trong giai đoạn này (buổi 22, 24).');
     var soNgay = canChiSoVoiNgay(ls, s, b);
     if (soNgay) out.push('So với trụ ngày (buổi 23): ' + soNgay);
     var tenVan = loai === 'Đại vận' ? 'Vận này' : 'Năm này';

@@ -94,7 +94,7 @@
     var tru = function (v) { return typeof v === 'number' ? ten[v] : v; };
     var can = k.can.map(function (x) {
       return '<li><b>' + cs.CAN[x.can] + '</b> (can ' + tru(x.viTri).toLowerCase() + '): ' + (x.goc.length ? 'có gốc ở ' + x.goc.map(function (g) {
-        return cs.CHI[g.chi] + ' (' + (g.manh ? 'gốc mạnh' : 'gốc yếu') + (g.xung ? ', chi đang bị xung' : '') + ')';
+        return cs.CHI[g.chi] + ' (' + ['gốc mạnh', 'gốc vừa', 'gốc yếu'][g.muc] + (g.xung ? ', chi đang bị xung' : '') + ')';
       }).join(', ') : 'không có gốc') + '.</li>';
     }).join('');
     var chi = k.chi.filter(function (x) { return x.can.length; }).map(function (x) {

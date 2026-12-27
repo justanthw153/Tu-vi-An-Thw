@@ -117,5 +117,16 @@ kiem("không có lời phán cứng, hù dọa", !/yểu|khắc chồng|khắc v
   kiem("thấu can: đủ bốn can và bốn chi", tc.can.length === 4 && tc.chi.length === 4);
   kiem("thấu can: gốc và can cùng hành với chi", tc.can.every((x) => x.goc.every((g) => BT.cs.TANG_CAN[g.chi].some((t) => BT.cs.CAN_HANH[t[0]] === BT.cs.CAN_HANH[x.can]))) && tc.chi.every((x) => x.can.every((c) => BT.cs.CAN_HANH[c] === BT.cs.CHI_HANH[x.chi])));
 }
+// Khối đồng bộ 27/12: luận trên nhiều lá số không lỗi, không ra chữ hỏng, không tư vấn đầu tư.
+{
+  let loi = "";
+  for (let i = 0; i < 300 && !loi; i++) {
+    const ls = BT.ls.lapLaSo({ y: 1950 + (i % 60), m: 1 + (i % 12), d: 1 + (i % 28), h: i % 24, mi: 0, tz: 7, gioiTinh: i % 2 ? "nam" : "nu" });
+    const h = [BT.lg.tatCa(ls), BT.lg.luuNien(ls, 2026 + (i % 10))].map((x) => JSON.stringify(x)).join(" ");
+    const m = h.match(/undefined|\[object Object\]|người bài giảng|Phong cách đầu tư theo trụ giờ/);
+    if (m) loi = m[0] + " @ lá " + i + ": " + h.slice(m.index - 80, m.index + 60);
+  }
+  kiem("Bát Tự: luận 300 lá không lỗi chữ " + loi, !loi);
+}
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

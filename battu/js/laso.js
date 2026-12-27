@@ -4,7 +4,7 @@
   var TEN_TIET = ['Lập Xuân', 'Kinh Trập', 'Thanh Minh', 'Lập Hạ', 'Mang Chủng', 'Tiểu Thử', 'Lập Thu', 'Bạch Lộ', 'Hàn Lộ', 'Lập Đông', 'Đại Tuyết', 'Tiểu Hàn'];
 
   // Thấu can, thông gốc (bài 003). Địa chi thấu can: trên trời có can cùng hành với chi.
-  // Can thông gốc: có can cùng hành tàng trong một chi; ở bản khí là gốc mạnh, trung khí hay tạp khí là gốc yếu.
+  // Can thông gốc: có can cùng hành tàng trong một chi; bản khí là gốc mạnh, trung khí gốc vừa, dư khí gốc yếu.
   // Chỉ đánh dấu chi đang bị lục xung; hợp hóa và hình làm mất gốc thì chưa xét.
   function thauCan(ls) {
     var tru = ls.tru.filter(Boolean);
@@ -18,7 +18,7 @@
         tru.forEach(function (u) {
           var k = -1;
           u.tangCan.some(function (tc, i) { if (cs.CAN_HANH[tc.can] === cs.CAN_HANH[t.can]) { k = i; return true; } return false; });
-          if (k >= 0) goc.push({ viTri: u.viTri, chi: u.chi, manh: k === 0, xung: xung(u) });
+          if (k >= 0) goc.push({ viTri: u.viTri, chi: u.chi, muc: k, xung: xung(u) });
         });
         return { viTri: t.viTri, can: t.can, goc: goc };
       })

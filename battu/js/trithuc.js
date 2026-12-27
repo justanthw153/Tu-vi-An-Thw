@@ -524,5 +524,125 @@
     9: 'thiên về Chính Ấn – ham học, bao dung, cần sự rõ ràng an toàn'
   };
 
+  // ===== Sức khỏe (buổi 6, 9, 12, 13, 14, 17) =====
+  T.canSucKhoe = [
+    'vùng đầu, mặt (dễ va chạm, chấn thương), tuyến giáp, gan mật – nóng gan; hạn chế lạm dụng rượu bia, chất kích thích để gắng sức',
+    'tiền đình (dùng đầu óc rất nhiều), cổ vai gáy căng cứng, suy nhược, tay chân',
+    'hay làm việc hăng say đến mức không thấy mệt – nên chủ động sắp xếp kiểm tra sức khỏe',
+    '',
+    'dạ dày, tiêu hóa; bệnh dễ âm thầm tích dần – nên tầm soát định kỳ, cẩn thận đồ ngọt, béo',
+    'tuyến tụy, đường huyết; vùng bụng (đau, tích mỡ); áp lực cao dễ chảy máu mũi',
+    'da, xương, đường ruột (đại tràng); dễ tai nạn, phẫu thuật – nên có bảo hiểm',
+    'vùng ngực, xương, đùi; thần kinh khá mẫn cảm',
+    'thận trước tiên; tai, đổ mồ hôi trộm, run tay chân, gan',
+    'thận, bàng quang; với nữ để ý thêm buồng trứng'
+  ];
+  // Khi hành của Ấn bị khắc ở đại vận/lưu niên (buổi 17): bài giảng nêu Mộc, Kim, Hỏa
+  T.anBiKhac = {
+    0: 'gan mật, chấn thương tay chân và cơ, tóc, giãn tĩnh mạch (kể cả trĩ)',
+    1: 'viêm, sốt cao, huyết áp tăng đột ngột, mắt, tim mạch',
+    3: 'xương, ruột già – trực tràng, hô hấp, da'
+  };
+  // Cặp chi gắn với bộ phận (buổi 8, 13): khóa 'loại:chi nhỏ-chi lớn'
+  T.capSucKhoe = {
+    'pha:0-9': 'Tý–Dậu phá: để ý lá lách, hệ miễn dịch (amidan, ruột thừa); tránh lạm dụng chất kích thích',
+    'xung:4-10': 'Thìn–Tuất xung: để ý dạ dày',
+    'xung:1-7': 'Sửu–Mùi xung: bệnh do ăn ngọt, ít vận động',
+    'hai:2-5': 'Dần–Tỵ hại: dễ stress, sẹo mụn vùng mặt',
+    'hai:3-4': 'Mão–Thìn hại: chấn thương khó phục hồi hoàn toàn; nên tập môn thể chất để kiểm soát cơ thể'
+  };
+
+  // ===== Thập thần theo trụ, giảng kỹ (buổi 17–21): nhóm Tỷ Kiếp, Thực Thương, Tài, Quan Sát, Ấn × trụ Năm, Tháng, Ngày, Giờ
+  T.nhomTru = [
+    ['Họ hàng vừa tương trợ vừa cạnh tranh; Kiếp Tài ở đây còn chịu ảnh hưởng nhiều của chuẩn mực xã hội.',
+     'Tỷ Kiên: hợp thi đấu, làm theo nhóm. Kiếp Tài: hợp quan hệ công chúng, gọi vốn, đầu tư, hợp tác làm ăn (chú ý bản quyền, công lao bị lấy mất).',
+     'Trụ ngày cộng thẳng vào sức của Nhật chủ; hay chi tiền cho người hôn phối.',
+     'Lẽ sống gắn với bạn bè, theo đuổi ước mơ; Kiếp Tài muốn để lại di sản, chi nhiều cho con.'],
+    ['Thực Thần: nhỏ được chăm chút. Thương Quan: được chăm theo cách khác thường, nổi loạn sớm.',
+     'Phát triển bằng tay nghề, ý tưởng; có Thương Quan thì công việc dễ thăng trầm, dễ rắc rối với đồng nghiệp, hợp môi trường mới hơn quan trường.',
+     'Thực Thần: hợp sáng tạo, kiếm tiền từ danh tiếng; phối ngẫu khỏe (trừ khi bị Thiên Ấn đoạt). Thương Quan: cách bày tỏ lạ, cần được thấu hiểu, hay chống đối trong công việc.',
+     'Nội tâm phong phú; gắn với sản phẩm, con cái, học trò.'],
+    ['Chính Tài: gia đình có nền làm ăn. Thiên Tài: người ngoài đem cơ hội đến.',
+     'Chính Tài: chủ động, hợp công việc lương tốt. Thiên Tài: kiếm tiền theo kiểu lạ, hợp mở thị trường.',
+     'Thực tế trong tình cảm, chu cấp cho người hôn phối; Chính Tài muốn ổn định, Thiên Tài thì phối ngẫu đem cơ hội đến.',
+     'Kiếm tiền từ sản phẩm, nhân sự; lo chu cấp cho con.'],
+    ['Chính Quan: hòa nhập tốt. Thất Sát: tuổi nhỏ có áp lực, có thể đạt thành tích bất ngờ.',
+     'Chính Quan: có thành tích, công việc gắn với kiểm tra, xét duyệt (thêm Chính Ấn thì học cao). Thất Sát: cha mẹ, người dạy nghiêm; xông xáo.',
+     'Người hôn phối ảnh hưởng lớn đến mình. Thất Sát: tình cảm mãnh liệt, thích đối kháng, sợ rồi mới giữ.',
+     'Dạy con nghiêm, đặt nhiều kỷ luật cho sản phẩm và người dưới.'],
+    ['Học được từ họ hàng, quan tâm đời sống tinh thần. Chính Ấn: dễ gây ấn tượng. Thiên Ấn: tài năng ít được công nhận.',
+     'Học từ bạn bè, đồng nghiệp; hợp việc học thuật, văn thư. Thiên Ấn: làm theo cách khác thường.',
+     'Biết giữ quan hệ. Chính Ấn: hay tự phản tỉnh. Thiên Ấn: tìm kết nối sâu.',
+     'Học được từ con cái, sản phẩm, khoản đầu tư; nuôi con theo hướng đầu tư kiến thức (Thiên Ấn: theo cách lạ).']
+  ];
+  // Kiêu thần đoạt thực theo vị trí (buổi 19)
+  T.kieuTru = ['trụ năm: ảnh hưởng tuổi nhỏ, cha mẹ', 'trụ tháng: ảnh hưởng đối tác, công việc', 'trụ ngày: ảnh hưởng tình cảm, nhất là khoảng 30–50 tuổi', 'trụ giờ: khó gần con'];
+  T.kieuGo = 'Cách gỡ theo bài giảng là dùng khí Tỷ Kiếp: dành thời gian một mình, vẽ, viết, thiền, luyện phản xạ, nghiên cứu, tập kiên nhẫn; chú ý chi tiêu theo cảm hứng và nên có bảo hiểm.';
+
+  // ===== Cách học theo can đóng vai Ấn (buổi 17), khóa theo can Giáp → Quý
+  T.hocTheoAn = ['học bằng cách đi dạy lại', 'học bằng cách đi sửa, chỉnh cho người khác', 'học trực quan: hình vẽ, sketchnote', 'học trực quan: hình vẽ, sketchnote', 'học bằng cách liên hệ, nối các ý', 'học theo thứ bậc, hệ thống', 'học bằng cách tóm lược', 'học bằng cách tháo ra rồi ráp lại', 'học bằng cách tự dò tìm', 'học bằng cách đào nhiều tầng nghĩa'];
+  // Khi một nhóm thập thần quá nhiều (buổi 17–21): Tỷ Kiếp, Thực Thương, Tài, Quan Sát, Ấn
+  T.canBang = [
+    'Tỷ Kiếp nhiều: trước hết dùng Thực Thương (sáng tạo, viết, chăm sóc người khác), sau đó là Quan Sát (kỷ luật). Góp ý thì đừng phủ nhận con người họ (Kiếp Tài rất ngại bị tẩy chay).',
+    'Thực Thương nhiều: chọn một ý, làm một bản nhỏ cho xong rồi mới sang ý khác; học thêm (Ấn) để có đầu vào.',
+    'Tài nhiều: cần người đồng hành, tâm sự (Tỷ Kiếp) hoặc kỷ luật, công việc hỗ trợ người khác (Quan Sát); bớt ôm việc.',
+    'Quan Sát nhiều: tìm người hướng dẫn, mentor (Ấn), học rõ luật lệ, tập môn rèn khả năng kiểm soát. Muốn góp ý thì trấn an trước.',
+    'Ấn nhiều: thực tế hơn về tài chính, làm việc cho chính mình, bớt nạp thông tin, chọn hoạt động làm “hao” bớt: yoga – thiền, viết lập luận, lập kế hoạch, làm từ thiện, nghe nhạc. Tránh để họ cảm thấy bị coi là kém hiểu biết.'
+  ];
+  // Hoạt động nuôi nhóm đang thiếu (buổi 17, 18, 21)
+  T.boNhom = { 0: 'viết thư tay, đọc tiểu sử người giống mình, lên sân khấu hay thuyết trình, làm từ thiện, tự đặt “chiến thắng cá nhân” nhỏ', 3: 'đặt nội quy sống cho mình, đọc về chủ nghĩa khắc kỷ hay ikigai, tìm hiểu pháp lý, tập môn rèn kiểm soát', 4: 'học, đọc, quan sát, đến thư viện, ghi nhật ký (kể cả nhật ký giấc mơ), vẽ biểu đồ' };
+  // Hoạt động cụ thể theo hành (buổi 3)
+  T.hanh[0].hoatDong += ', đọc tiểu sử, chơi với mèo';
+  T.hanh[1].hoatDong += ', chép sách hoặc chữ Hán, tập đứng một chân';
+  T.hanh[3].hoatDong += ', viết tay, tập khí công';
+  T.hanh[4].hoatDong += ', múa, nghe nhạc không lời';
+
+  // ===== Sự việc đặc thù ở đại vận, lưu niên (buổi 23, 24) =====
+  T.hoaGiapVan = {
+    '2-4': 'Bính Thìn: dễ rơi vào cảnh bị đẩy ra khỏi nơi vốn thuộc về mình.',
+    '1-11': 'Ất Hợi: dễ có chuyện thất vọng trong tình cảm.',
+    '8-8': 'Nhâm Thân: dễ vướng tranh quyền, giành vị trí.'
+  };
+  T.hinhTyMaoVan = 'Tý–Mão hình ở vận, năm: lòng nhiệt tình dễ bị công kích, không được coi trọng, có khi bị lừa – giúp ai cũng nên giữ chừng mực.';
+
+  // ===== Can ở trụ Năm (bản năng) và trụ Tháng (phong cách làm việc) – các ví dụ bài giảng nêu (buổi 5, 7, 9); khóa theo can
+  T.canTruNam = {
+    3: 'Đinh ở trụ năm: khó thờ ơ với điều làm mình bất mãn, không chịu được cảnh “bằng mặt không bằng lòng” – cần môi trường quan tâm nhau mới thấy an toàn.',
+    4: 'Mậu ở trụ năm: cần biết rõ vị trí của mình trong tập thể, ranh giới và quyền hạn, mới thấy an toàn.',
+    5: 'Kỷ ở trụ năm: cần biết rõ vị trí của mình trong tập thể, ranh giới và quyền hạn, mới thấy an toàn.',
+    8: 'Nhâm ở trụ năm: tuổi nhỏ dễ ở cảnh thu vào rồi chi ra.'
+  };
+  T.canTruThang = {
+    0: 'Giáp ở trụ tháng: dễ được giao quản phòng ban.',
+    3: 'Đinh ở trụ tháng: làm việc đề cao liêm chính.',
+    4: 'Mậu ở trụ tháng: làm việc cần trật tự.',
+    5: 'Kỷ ở trụ tháng: làm việc giữ sự hài hòa.',
+    6: 'Canh ở trụ tháng: làm việc quyết đoán.',
+    8: 'Nhâm ở trụ tháng: nhịp làm việc dồn dập, dễ di chuyển; cần học quản lý dòng tiền.'
+  };
+  // “Can biến vi …” (buổi 9, 12, 14)
+  T.can[1].thuThach += ' “Ất biến vi vong”: khía cạnh có chữ Ất dễ được rồi mất nhanh – mất thật, tự giới hạn mình, hoặc nghĩ tiêu cực như đã trắng tay; tay nghề giúp dựng lại.';
+  T.can[4].thuThach += ' “Mậu biến vi quả”: vừa là dễ cô quả, tự cô lập, vừa là tích dần thành thành quả hoặc hậu quả – cần kiên trì mỗi ngày.';
+  T.can[5].thuThach += ' “Kỷ biến vi ân”: đời hay xoay quanh chuyện cho và nhận ân; bao dung chưa hẳn đã là tha thứ.';
+  T.can[7].thuThach += ' “Tân biến vi toan”: giỏi tính sách lược, dễ thành thủ đoạn; cũng dễ so sánh, đố kỵ.';
+  // Chiến lược kinh doanh theo chi tháng (buổi 7); làm sản xuất thì xét thêm chi giờ
+  T.kinhDoanhChi = {
+    sinh: 'Tứ sinh: hợp đa dạng sản phẩm, dẫn đầu xu thế.',
+    chinh: 'Tứ chính: bán bằng sức hút, thương hiệu',
+    mo: 'Tứ mộ: hợp tích lũy, một sản phẩm bán nhiều lần, cải tiến dần.'
+  };
+  T.kinhDoanhChinh = { 0: 'gợi sự bí ẩn, khác khuôn', 3: 'gợi tò mò', 6: 'đánh vào giác quan', 9: 'phô diễn, trình bày' };
+
+  // ===== Sao bổ sung (buổi 22) =====
+  T.thanSat['Bạo Bại'] = 'Dễ gặp sự cố bất ngờ, hao tiền vì làm ẩu, cẩu thả; làm ăn nên giữ một khoản dự phòng, bình tâm trước khi quyết. Cũng dùng để xét tuổi người hùn hạp.';
+  T.thanSat['Tử Vi'] = 'Được giao quyền lực, địa vị, khiến người khác kính nể; ở trụ giờ là về hậu vận. Năm có sao này dễ được giao trọng trách.';
+  T.thanSat['Long Đức'] = 'Điềm đạm, bình tĩnh xử lý; giảm tai họa đến từ con người và suy nghĩ lệch lạc, giúp hóa giải tai nạn bất ngờ.';
+  T.thanSat['Tiểu Hao'] = 'Hao tiền lắt nhắt (tiền phạt, thuốc men, chi vặt) – nên đặt trước hạn mức chi tiêu.';
+  T.thanSat['Bát Tọa'] = 'Gắn với tiếng tăm: danh tiếng hay tai tiếng tùy chi mang sao có bị xung khắc không và ngũ hành tàng trong đó.';
+  T.thanSat['Quý Thực'] = 'Thực Thần đồng thời là quý nhân: sức Thực Thần tăng mạnh, dù là hỷ hay kỵ thần cũng trợ lực; hợp lĩnh vực sản xuất.';
+  T.thanSat['Lộc Thần'] += ' Cũng là Can Lộc (cách an như Lộc Tồn): dễ tích lũy tài sản, có cơ hội dựng sự nghiệp; ở trụ tháng, ngày thì kiếm tiền từ công việc, sự nghiệp; giúp giảm tai họa.';
+  T.thanSat['Nguyên Thần'] += ' Sao này cũng gọi là Đại Hao: tiền lớn vào rồi lớn ra, nên tránh đầu cơ, cờ bạc.';
+  T.saoTot.push('Tử Vi', 'Long Đức', 'Quý Thực');
+
   BT.tt = T;
 })();

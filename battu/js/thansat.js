@@ -120,6 +120,12 @@
     var duongNam = (yS % 2 === 0) === (ls.gioiTinh === 'nam');
     var nt = duongNam ? mod(Y.chi + 7, 12) : mod(Y.chi + 5, 12);
     if (nt === b && viTri !== 'Năm') add('Nguyên Thần', 'chi năm');
+    // Sao theo chi năm (buổi 22), đối chiếu ví dụ bài giảng: Thân gặp Mão là Bạo Bại, Tử Vi; Mão gặp Thân là Tiểu Hao; Ngọ gặp Thìn là Bát Tọa
+    if (mod(Y.chi + 7, 12) === b) { add('Bạo Bại', 'chi năm'); add('Tử Vi', 'chi năm'); add('Long Đức', 'chi năm'); }
+    if (mod(Y.chi + 5, 12) === b) add('Tiểu Hao', 'chi năm');
+    if (mod(Y.chi - 2, 12) === b) add('Bát Tọa', 'chi năm');
+    // Quý Thực (buổi 22): chi đóng Thực Thần đồng thời là Thiên Ất Quý Nhân
+    if ((BANG.thienAt[dS].indexOf(b) >= 0 || BANG.thienAt[yS].indexOf(b) >= 0) && cs.thapThan(dS, cs.TANG_CAN[b][0][0]) === 2) add('Quý Thực', 'thực thần');
     // Thiên la địa võng
     // Buổi 23: ngày Tuất gặp Hợi hoặc ngày Hợi gặp Tuất (nam); ngày Thìn gặp Tỵ hoặc ngày Tỵ gặp Thìn (nữ); gặp cả trong vận, năm
     if (ls.gioiTinh === 'nam' && ((D.chi === 10 && b === 11) || (D.chi === 11 && b === 10))) add('Thiên La', 'chi ngày');
