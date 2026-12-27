@@ -133,6 +133,19 @@
   }
 
   // a, b là hai lá số đã an cùng quy ước.
+  // Cung Mệnh, cung Thân của người này (theo Địa Chi) là cung gì trên lá số người kia.
+  function cungRoi(a, b, tenA, tenB) {
+    var mot = function (tu, den, tenTu, tenDen) {
+      var m = tu.raw.menh, than = tu.cung.map(function (c) { return !!c.laThan; }).indexOf(true);
+      return [["Mệnh", m], ["Thân", than]].filter(function (p) { return p[1] >= 0; }).map(function (p) {
+        var cung = den.cung[p[1]].ten;
+        return "Cung " + p[0] + " của " + tenTu + " nằm ở cung " + cung + " của " + tenDen + ": " + tenTu + " dễ có ảnh hưởng tới mảng " + HB.LINH_VUC[cung] + " của " + tenDen + ".";
+      });
+    };
+    return { id: "HB-ROI", tieuDe: "Mệnh, Thân người này rơi vào cung nào của người kia", y: mot(a, b, tenA, tenB).concat(mot(b, a, tenB, tenA)), goiY: [], canLuuY: false, nguon: "ungdung" };
+  }
+  HB.cungRoi = cungRoi;
+
   // vai: "tren" hoặc "duoi" là vai của người thứ nhất; để trống là ngang hàng.
   function hopBan(a, b, idNhom, tenA, tenB, vai) {
     var nhom = HB.NHOM.filter(function (n) { return n.id === idNhom; })[0];

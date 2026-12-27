@@ -77,7 +77,7 @@
     o.innerHTML = '<div class="hb-bao-cao"><h4>' + esc(A.ten) + " và " + esc(B.ten) + " · " + esc(kq.nhom.ten) + "</h4><p><i>" + esc(kq.nhom.hoi) + "</i></p>" +
       (bao.length ? '<div class="hb-canh"><b>⚠ Dữ liệu giờ sinh cần để ý</b>' + ul(bao) + "</div>" : "") + khoiTom(HB.tomTat(kq, ten[0], ten[1])) +
       "<p><small>Cung nên đọc cho nhóm này: " + esc(kq.nhom.xet.join(", ")) + ". Đây là gợi ý để hiểu nhau, không phải điều đã định.</small></p>" +
-      gap("Đối chiếu cung theo vai trò (" + kq.cheo.length + " cặp)", kq.cheo.map(function (t) { return the(t, k); }).join("")) + gap("Năm nét tính cách", khoiNet(kq, ten)) + gap("Bát Tự: hai Tứ Trụ đặt cạnh nhau", khoiBatTu(A, B, ten, k)) +
+      gap("Đối chiếu cung theo vai trò (" + kq.cheo.length + " cặp)", the(HB.cungRoi(A.la, B.la, ten[0], ten[1]), k) + kq.cheo.map(function (t) { return the(t, k); }).join("")) + gap("Năm nét tính cách", khoiNet(kq, ten)) + gap("Bát Tự: hai Tứ Trụ đặt cạnh nhau", khoiBatTu(A, B, ten, k)) +
       gap("Góc nhìn chung", '<article class="hb-the">' + goc.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + ul(g.y); }).join("") + "</article>") +
       "<details class=\"hb-sau\"><summary>Phi Tinh hai chiều: " + esc(A.ten) + " → " + esc(B.ten) + " và ngược lại</summary>" + bangPhi(kq.phiAB, ten[0], ten[1], k) + bangPhi(kq.phiBA, ten[1], ten[0], k) + "</details>" +
       "<details class=\"hb-sau\"><summary>Dòng Tứ Hóa trong từng lá số</summary>" + khoiLien(kq.xuyenLien[0], kq.tuHoa[0], A.ten) + khoiLien(kq.xuyenLien[1], kq.tuHoa[1], B.ten) + "</details>" +

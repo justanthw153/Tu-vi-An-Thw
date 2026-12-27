@@ -92,9 +92,17 @@ kt("Thập Thần hai chiều", bt.the[0].y[1].includes("Chính Tài") && bt.the
 let sai = "";
 for (let i = 0; i < 200; i++) {
   const r = HB.batTu(vao({ y: 1955 + (i % 50), m: 1 + (i % 12), d: 1 + (i % 27), h: (i * 3) % 24 }), vao({ y: 1970 + ((i * 11) % 35), m: 1 + ((i * 7) % 12), d: 1 + ((i * 5) % 27), h: (i * 5) % 24 }), "An", "Bình");
-  if (r.the.length !== 4 || /undefined|NaN|thầy|chết|ly hôn|giàu|nghèo/i.test(JSON.stringify(r)) || r.the.some((t) => t.canLuuY && !t.goiY.length)) sai = "#" + i + " " + JSON.stringify(r);
+  if (r.the.length !== 6 || /undefined|NaN|thầy|chết|ly hôn|giàu|nghèo/i.test(JSON.stringify(r)) || r.the.some((t) => t.canLuuY && !t.goiY.length)) sai = "#" + i + " " + JSON.stringify(r);
 }
 kt("200 cặp Bát Tự không lỗi, mục cần lưu ý đều có cách gỡ " + sai.slice(0, 300), !sai);
+
+// Cung rơi, Thần Sát chéo, Địa Chi bốn trụ.
+const roi = HB.cungRoi(lap(1992, 1, 24, 10, "nam"), lap(2002, 3, 15, 15), "Mẫu A", "Mẫu B").y;
+kt("Mệnh và Thân rơi đúng cung", roi.length === 4 && roi[0].includes("cung Phụ Mẫu của Mẫu B") && roi[1].includes("cung Huynh Đệ của Mẫu B") && roi[2].includes("cung Huynh Đệ của Mẫu A") && roi[3].includes("cung Điền Trạch của Mẫu A"));
+const dc = bt.the[4].y.join(" "), ts = bt.the[5].y;
+kt("ghép đủ tam hợp Mộc và tam hội Hỏa", dc.includes("tam hợp Mộc") && dc.includes("tam hội Hỏa"));
+kt("Ngọ là Lộc Thần của Kỷ, Thân là Quý Nhân của Kỷ", /Ngọ \(trụ Năm\)[^;]*Lộc Thần/.test(ts[0]) && /Thân \(trụ Giờ\)[^;.]*Quý Nhân/.test(ts[0]));
+kt("Tỵ là Quý Nhân, Hợi là Lộc Thần của Nhâm", /Hợi \(trụ Ngày\)[^;]*Lộc Thần/.test(ts[1]) && /Tỵ \(trụ Giờ\)[^;.]*Quý Nhân/.test(ts[1]));
 
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

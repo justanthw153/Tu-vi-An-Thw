@@ -68,12 +68,56 @@ window.TV = window.TV || {};
       goiY: it ? [tenNhan + " giữ khoảng riêng để nạp lại sức, không dồn mọi việc qua " + tenCho + "."] : [], canLuuY: it, nguon: "batu" };
   }
 
+  // Lộc Thần và Thiên Ất Quý Nhân của người nhận nằm ở Địa Chi nào của người kia (bảng của trang Bát Tự).
+  function thanSatCheo(cs, a, b, tenA, tenB) {
+    var mot = function (nhan, cho, tenNhan, tenCho) {
+      var ra = [];
+      cho.tru.filter(Boolean).forEach(function (t) {
+        var co = window.BT.ts.saoTrenTru(nhan, cho.tru[2].can, t.chi, "Ngày").map(function (z) { return z.ten || z; })
+          .filter(function (z) { return z === "Lộc Thần" || z === "Thiên Ất Quý Nhân"; });
+        if (co.length) ra.push(cs.CHI[t.chi] + " (trụ " + t.viTri + ") là " + co.join(" và "));
+      });
+      return ra.length ? "Trong lá số " + tenCho + ", với " + tenNhan + ": " + ra.join("; ") + "." : "Lá số " + tenCho + " không mang Lộc Thần hay Quý Nhân của " + tenNhan + ".";
+    };
+    return { id: "HB-BT-THANSAT", tieuDe: "Lộc Thần, Quý Nhân giữa hai lá số (theo can ngày và can năm)",
+      y: [mot(a, b, tenA, tenB), mot(b, a, tenB, tenA), "Thần sát là lớp phụ: cổ pháp xem là dấu hiệu dễ được đỡ, không thay cho Dụng Thần và việc làm thực tế."], goiY: [], canLuuY: false, nguon: "batu" };
+  }
+
+  // Địa Chi của cả bốn trụ (trụ Ngày với trụ Ngày đã xét riêng), và bộ ba chỉ đủ khi ghép hai người.
+  function diaChi(cs, a, b, tenA, tenB) {
+    var hop = [], cang = [], ta = a.tru.filter(Boolean), tb = b.tru.filter(Boolean);
+    ta.forEach(function (x) {
+      tb.forEach(function (y) {
+        if (x.viTri === "Ngày" && y.viTri === "Ngày") return;
+        var q = cs.quanHeChi(x.chi, y.chi).filter(function (z) { return TEN_CHI[z.loai]; });
+        var them = function (ds, loai) {
+          var ten = q.filter(function (z) { return loai.indexOf(z.loai) >= 0; }).map(function (z) { return TEN_CHI[z.loai]; });
+          if (ten.length) ds.push(cs.CHI[x.chi] + " (" + x.viTri + " của " + tenA + ") và " + cs.CHI[y.chi] + " (" + y.viTri + " của " + tenB + "): " + ten.join(", ") + ".");
+        };
+        them(hop, ["luchop", "banhop"]);
+        them(cang, ["xung", "hinh", "tuhinh", "hai", "pha"]);
+      });
+    });
+    var chi = function (ds) { return ds.map(function (t) { return t.chi; }); }, ca = chi(ta), cb = chi(tb);
+    var ghep = [];
+    [["tam hợp", cs.TAM_HOP], ["tam hội", cs.TAM_HOI]].forEach(function (nhom) {
+      nhom[1].forEach(function (bo) {
+        var ba = bo.slice(0, 3), du = function (ds) { return ba.every(function (c) { return ds.indexOf(c) >= 0; }); };
+        if (du(ca.concat(cb)) && !du(ca) && !du(cb)) ghep.push("Ghép hai lá số đủ " + nhom[0] + " " + cs.HANH[bo[3]] + " (" + ba.map(function (c) { return cs.CHI[c]; }).join(", ") + ").");
+      });
+    });
+    var luuY = cang.length > hop.length;
+    var y = ["Có " + hop.length + " cặp hợp và " + cang.length + " cặp căng ngoài cặp trụ Ngày."].concat(ghep, hop, cang);
+    return { id: "HB-BT-DIACHI", tieuDe: "Địa Chi cả bốn trụ", y: y,
+      goiY: luuY ? ["Chốt cách làm và mốc kiểm tra bằng chữ, để chuyện nhỏ không dồn lại."] : [], canLuuY: luuY, nguon: "batu" };
+  }
+
   function batTu(inA, inB, tenA, tenB) {
     var BT = window.BT, cs = BT.cs, a = BT.ls.lapLaSo(inA), b = BT.ls.lapLaSo(inB);
     var tru = function (l) { return l.tru.filter(Boolean).map(function (t) { return cs.CAN[t.can] + " " + cs.CHI[t.chi]; }).join(" · "); };
     return {
       tru: [tenA + ": " + tru(a), tenB + ": " + tru(b)],
-      the: [nhatCan(cs, a, b, tenA, tenB), nhatChi(cs, a, b, tenA, tenB), buKhuyet(cs, a, b, tenA, tenB, "A"), buKhuyet(cs, b, a, tenB, tenA, "B")]
+      the: [nhatCan(cs, a, b, tenA, tenB), nhatChi(cs, a, b, tenA, tenB), buKhuyet(cs, a, b, tenA, tenB, "A"), buKhuyet(cs, b, a, tenB, tenA, "B"), diaChi(cs, a, b, tenA, tenB), thanSatCheo(cs, a, b, tenA, tenB)]
     };
   }
 
