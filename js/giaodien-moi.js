@@ -514,7 +514,7 @@
   /* ---------- Hiển thị khung ---------- */
   function hienLaSo() {
     $("trong").hidden = true;
-    ["sec-laso", "sec-chude", "sec-tomtat", "sec-luan", "toc", "toc-ngang"].forEach(function (id) { $(id).hidden = false; });
+    ["sec-laso", "sec-chude", "sec-tomtat", "hop-ban", "sec-luan", "toc", "toc-ngang", "den-hop-ban"].forEach(function (id) { $(id).hidden = false; });
     var nc = nangCao();
     document.body.classList.toggle("co-ban", !nc);
     $("sec-tomtat").hidden = !nc; // Cơ bản: chỉ lá số, hồ sơ nhanh, 10 thẻ và vận hạn
@@ -525,7 +525,7 @@
     if (n.getAttribute("data-xong")) return;
     n.setAttribute("data-xong", "1");
     n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-chude" data-muc="chude">Chủ đề</a><a href="#sec-tomtat" data-muc="tomtat">Biểu đồ</a>' +
-      '<a href="#nghe-cach" class="chi-co-ban">Hướng nghề</a><a href="#sec-luan" data-tab="0">Tổng quan</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
+      '<a href="#hop-ban" data-muc="hop-ban">Hợp bàn</a><a href="#nghe-cach" class="chi-co-ban">Hướng nghề</a><a href="#sec-luan" data-tab="0">Tổng quan</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
     n.querySelector('[data-muc="tomtat"]').hidden = !nangCao();
   }
   function sauVe(moi) {
@@ -727,6 +727,41 @@
   }
 
   /* ---------- Khởi tạo ---------- */
+  /* ---------- Cụm nút nổi, mục lục nhanh, đường vào Hợp bàn ---------- */
+  function denHopBan() {
+    var khoi = $("hop-ban"), o = $("so-sanh");
+    o.open = true; veSoSanh();
+    khoi.scrollIntoView({ behavior: "smooth", block: "start" });
+    o.classList.remove("nhay"); void o.offsetWidth; o.classList.add("nhay");
+  }
+  function khoiTaoNutNoi() {
+    var khoi = $("nut-noi"), len = $("len-dau"), nut = $("mo-muc-luc"), bang = $("ml-popover");
+    var MUC = [["sec-laso", "Lá số 12 cung", "laso"], ["sec-chude", "Chủ đề đời sống", "chude"], ["sec-tomtat", "Biểu đồ bản mệnh", "tomtat"], ["hop-ban", "Hợp bàn", "hop-ban"], ["sec-luan", "Luận giải", "luan"]];
+    bang.innerHTML = MUC.map(function (m) { return '<a href="#' + m[0] + '" data-muc="' + m[2] + '">' + m[1] + "</a>"; }).join("") +
+      ["Tổng quan", "12 cung", "Vận hạn"].map(function (t, i) { return '<a href="#sec-luan" class="con" data-tab="' + i + '">' + t + "</a>"; }).join("");
+    var dong = function () { bang.hidden = true; nut.setAttribute("aria-expanded", "false"); };
+    var cuon = function () {
+      var hien = window.scrollY > 350 && !$("sec-laso").hidden;
+      khoi.classList.toggle("hien", hien); len.classList.toggle("hien", hien);
+      if (!hien) dong();
+    };
+    window.addEventListener("scroll", cuon, { passive: true });
+    len.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    nut.addEventListener("click", function () {
+      if (!bang.hidden) { dong(); return; }
+      // Mục đang ẩn theo mức xem thì không liệt kê.
+      Array.prototype.forEach.call(bang.querySelectorAll("a[data-muc]"), function (a) { a.hidden = $(a.getAttribute("href").slice(1)).hidden; });
+      bang.hidden = false; nut.setAttribute("aria-expanded", "true");
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !bang.hidden) { dong(); nut.focus(); } });
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target : null; if (!t) return;
+      if (t.closest('a[href="#hop-ban"], #den-hop-ban')) { e.preventDefault(); denHopBan(); }
+      else { var a = t.closest("#ml-popover a[data-muc]"); if (a) { e.preventDefault(); $(a.getAttribute("href").slice(1)).scrollIntoView({ behavior: "smooth", block: "start" }); } }
+      if (!t.closest("#mo-muc-luc")) dong();
+    });
+  }
+
   function khoiTao() {
     var moPhieu = function () { moNgan($("ngan-phieu")); };
     $("mo-phieu").addEventListener("click", moPhieu);
@@ -802,7 +837,7 @@
     if ("ResizeObserver" in window) new ResizeObserver(function () { if (G().trangThai.la && !$("luoi").hidden) G().veLien(); }).observe($("luoi"));
 
     // Mục lục tự đánh dấu mục đang xem
-    var muc = ["sec-laso", "sec-chude", "sec-tomtat", "sec-luan"], hien = {};
+    var muc = ["sec-laso", "sec-chude", "sec-tomtat", "hop-ban", "sec-luan"], hien = {};
     var chonMuc = function (id) {
       var ten = id.replace("sec-", "");
       Array.prototype.forEach.call(document.querySelectorAll("[data-muc]"), function (a) { a.classList.toggle("dang", a.getAttribute("data-muc") === ten); });
@@ -814,10 +849,7 @@
       }, { rootMargin: "-25% 0px -60% 0px" });
       muc.forEach(function (id) { io.observe($(id)); });
     }
-    // Nút lên đầu trang
-    var len = $("len-dau");
-    window.addEventListener("scroll", function () { len.classList.toggle("hien", window.scrollY > 700); }, { passive: true });
-    len.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    khoiTaoNutNoi();
 
     veMucLucCung();
     // Lần đầu vào trang: mở sẵn biểu mẫu

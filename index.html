@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="css/giaodien.css?v=67">
+<link rel="stylesheet" href="css/giaodien.css?v=68">
 <!-- Lớp tiện ích Tailwind 3.4.17 đã dựng sẵn; thêm lớp mới vào HTML hoặc JS thì viết thêm quy tắc vào giaodien.css. -->
 <link rel="stylesheet" href="css/tw.css">
 </head>
@@ -40,6 +40,7 @@
         <button type="button" data-chedo="coban" aria-pressed="true">Cơ bản</button>
         <button type="button" data-chedo="nangcao" aria-pressed="false">Nâng cao</button>
       </div>
+      <button type="button" id="den-hop-ban" class="nut-phu" hidden>Hợp bàn 2 lá số</button>
       <button type="button" id="luu-la-so" class="nut-phu" aria-pressed="false" hidden>
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
         <span id="luu-la-so-chu" class="hidden sm:inline">Lưu lá số</span>
@@ -60,6 +61,7 @@
       <a href="#sec-laso" data-muc="laso">Lá số 12 cung</a>
       <a href="#sec-chude" data-muc="chude">Chủ đề đời sống</a>
       <a href="#sec-tomtat" data-muc="tomtat">Biểu đồ bản mệnh</a>
+      <a href="#hop-ban" data-muc="hop-ban">Hợp bàn</a>
       <a href="#sec-luan" data-muc="luan">Luận giải</a>
       <div class="nho">
         <button type="button" class="muc con" data-tab="0">Tổng quan chuyên sâu</button>
@@ -136,26 +138,6 @@
         <div id="ph-bang"></div>
         <p><button type="button" id="ph-xuat">Xuất phản hồi ẩn danh (JSON)</button></p>
       </details>
-      <details class="cd-ghi" id="so-sanh"><summary>Hợp bàn với một người khác</summary>
-        <p>Muốn xem quan hệ giữa bạn (lá số đang mở) và một người, hãy nhập lá số của người đó. Mọi tính toán nằm trên máy bạn.</p>
-        <form id="hb-phieu" class="hb-phieu" novalidate>
-          <label>Quan hệ <select id="ss-loai"></select></label>
-          <p id="ss-ai"></p>
-          <label id="hb-luu-o" hidden>Lấy từ lá số đã lưu <select id="hb-luu"></select></label>
-          <label>Tên người kia <input id="hb-ten" type="text" maxlength="40" autocomplete="off"></label>
-          <label>Lịch <select id="hb-lich"><option value="duong">Dương lịch</option><option value="am">Âm lịch</option></select></label>
-          <div class="hb-ngay">
-            <label>Ngày <input id="hb-ngay" type="number" min="1" max="31" inputmode="numeric"></label>
-            <label>Tháng <input id="hb-thang" type="number" min="1" max="12" inputmode="numeric"></label>
-            <label>Năm <input id="hb-nam" type="number" min="1900" max="2100" inputmode="numeric"></label>
-          </div>
-          <label class="hb-o"><input id="hb-nhuan" type="checkbox"> Tháng nhuận (khi nhập âm lịch)</label>
-          <label>Giờ sinh <select id="hb-gio"></select></label>
-          <label>Giới tính <select id="hb-gioi"><option value="nam">Nam</option><option value="nu">Nữ</option></select></label>
-          <button type="submit" id="ss-nut" class="nut-phu">Xem hợp bàn</button>
-        </form>
-        <div id="ss-kq" aria-live="polite"></div>
-      </details>
     </section>
 
     <!-- Biểu đồ bản mệnh (chỉ Nâng cao) -->
@@ -179,6 +161,29 @@
     </section>
 
     <!-- Luận giải theo tab -->
+    <section id="hop-ban" class="mt-6" hidden aria-label="Hợp bàn">
+      <details class="cd-ghi" id="so-sanh"><summary>Hợp bàn với một người khác</summary>
+        <p>Muốn xem quan hệ giữa bạn (lá số đang mở) và một người, hãy nhập lá số của người đó. Mọi tính toán nằm trên máy bạn.</p>
+        <form id="hb-phieu" class="hb-phieu" novalidate>
+          <label>Quan hệ <select id="ss-loai"></select></label>
+          <p id="ss-ai"></p>
+          <label id="hb-luu-o" hidden>Lấy từ lá số đã lưu <select id="hb-luu"></select></label>
+          <label>Tên người kia <input id="hb-ten" type="text" maxlength="40" autocomplete="off"></label>
+          <label>Lịch <select id="hb-lich"><option value="duong">Dương lịch</option><option value="am">Âm lịch</option></select></label>
+          <div class="hb-ngay">
+            <label>Ngày <input id="hb-ngay" type="number" min="1" max="31" inputmode="numeric"></label>
+            <label>Tháng <input id="hb-thang" type="number" min="1" max="12" inputmode="numeric"></label>
+            <label>Năm <input id="hb-nam" type="number" min="1900" max="2100" inputmode="numeric"></label>
+          </div>
+          <label class="hb-o"><input id="hb-nhuan" type="checkbox"> Tháng nhuận (khi nhập âm lịch)</label>
+          <label>Giờ sinh <select id="hb-gio"></select></label>
+          <label>Giới tính <select id="hb-gioi"><option value="nam">Nam</option><option value="nu">Nữ</option></select></label>
+          <button type="submit" id="ss-nut" class="nut-phu">Xem hợp bàn</button>
+        </form>
+        <div id="ss-kq" aria-live="polite"></div>
+      </details>
+    </section>
+
     <section id="sec-luan" class="mt-8" hidden aria-label="Luận giải">
       <div class="tab-bar" role="tablist" aria-label="Phần luận giải">
         <button type="button" role="tab" id="tab-n0" aria-controls="tab-0" aria-selected="true" data-tab="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Tổng quan<span class="tab-phu"> chuyên sâu</span></button>
@@ -252,7 +257,11 @@
   <p>Nguồn quy tắc: an sao theo bảng Phổ biến của tuvi.cohoc.net (riêng Mệnh chủ, nguyệt hạn, lưu niên theo bài giảng Tử Vi Nam phái); Tứ Hóa mặc định theo bài giảng. Phần tổng hợp mỗi cung xếp theo thứ tự: chính tinh và tam phương, Tứ Hóa và Tuần Triệt, lục cát lục sát, bàng tinh. Phần mềm khác có thể dùng quy ước khác.</p>
 </footer>
 
-<button type="button" id="len-dau" class="len-dau" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+<div id="nut-noi" class="nut-noi">
+  <nav id="ml-popover" class="ml-popover" aria-label="Mục lục nhanh" hidden></nav>
+  <button type="button" id="mo-muc-luc" class="nut-muc-luc" aria-expanded="false" aria-controls="ml-popover">Mục lục</button>
+  <button type="button" id="len-dau" class="len-dau" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+</div>
 
 <!-- Ngăn kéo: biểu mẫu nhập -->
 <div id="lop-phu" class="lop-phu"></div>
@@ -360,6 +369,6 @@
 <script src="js/luan-cung-sau.js?v=6"></script>
 <script src="js/nam-w-hai-h.js?v=7"></script>
 <script src="js/giaodien.js?v=15"></script>
-<script src="js/giaodien-moi.js?v=28"></script>
+<script src="js/giaodien-moi.js?v=29"></script>
 </body>
 </html>
