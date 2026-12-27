@@ -753,6 +753,8 @@
     if (input.duong) input.duong.tyMuon = quyUoc("hp-ty");
     return input;
   }
+  // An một lá số khác (hợp bàn) theo đúng quy ước đang dùng cho lá số đang xem.
+  TV.anTheoQuyUoc = function (input) { return TV.anLaSo(theoQuyUoc(input)); };
   function veQuyUoc() {
     var khac = Object.keys(HP).filter(function (id) { return quyUoc(id) !== HP[id]; }).map(function (id) { return $(id).options[$(id).selectedIndex].text; });
     $("hp-dang").hidden = !khac.length;

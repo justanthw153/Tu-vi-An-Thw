@@ -597,20 +597,32 @@
   });
 
   /* ---------- So hai người ---------- */
-  function laTuLuu(f) { var x = MLStore.tuTuVi(f); return TV.anLaSo({ duong: { y: x.y, m: x.m, d: x.d, h: x.kg ? 12 : x.h }, gioiTinh: x.gioi }); }
+  function laTuLuu(f) {
+    var x = MLStore.tuTuVi(f);
+    if (x.kg) throw new Error("kg");
+    return { la: TV.anTheoQuyUoc({ duong: { y: x.y, m: x.m, d: x.d, h: x.h }, gioiTinh: x.gioi }), hs: x };
+  }
   function veSoSanh() {
     var a = $("ss-a"), b = $("ss-b"); if (!a || !b) return;
     var ds = docDs(), opt = '<option value="hien">Lá số đang xem</option>' + ds.map(function (f, i) { return '<option value="' + i + '">' + esc(f.ten || ("Lá số " + f.nam + "/" + f.thang + "/" + f.ngay)) + "</option>"; }).join("");
     var va = a.value, vb = b.value; a.innerHTML = opt; b.innerHTML = opt;
     a.value = va || "hien"; b.value = vb || (ds.length ? "0" : "hien");
+    TV.hopBan.chuanBi();
   }
   document.addEventListener("click", function (e) {
     if (!e.target || e.target.id !== "ss-nut") return;
-    var ds = docDs(), lay = function (v) { return v === "hien" ? { la: G().trangThai.la, ten: "Lá số đang xem" } : { la: laTuLuu(ds[+v]), ten: ds[+v] && ds[+v].ten || "Người " + (+v + 1) }; };
+    var ds = docDs();
+    var lay = function (v) {
+      if (v === "hien") return { la: G().trangThai.la, ten: G().trangThai.ten || "Lá số đang xem", hs: MLStore.dang() };
+      var r = laTuLuu(ds[+v]); r.ten = ds[+v].ten || "Người " + (+v + 1); return r;
+    };
     try {
       var A = lay($("ss-a").value), B = lay($("ss-b").value);
-      $("ss-kq").innerHTML = TV.soHai(A.la, B.la, A.ten, B.ten).concat(TV.boSung.hai(A.la, B.la, A.ten || "Người thứ nhất", B.ten || "Người thứ hai")).map(function (g) { return "<h6>" + esc(g.nhan) + "</h6><ul>" + g.y.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }).join("");
-    } catch (x) { $("ss-kq").textContent = "Chưa so sánh được: hãy chọn hai lá số hợp lệ."; }
+      if ($("ss-a").value === $("ss-b").value) { $("ss-kq").textContent = "Hãy chọn hai lá số khác nhau. Lưu thêm lá số bằng nút “Lưu lá số”."; return; }
+      TV.hopBan.ve(A, B);
+    } catch (x) {
+      $("ss-kq").textContent = x.message === "kg" ? "Lá số này chưa có giờ sinh nên không an được lá Tử Vi. Hãy bổ sung giờ sinh rồi so lại." : "Chưa so sánh được: hãy chọn hai lá số hợp lệ.";
+    }
   });
   document.addEventListener("toggle", function (e) { if (e.target && e.target.id === "so-sanh" && e.target.open) veSoSanh(); }, true);
   var phuAn = false;

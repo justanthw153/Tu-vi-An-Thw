@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="css/giaodien.css?v=65">
+<link rel="stylesheet" href="css/giaodien.css?v=66">
 <!-- Lớp tiện ích Tailwind 3.4.17 đã dựng sẵn; thêm lớp mới vào HTML hoặc JS thì viết thêm quy tắc vào giaodien.css. -->
 <link rel="stylesheet" href="css/tw.css">
 </head>
@@ -136,9 +136,10 @@
         <div id="ph-bang"></div>
         <p><button type="button" id="ph-xuat">Xuất phản hồi ẩn danh (JSON)</button></p>
       </details>
-      <details class="cd-ghi" id="so-sanh"><summary>So hai người (đồng nghiệp, đối tác, cấp trên và cấp dưới)</summary>
-        <p>Chọn hai lá số đã lưu. Kết quả chỉ ghép các ý đã có nguồn; phần "khi làm việc chung" là cách ghép của ứng dụng, dùng để gợi ý.</p>
-        <p class="ss-chon"><select id="ss-a" aria-label="Người thứ nhất"></select> <select id="ss-b" aria-label="Người thứ hai"></select> <button type="button" id="ss-nut">So sánh</button></p>
+      <details class="cd-ghi" id="so-sanh"><summary>Hợp bàn hai người (tình cảm, gia đình, làm ăn, công việc, bạn bè)</summary>
+        <p>Chọn hai lá số đã lưu và loại quan hệ. Mọi tính toán nằm trên máy bạn. Kết quả để hiểu nhau và chủ động, không phải điều đã định.</p>
+        <p class="ss-chon"><select id="ss-loai" aria-label="Loại quan hệ"></select> <select id="ss-a" aria-label="Người thứ nhất"></select> <select id="ss-b" aria-label="Người thứ hai"></select> <button type="button" id="ss-nut">So sánh</button></p>
+        <p id="ss-ai"></p>
         <div id="ss-kq" aria-live="polite"></div>
       </details>
     </section>
@@ -333,6 +334,9 @@
 <script src="js/lien-ket.js?v=3"></script>
 <script src="js/bo-sung.js?v=1"></script>
 <script src="js/so-sanh.js"></script>
+<script src="js/hop-ban/quan-he.js?v=1"></script>
+<script src="js/hop-ban/tinh.js?v=1"></script>
+<script src="js/hop-ban/ve.js?v=1"></script>
 <script src="js/cach-dac-biet.js?v=2"></script>
 <script src="js/cachCuc.js?v=3"></script>
 <script src="js/careers.js?v=2"></script>
@@ -341,7 +345,7 @@
 <script src="js/chu-de.js?v=9"></script>
 <script src="js/luan-cung-sau.js?v=6"></script>
 <script src="js/nam-w-hai-h.js?v=7"></script>
-<script src="js/giaodien.js?v=13"></script>
-<script src="js/giaodien-moi.js?v=26"></script>
+<script src="js/giaodien.js?v=14"></script>
+<script src="js/giaodien-moi.js?v=27"></script>
 </body>
 </html>
