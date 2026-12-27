@@ -99,5 +99,6 @@
     }
   });
 
-  HB.ve = ve; HB.chuanBi = chuanBi;
+  function xoa() { cuoi = null; var o = $("ss-kq"); if (o) o.textContent = ""; }
+  HB.ve = ve; HB.chuanBi = chuanBi; HB.xoa = xoa;
 })(window.TV);

@@ -529,6 +529,7 @@
     n.querySelector('[data-muc="tomtat"]').hidden = !nangCao();
   }
   function sauVe(moi) {
+    if (moi && $("ss-kq")) { TV.hopBan.xoa(); veSoSanh(); } // đổi lá số thì bỏ kết quả hợp bàn cũ
     if (moi) { dvChon = null; bangTu = null; }
     var tt = G().trangThai;
     if (!tt.la) return;
@@ -597,32 +598,42 @@
   });
 
   /* ---------- So hai người ---------- */
-  function laTuLuu(f) {
-    var x = MLStore.tuTuVi(f);
-    if (x.kg) throw new Error("kg");
-    return { la: TV.anTheoQuyUoc({ duong: { y: x.y, m: x.m, d: x.d, h: x.h }, gioiTinh: x.gioi }), hs: x };
-  }
+  // Hợp bàn: người thứ nhất là lá số đang xem, người thứ hai do người xem nhập.
   function veSoSanh() {
-    var a = $("ss-a"), b = $("ss-b"); if (!a || !b) return;
-    var ds = docDs(), opt = '<option value="hien">Lá số đang xem</option>' + ds.map(function (f, i) { return '<option value="' + i + '">' + esc(f.ten || ("Lá số " + f.nam + "/" + f.thang + "/" + f.ngay)) + "</option>"; }).join("");
-    var va = a.value, vb = b.value; a.innerHTML = opt; b.innerHTML = opt;
-    a.value = va || "hien"; b.value = vb || (ds.length ? "0" : "hien");
+    var luu = $("hb-luu"); if (!luu) return;
+    var ds = docDs();
+    $("hb-luu-o").hidden = !ds.length;
+    luu.innerHTML = '<option value="">Nhập mới</option>' + ds.map(function (f, i) { return '<option value="' + i + '">' + esc(f.ten || ("Lá số " + f.nam + "/" + f.thang + "/" + f.ngay)) + "</option>"; }).join("");
+    if (!$("hb-gio").options.length) $("hb-gio").innerHTML = $("gio").innerHTML;
+    $("hb-gio").value = $("hb-gio").value || "";
     TV.hopBan.chuanBi();
   }
-  document.addEventListener("click", function (e) {
-    if (!e.target || e.target.id !== "ss-nut") return;
-    var ds = docDs();
-    var lay = function (v) {
-      if (v === "hien") return { la: G().trangThai.la, ten: G().trangThai.ten || "Lá số đang xem", hs: MLStore.dang() };
-      var r = laTuLuu(ds[+v]); r.ten = ds[+v].ten || "Người " + (+v + 1); return r;
-    };
+  var gioPhut = "";
+  document.addEventListener("change", function (e) {
+    if (!e.target) return;
+    if (e.target.id === "hb-gio") gioPhut = "";
+    if (e.target.id !== "hb-luu") return;
+    var f = docDs()[+e.target.value];
+    if (e.target.value === "" || !f) return;
+    $("hb-ten").value = f.ten || ""; $("hb-lich").value = f.lich || "duong";
+    $("hb-ngay").value = f.ngay; $("hb-thang").value = f.thang; $("hb-nam").value = f.nam;
+    $("hb-nhuan").checked = !!f.nhuan; $("hb-gio").value = f.gio; $("hb-gioi").value = f.gioi;
+    gioPhut = f.gioChinh || "";
+  });
+  document.addEventListener("submit", function (e) {
+    if (!e.target || e.target.id !== "hb-phieu") return;
+    e.preventDefault();
+    var v = { d: +$("hb-ngay").value, m: +$("hb-thang").value, y: +$("hb-nam").value, gio: $("hb-gio").value, gioi: $("hb-gioi").value, lich: $("hb-lich").value, nhuan: $("hb-nhuan").checked };
+    var p = TV.kiemPhieu(v), kq = $("ss-kq");
+    if (p.loi) { kq.textContent = "Người thứ hai: " + p.loi; return; }
     try {
-      var A = lay($("ss-a").value), B = lay($("ss-b").value);
-      if ($("ss-a").value === $("ss-b").value) { $("ss-kq").textContent = "Hãy chọn hai lá số khác nhau. Lưu thêm lá số bằng nút “Lưu lá số”."; return; }
+      var tt = G().trangThai, ten = $("hb-ten").value.trim();
+      var hs = MLStore.tuTuVi({ ten: ten, lich: v.lich, ngay: v.d, thang: v.m, nam: v.y, nhuan: v.nhuan, gio: v.gio, gioi: v.gioi, gioChinh: gioPhut });
+      var A = { la: tt.la, ten: tt.ten || "Bạn", hs: MLStore.dang() };
+      var B = { la: TV.anTheoQuyUoc(p.input), ten: ten || "Người kia", hs: hs };
+      if (B.ten === A.ten) B.ten += " (người thứ hai)";
       TV.hopBan.ve(A, B);
-    } catch (x) {
-      $("ss-kq").textContent = x.message === "kg" ? "Lá số này chưa có giờ sinh nên không an được lá Tử Vi. Hãy bổ sung giờ sinh rồi so lại." : "Chưa so sánh được: hãy chọn hai lá số hợp lệ.";
-    }
+    } catch (x) { kq.textContent = "Chưa so sánh được: hãy kiểm lại ngày giờ sinh của người thứ hai."; }
   });
   document.addEventListener("toggle", function (e) { if (e.target && e.target.id === "so-sanh" && e.target.open) veSoSanh(); }, true);
   var phuAn = false;

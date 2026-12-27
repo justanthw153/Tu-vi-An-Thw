@@ -84,16 +84,20 @@
   }
 
   function docPhieu() {
-    var d = +$("ngay").value, m = +$("thang").value, y = +$("nam").value, gioVal = $("gio").value;
+    return kiemPhieu({ d: +$("ngay").value, m: +$("thang").value, y: +$("nam").value, gio: $("gio").value, gioi: docGioi(), lich: docLich(), nhuan: $("nhuan").checked });
+  }
+  // Kiểm một bộ ngày giờ sinh và đổi ra đầu vào an sao. Dùng cả cho người thứ hai khi hợp bàn.
+  function kiemPhieu(v) {
+    var d = v.d, m = v.m, y = v.y, gioVal = v.gio;
     if (!d || !m || !y) return { loi: "Vui lòng nhập đủ ngày, tháng, năm sinh." };
     if (y < 1900 || y > 2100) return { loi: "Năm sinh cần trong khoảng 1900 đến 2100." };
     if (gioVal === "") return { loi: "Vui lòng chọn giờ sinh." };
-    var h = +gioVal, gioi = docGioi();
-    if (docLich() === "duong") {
+    var h = +gioVal, gioi = v.gioi;
+    if (v.lich === "duong") {
       if (!ngayHopLe(d, m, y)) return { loi: "Ngày dương lịch này không có thật." };
       return { input: { duong: { y: y, m: m, d: d, h: h }, gioiTinh: gioi }, duong: [d, m, y] };
     }
-    var nhuan = $("nhuan").checked;
+    var nhuan = v.nhuan;
     if (m > 12 || d > 30) return { loi: "Ngày âm lịch này không có thật." };
     var s = BT.lich.lunar2Solar(d, m, y, nhuan ? 1 : 0, 7);
     if (!s) return { loi: "Năm " + y + " không có tháng " + m + " nhuận." };
@@ -754,6 +758,7 @@
     return input;
   }
   // An một lá số khác (hợp bàn) theo đúng quy ước đang dùng cho lá số đang xem.
+  TV.kiemPhieu = kiemPhieu;
   TV.anTheoQuyUoc = function (input) { return TV.anLaSo(theoQuyUoc(input)); };
   function veQuyUoc() {
     var khac = Object.keys(HP).filter(function (id) { return quyUoc(id) !== HP[id]; }).map(function (id) { return $(id).options[$(id).selectedIndex].text; });
