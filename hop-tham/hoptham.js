@@ -471,6 +471,15 @@
       : "Trong bảy phương diện: " + dem.dongThuan + " đồng thuận, " + dem.buTru + " bù trừ, " + dem.mauThuan + " mâu thuẫn.";
     return '<div class="ht-the ht-chot"><p>' + chung + "</p><p><b>Hướng bù:</b> " + esc(bu) + "</p></div>";
   }
+  // Không ép hai hệ khớp nhau: lĩnh vực đồng thuận và lĩnh vực còn khác nhau được để riêng.
+  function chiaNhom(the, h) {
+    var nhom = function (ten, dung) {
+      var ds = h.filter(function (x, k) { return (the[k].tt === "dongThuan") === dung; });
+      return '<h3 class="ht-nhom">' + ten + " (" + ds.length + ")</h3>" + (ds.length ? ds.join("") : '<p class="ht-ghi">Không có lĩnh vực nào.</p>');
+    };
+    return nhom("Cùng xác nhận", true) + nhom("Hai góc nhìn khác nhau", false);
+  }
+
   function buoc4(kq, tp, cach) {
     var bt = kq.bt, tv = kq.tv, d = tv ? TV.luanTongHop(tv) : null;
     var the = maTran(kq, tp, cach);
@@ -483,8 +492,8 @@
       var p = PD[k], cc = tv ? p.cung.map(function (ten) { return cungFact(tv, ten); }) : [];
       return '<div class="ht-the ht-kl" data-tt="' + x.tt + '"><h3>' + esc(x.ten) + " " + (x.tt === "dongThuan" && KLC[x.ketLuanChung] ? tag(KLC[x.ketLuanChung][0], KLC[x.ketLuanChung][1]) : tag(TRANG[x.tt][0], TRANG[x.tt][1])) + "</h3><p><b>" + esc(x.chot) + "</b></p>" + ul(x.lam.map(esc)) +
         '<details class="ht-cc"><summary>Xem căn cứ</summary><div class="ht-hai"><div><b>Bát Tự</b>' + ul([esc(x.bt) + ".", x.quanHe && "Quan hệ trụ: " + esc(x.quanHe) + "."]) + "</div><div><b>Tử Vi</b>" + ul([esc(x.tv) + "."].concat(cc, them[k].filter(Boolean))) + "</div></div></details></div>";
-    }).join("");
-    return khung(4, "Tóm tắt hợp tham: bảy phương diện", chotChung(kq, tp, cach, the) + h);
+    });
+    return khung(4, "Tóm tắt hợp tham: bảy phương diện", chotChung(kq, tp, cach, the) + (tv ? chiaNhom(the, h) : h.join("")));
   }
 
   /* ---------- Bước 5: trục vận hạn ---------- */
@@ -610,12 +619,20 @@
     return '<p class="ht-ket"><b>' + esc(k[0]) + ".</b> " + esc(chot) + '</p><details class="ht-cc"><summary>Xem căn cứ năm ' + y + "</summary>" + bang(["Lớp", "Bát Tự", "Tử Vi"], L) + "</details>";
   }
 
+  // Cảnh báo giờ sinh đặt ngay đầu kết quả (dùng chung bộ luật với trang Tử Vi).
+  function canhDau(kq) {
+    var HB = window.TV && TV.hopBan, i = kq.inp;
+    if (!HB || !HB.canhBaoGio) return "";
+    var ds = HB.canhBaoGio({ y: i.y, m: i.m, d: i.d, h: i.h, mi: i.mi, cx: true, kd: +i.kinhDo || 0, kg: !!i.khongGio }, "Lá số này");
+    return ds.length ? '<div class="ht-canh ht-canh-dau"><b>⚠ Dữ liệu giờ sinh cần để ý</b>' + ul(ds.map(function (x) { return esc(x.chu); })) + "</div>" : "";
+  }
+
   function trang(kq, tp, namXem) {
     var cach = { thay: truongThay(kq.bt), tb: truongPhuUc(kq.bt) };
     var canh = kq.kiem.filter(function (k) { return k.tt !== "ok"; }).map(function (k) { return k.ten.replace(/^\d+\. /, ""); });
     var dau = '<p class="ht-luu-y"><b>Cách đọc:</b> phần Tử Vi và phần Bát Tự lấy từ bài giảng; <b>cách ghép hai hệ</b> (mức đồng thuận, bù trừ, mâu thuẫn, trọng số, điểm cung) là cách tính của ứng dụng, chưa có trong bài giảng nào, nên chỉ dùng để gợi ý đối chiếu. </p><p class="ht-luu-y">Đây là luận để đối chiếu, không phải sự thật đã định; việc sức khỏe, pháp lý, tài chính hãy hỏi người có chuyên môn.' + (canh.length ? " Cần kiểm tra lại: " + esc(canh.join(", ")) + " (xem phần căn cứ)." : "") + "</p>";
     var can = '<details class="ht-cancu" id="ht-cancu"><summary>Xem căn cứ tính toán</summary>' + buoc0(kq) + buoc1(kq) + buoc2(kq, tp, cach) + buoc3(kq) + "</details>";
-    return { html: dau + buoc4(kq, tp, cach) + buoc5(kq, tp, cach, namXem) + can, cach: cach, maTran: maTran(kq, tp, cach) };
+    return { html: canhDau(kq) + dau + buoc4(kq, tp, cach) + buoc5(kq, tp, cach, namXem) + can, cach: cach, maTran: maTran(kq, tp, cach) };
   }
 
   window.HT = { tinh: tinh, trang: trang, truongThay: truongThay, truongPhuUc: truongPhuUc, ketLuan: ketLuan, ketLuanChung: ketLuanChung, diemCung: diemCung, quanHeTru: quanHeTru, mocDoiVan: mocDoiVan, namTheoMat: namTheoMat, doChacDT: doChacDT, chinhTheoMat: chinhTheoMat };

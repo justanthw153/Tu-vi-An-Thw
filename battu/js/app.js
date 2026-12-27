@@ -139,9 +139,17 @@
     var hk = $('hop-khac');
     if (hk) { if (co) $('cb-view').insertBefore(hk, $('cb-view').firstChild); else $('la-so').insertAdjacentElement('afterend', hk); }
   }
+  // Cảnh báo giờ sinh ở đầu kết quả, hiện ở cả Cơ bản và Nâng cao.
+  function veCanhGio(i) {
+    var o = $('cb-gio'), ds = TV.hopBan.canhBaoGio({ y: i.y, m: i.m, d: i.d, h: i.h, mi: i.mi, cx: true, kd: +i.kinhDo || 0, kg: !!i.khongGio }, 'Lá số này');
+    o.hidden = !ds.length;
+    o.textContent = '';
+    ds.forEach(function (x) { var p = document.createElement('p'); p.textContent = '⚠ ' + x.chu; o.appendChild(p); });
+  }
   function hienThi(ls) {
     hienTai = ls;
     MLStore.datDang(MLStore.tuBatTu(ls.input));
+    veCanhGio(ls.input);
     var inp = ls.input, info = thongTin(ls);
     $('ket-qua').innerHTML = '<section class="card" id="la-so"><div class="ls-head"><h2>Lá số Bát Tự</h2><div class="acts"><button class="btn ghost" id="b-luu">Lưu lá số</button><button class="btn ghost" id="b-in">In / PDF</button><button class="btn ghost" id="b-ai">Sao chép cho AI</button></div></div>' + info + '<div class="scroll-x">' + veBangTuTru(ls) + '</div></section>' + lg.tatCa(ls);
     $('toc').innerHTML = [['la-so', 'Lá số'], ['tong-quan', 'Tổng quan'], ['nhat-chu', 'Nhật chủ'], ['ngu-hanh', 'Ngũ hành'], ['dung-than', 'Dụng thần'], ['thap-than', 'Thập thần'], ['cach-cuc', 'Cấu trúc'], ['tu-tru', 'Tương tác'], ['than-sat', 'Thần sát'], ['hon-nhan', 'Hôn nhân'], ['su-nghiep', 'Sự nghiệp'], ['dung-nguoi', 'Hiểu và dùng người'], ['suc-khoe', 'Sức khỏe'], ['dai-van', 'Đại vận'], ['luu-nien', 'Lưu niên'], ['nhat-ky', 'Nhật ký kiểm chứng']]

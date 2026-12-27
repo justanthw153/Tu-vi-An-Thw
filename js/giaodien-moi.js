@@ -608,6 +608,22 @@
     if (!$("hb-gio").options.length) $("hb-gio").innerHTML = $("gio").innerHTML;
     if (!$("hb-kd").options.length) $("hb-kd").innerHTML = $("kinh-do").innerHTML;
     TV.hopBan.chuanBi();
+    nhoNguoiHai(true);
+  }
+  // Người thứ hai chỉ nhớ trong phiên này (sessionStorage), đóng trình duyệt là mất.
+  var O_NHO = ["hb-ten", "hb-lich", "hb-ngay", "hb-thang", "hb-nam", "hb-nhuan", "hb-gio", "hb-phut", "hb-kd", "hb-gioi", "hb-vai"];
+  function nhoNguoiHai(lay) {
+    try {
+      var v = {};
+      if (!lay) {
+        O_NHO.forEach(function (id) { var o = $(id); v[id] = o.type === "checkbox" ? o.checked : o.value; });
+        sessionStorage.setItem("ml.hb.nguoi2", JSON.stringify(v));
+        return;
+      }
+      if ($("hb-ngay").value || $("hb-ten").value) return;
+      v = JSON.parse(sessionStorage.getItem("ml.hb.nguoi2"));
+      if (v) O_NHO.forEach(function (id) { var o = $(id); if (o.type === "checkbox") o.checked = !!v[id]; else if (v[id]) o.value = v[id]; });
+    } catch (e) { /* bỏ qua */ }
   }
   // Có giờ phút chính xác thì canh giờ suy ra từ đó (mốc canh như trong ô "Giờ sinh").
   function canhCuaPhut(t) { var h = +t.split(":")[0]; return String(h === 23 || h === 0 || h % 2 ? h : h - 1); }
@@ -628,7 +644,10 @@
     $("hb-ngay").value = f.ngay; $("hb-thang").value = f.thang; $("hb-nam").value = f.nam;
     $("hb-nhuan").checked = !!f.nhuan; $("hb-gio").value = f.gio; $("hb-gioi").value = f.gioi;
     $("hb-phut").value = f.gioChinh || ""; $("hb-kd").value = f.kinhDo || "";
+    nhoNguoiHai();
   });
+  document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#hb-phieu")) nhoNguoiHai(); });
+  document.addEventListener("change", function (e) { if (e.target.closest && e.target.closest("#hb-phieu")) nhoNguoiHai(); });
   document.addEventListener("submit", function (e) {
     if (!e.target || e.target.id !== "hb-phieu") return;
     e.preventDefault();

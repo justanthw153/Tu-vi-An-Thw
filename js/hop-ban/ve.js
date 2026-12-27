@@ -64,14 +64,14 @@
     var bao = HB.canhBaoGio(A.hs, A.ten).concat(HB.canhBaoGio(B.hs, B.ten)).map(function (x) { return x.chu; });
     if (songSinh(A.hs, B.hs)) bao.push("Hai lá số trùng ngày và giờ sinh: cổ pháp không có cách tách thống nhất cho song sinh cùng giới; khác giới chỉ khác chiều đại vận.");
     var goc = TV.soHai(A.la, B.la, A.ten, B.ten).concat(TV.boSung.hai(A.la, B.la, A.ten, B.ten));
-    var moSan = document.body.classList.contains("co-ban") ? "" : " open";
+    var gap = function (ten, noiDung) { return '<details class="hb-sau"><summary>' + ten + "</summary>" + noiDung + "</details>"; };
     o.innerHTML = '<div class="hb-bao-cao"><h4>' + esc(A.ten) + " và " + esc(B.ten) + " · " + esc(kq.nhom.ten) + "</h4><p><i>" + esc(kq.nhom.hoi) + "</i></p>" +
       (bao.length ? '<div class="hb-canh"><b>⚠ Dữ liệu giờ sinh cần để ý</b>' + ul(bao) + "</div>" : "") + khoiTom(HB.tomTat(kq, ten[0], ten[1])) +
       "<p><small>Cung nên đọc cho nhóm này: " + esc(kq.nhom.xet.join(", ")) + ". Đây là gợi ý để hiểu nhau, không phải điều đã định.</small></p>" +
-      kq.cheo.map(function (t) { return the(t, k); }).join("") + khoiNet(kq, ten) +
-      '<article class="hb-the"><h5>Góc nhìn chung</h5>' + goc.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + ul(g.y); }).join("") + "</article>" +
-      '<details class="hb-sau"' + moSan + "><summary>Phi Tinh hai chiều: " + esc(A.ten) + " → " + esc(B.ten) + " và ngược lại</summary>" + bangPhi(kq.phiAB, ten[0], ten[1], k) + bangPhi(kq.phiBA, ten[1], ten[0], k) + "</details>" +
-      '<details class="hb-sau"' + moSan + "><summary>Dòng Tứ Hóa trong từng lá số</summary>" + khoiLien(kq.xuyenLien[0], kq.tuHoa[0], A.ten) + khoiLien(kq.xuyenLien[1], kq.tuHoa[1], B.ten) + "</details>" +
+      gap("Đối chiếu cung theo vai trò (" + kq.cheo.length + " cặp)", kq.cheo.map(function (t) { return the(t, k); }).join("")) + gap("Năm nét tính cách", khoiNet(kq, ten)) +
+      gap("Góc nhìn chung", '<article class="hb-the">' + goc.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + ul(g.y); }).join("") + "</article>") +
+      "<details class=\"hb-sau\"><summary>Phi Tinh hai chiều: " + esc(A.ten) + " → " + esc(B.ten) + " và ngược lại</summary>" + bangPhi(kq.phiAB, ten[0], ten[1], k) + bangPhi(kq.phiBA, ten[1], ten[0], k) + "</details>" +
+      "<details class=\"hb-sau\"><summary>Dòng Tứ Hóa trong từng lá số</summary>" + khoiLien(kq.xuyenLien[0], kq.tuHoa[0], A.ten) + khoiLien(kq.xuyenLien[1], kq.tuHoa[1], B.ten) + "</details>" +
       '<p><button type="button" class="nut-phu" id="hb-in">In báo cáo hợp bàn</button></p></div>';
     cuoi = [A, B];
     try { localStorage.setItem(KHOA, JSON.stringify({ loai: loai })); } catch (e) { }
