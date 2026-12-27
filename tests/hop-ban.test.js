@@ -1,6 +1,6 @@
 // Hợp bàn hai lá số (js/hop-ban). Chạy: deno run -A tests/hop-ban.test.js
 globalThis.window = globalThis;
-for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "hop-ban/quan-he", "hop-ban/tinh"]) (0, eval)(await Deno.readTextFile(new URL("../js/" + f + ".js", import.meta.url)));
+for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "../shared/gio", "hop-ban/quan-he", "hop-ban/tinh", "hop-ban/canh-bao-gio", "hop-ban/tom-tat"]) (0, eval)(await Deno.readTextFile(new URL("../js/" + f + ".js", import.meta.url)));
 let dat = 0, hong = 0;
 const kt = (ten, ok) => { if (ok) dat++; else { hong++; console.log("HỎNG:", ten); } };
 const HB = TV.hopBan;
@@ -49,6 +49,39 @@ for (let i = 0; i < 400; i++) {
 }
 kt("400 cặp không lỗi chữ " + loi, !loi);
 kt("thẻ cần lưu ý đều có cách gỡ (thiếu " + thieuGoi + ")", thieuGoi === 0);
+
+// Cảnh báo biên giới dữ liệu giờ sinh.
+const hs = (o) => ({ y: 1990, m: 6, d: 15, h: 10, mi: 0, cx: true, kd: 0, kg: false, ...o });
+const loai = (o) => HB.canhBaoGio(hs(o), "Mẫu").map((x) => x.loai).join();
+kt("24/01/1992 trước Lập Xuân", loai({ y: 1992, m: 1, d: 24, h: 10, mi: 30 }) === "lapxuan");
+kt("câu Lập Xuân ghi đúng Tân Mùi", HB.canhBaoGio(hs({ y: 1992, m: 1, d: 24 }), "Mẫu")[0].chu.includes("Tân Mùi"));
+kt("15:05 cách mốc 15:00 năm phút", HB.canhBaoGio(hs({ y: 2002, m: 3, d: 15, h: 15, mi: 5 }), "Mẫu")[0].chu.includes("Mùi → Thân (15:00) 5 phút"));
+kt("đúng 15 phút còn cảnh báo, 16 phút thì thôi", loai({ h: 14, mi: 45 }) === "ranh" && loai({ h: 14, mi: 44 }) === "");
+kt("giờ Tý muộn", loai({ h: 23, mi: 30 }).includes("tymuon"));
+kt("thiếu giờ", loai({ kg: true }) === "thieugio");
+kt("chỉ có canh giờ thì báo thiếu phút", loai({ cx: false }) === "thieuphut");
+
+// Vai trò: cặp cung đặt đúng phía.
+const cs = HB.tinh(A, B, "congso", "Mẫu A", "Mẫu B", "tren"), dao = HB.tinh(B, A, "congso", "Mẫu B", "Mẫu A", "duoi");
+kt("cấp trên đọc Nô Bộc, cấp dưới đọc Phụ Mẫu", cs.cheo[0].cung.join() === "Nô Bộc,Mệnh" && cs.cheo[1].cung.join() === "Phụ Mẫu,Mệnh");
+kt("tên kèm vai", cs.tenA === "Mẫu A (cấp trên)" && cs.tenB === "Mẫu B (cấp dưới)");
+kt("đổi chỗ người chọn, cặp theo vai giữ nguyên", cs.cheo.slice(0, 2).map((t) => t.tieuDe).join() === dao.cheo.slice(0, 2).map((t) => t.tieuDe).join());
+kt("nhóm không phân vai bỏ qua vai", JSON.stringify(HB.tinh(A, B, "banbe", "A", "B", "tren")) === JSON.stringify(HB.tinh(A, B, "banbe", "A", "B")));
+
+// Bảng bốn cột và tóm tắt.
+kt("mỗi nguồn đủ bốn ô theo thứ tự", cs.phiAB.every((t) => t.o.length === 4));
+let xau = "";
+for (let i = 0; i < 200; i++) {
+  const x = lap(1955 + (i % 50), 1 + (i % 12), 1 + (i % 27), (i * 3) % 24), y = lap(1970 + ((i * 11) % 35), 1 + ((i * 7) % 12), 1 + ((i * 5) % 27), (i * 5) % 24);
+  const n = HB.NHOM[i % 7], kq = HB.tinh(x, y, n.id, "An", "Bình", n.vai && i % 2 ? "tren" : ""), t = HB.tomTat(kq, kq.tenA, kq.tenB);
+  if (!t.manh.length || !t.vuong.length || t.manh.length > 2 || t.vuong.length > 2 || t.viec.length !== 3 || /undefined|thầy|chết|ly hôn|giàu|nghèo/i.test(JSON.stringify(t))) xau = n.id + " #" + i + " " + JSON.stringify(t);
+}
+kt("tóm tắt luôn đủ ba phần " + xau, !xau);
+
+// Thời gian một lượt tính (để quyết có cần cache không).
+const t0 = performance.now();
+for (let i = 0; i < 200; i++) HB.tomTat(HB.tinh(A, B, HB.NHOM[i % 7].id, "An", "Bình"), "An", "Bình");
+console.log("Một lượt tính:", ((performance.now() - t0) / 200).toFixed(2), "ms");
 
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

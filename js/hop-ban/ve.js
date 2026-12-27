@@ -8,15 +8,6 @@
   function nhan(n) { return '<span class="hb-nhan">' + NHAN[n] + "</span>"; }
   function doc(k, mac) { try { return JSON.parse(localStorage.getItem(k)) || mac; } catch (e) { return mac; } }
 
-  // Cảnh báo giới hạn của dữ liệu giờ sinh.
-  function canhBaoGio(x, ten) {
-    var ra = [];
-    if (!x) return ra;
-    if (x.h === 23) ra.push(ten + " sinh giờ Tý muộn (23h): đổi tùy chọn giờ Tý ở Nâng cao thì ngày âm, và cả lá số, có thể khác.");
-    else if (x.cx && ((x.h % 2 === 1 && x.mi <= 10) || (x.h % 2 === 0 && x.mi >= 50))) ra.push(ten + " sinh sát ranh giới đổi canh giờ: nên đối chiếu thêm lá số của canh bên cạnh.");
-    else if (!x.cx) ra.push(ten + " chỉ nhập canh giờ, chưa có phút.");
-    return ra;
-  }
   function songSinh(x, y) {
     return x && y && x.y === y.y && x.m === y.m && x.d === y.d && Math.floor((x.h + 1) / 2) === Math.floor((y.h + 1) / 2);
   }
@@ -27,6 +18,24 @@
     return '<article class="hb-the' + (t.canLuuY ? " hb-luu-y" : "") + '"><h5>' + esc(t.tieuDe) + " " + nhan(t.nguon) + "</h5>" + ul(t.y) +
       (t.goiY.length ? '<p class="hb-goi"><b>Cách gỡ:</b> ' + t.goiY.map(esc).join(" ") + "</p>" : "") +
       '<p class="hb-ph" data-k="' + esc(k) + '">' + nut("dung", "Đúng") + nut("sai", "Chưa đúng") + "</p></article>";
+  }
+
+  // Bảng bốn hóa của một chiều; diễn giải từng nguồn để gấp bên dưới.
+  function bangPhi(ds, tu, den, khoaCap) {
+    var o = function (h) {
+      if (!h) return "<td>–</td>";
+      return "<td" + (h.cat ? ' class="hb-cat"' : h.xau ? ' class="hb-xau"' : "") + "><b>" + esc(h.cung) + "</b><small>" + esc(h.sao) + "</small></td>";
+    };
+    return '<article class="hb-the"><h5>' + esc(tu) + " → " + esc(den) + " " + nhan("phi") + '</h5><div class="hb-cuon"><table class="hb-phi"><tr><th>Nguồn</th><th>Lộc</th><th>Quyền</th><th>Khoa</th><th>Kỵ</th></tr>' +
+      ds.map(function (t) { return "<tr><th>" + esc(t.nguonTen) + "</th>" + t.o.map(o).join("") + "</tr>"; }).join("") + "</table></div>" +
+      "<p><small>Ô trong bảng là cung của " + esc(den) + " nhận sao. Xanh: điểm thuận. Đỏ: Kỵ vào chỗ cần để ý.</small></p>" +
+      '<details><summary>Diễn giải và cách gỡ</summary>' + ds.map(function (t) { return the(t, khoaCap); }).join("") + "</details></article>";
+  }
+
+  function khoiTom(tt) {
+    var muc = function (ten, ds) { return "<h6>" + ten + "</h6>" + ul(ds); };
+    return '<article class="hb-the hb-tom"><h5>Tóm tắt nhanh cho người thường ' + nhan("ungdung") + "</h5>" +
+      muc("Điểm mạnh khi phối hợp", tt.manh) + muc("Điểm dễ vướng", tt.vuong) + muc("Ba việc nên làm ngay", tt.viec) + "</article>";
   }
 
   function khoiNet(kq, ten) {
@@ -49,19 +58,19 @@
   // A, B: { la, ten, hs: bản ghi giờ sinh }
   function ve(A, B) {
     var o = $("ss-kq"), loai = $("ss-loai").value;
-    var kq = HB.tinh(A.la, B.la, loai, A.ten, B.ten), ten = [A.ten, B.ten];
-    var k = "hb|" + [A.la, B.la].map(function (l) { return l.amLich.y + "." + l.amLich.m + "." + l.amLich.d + "." + l.gio; }).join("~") + "~" + loai;
-    var bao = canhBaoGio(A.hs, A.ten).concat(canhBaoGio(B.hs, B.ten));
+    var vai = $("hb-vai-o").hidden ? "" : $("hb-vai").value;
+    var kq = HB.tinh(A.la, B.la, loai, A.ten, B.ten, vai), ten = [kq.tenA, kq.tenB];
+    var k = "hb|" + [A.la, B.la].map(function (l) { return l.amLich.y + "." + l.amLich.m + "." + l.amLich.d + "." + l.gio; }).join("~") + "~" + loai + (vai ? "~" + vai : "");
+    var bao = HB.canhBaoGio(A.hs, A.ten).concat(HB.canhBaoGio(B.hs, B.ten)).map(function (x) { return x.chu; });
     if (songSinh(A.hs, B.hs)) bao.push("Hai lá số trùng ngày và giờ sinh: cổ pháp không có cách tách thống nhất cho song sinh cùng giới; khác giới chỉ khác chiều đại vận.");
-    var phi = function (ds) { return ds.map(function (t) { return the(t, k); }).join(""); };
     var goc = TV.soHai(A.la, B.la, A.ten, B.ten).concat(TV.boSung.hai(A.la, B.la, A.ten, B.ten));
     var moSan = document.body.classList.contains("co-ban") ? "" : " open";
     o.innerHTML = '<div class="hb-bao-cao"><h4>' + esc(A.ten) + " và " + esc(B.ten) + " · " + esc(kq.nhom.ten) + "</h4><p><i>" + esc(kq.nhom.hoi) + "</i></p>" +
-      (bao.length ? '<div class="hb-canh">' + ul(bao) + "</div>" : "") +
+      (bao.length ? '<div class="hb-canh"><b>⚠ Dữ liệu giờ sinh cần để ý</b>' + ul(bao) + "</div>" : "") + khoiTom(HB.tomTat(kq, ten[0], ten[1])) +
       "<p><small>Cung nên đọc cho nhóm này: " + esc(kq.nhom.xet.join(", ")) + ". Đây là gợi ý để hiểu nhau, không phải điều đã định.</small></p>" +
       kq.cheo.map(function (t) { return the(t, k); }).join("") + khoiNet(kq, ten) +
       '<article class="hb-the"><h5>Góc nhìn chung</h5>' + goc.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + ul(g.y); }).join("") + "</article>" +
-      '<details class="hb-sau"' + moSan + "><summary>Phi Tinh hai chiều: " + esc(A.ten) + " → " + esc(B.ten) + " và ngược lại</summary>" + phi(kq.phiAB) + phi(kq.phiBA) + "</details>" +
+      '<details class="hb-sau"' + moSan + "><summary>Phi Tinh hai chiều: " + esc(A.ten) + " → " + esc(B.ten) + " và ngược lại</summary>" + bangPhi(kq.phiAB, ten[0], ten[1], k) + bangPhi(kq.phiBA, ten[1], ten[0], k) + "</details>" +
       '<details class="hb-sau"' + moSan + "><summary>Dòng Tứ Hóa trong từng lá số</summary>" + khoiLien(kq.xuyenLien[0], kq.tuHoa[0], A.ten) + khoiLien(kq.xuyenLien[1], kq.tuHoa[1], B.ten) + "</details>" +
       '<p><button type="button" class="nut-phu" id="hb-in">In báo cáo hợp bàn</button></p></div>';
     cuoi = [A, B];
@@ -73,8 +82,14 @@
     if (!s || s.options.length) return;
     s.innerHTML = HB.NHOM.map(function (n) { return '<option value="' + n.id + '">' + esc(n.ten) + "</option>"; }).join("");
     s.value = doc(KHOA, {}).loai || HB.NHOM[0].id;
-    var moTa = function () { var n = HB.NHOM.filter(function (x) { return x.id === s.value; })[0]; $("ss-ai").textContent = "Dành cho: " + n.ai + "."; };
+    var moTa = function () {
+      var n = HB.NHOM.filter(function (x) { return x.id === s.value; })[0];
+      $("ss-ai").textContent = "Dành cho: " + n.ai + ".";
+      $("hb-vai-o").hidden = !n.vai;
+      if (n.vai) $("hb-vai").innerHTML = '<option value="">Ngang hàng, không phân vai</option><option value="tren">' + esc(n.vai.chonTren) + '</option><option value="duoi">' + esc(n.vai.chonDuoi) + "</option>";
+    };
     s.addEventListener("change", function () { moTa(); if (cuoi) ve(cuoi[0], cuoi[1]); });
+    $("hb-vai").addEventListener("change", function () { if (cuoi) ve(cuoi[0], cuoi[1]); });
     moTa();
   }
 

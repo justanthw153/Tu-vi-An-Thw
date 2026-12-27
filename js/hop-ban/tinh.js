@@ -4,6 +4,8 @@
   var HB = TV.hopBan;
   var SAT = ["Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp", "Hóa Kỵ"];
   var CAT = ["Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt", "Lộc Tồn", "Hóa Lộc", "Hóa Quyền", "Hóa Khoa"];
+  var CUNG_SANG = ["Mệnh", "Quan Lộc", "Tài Bạch"];
+  var CUNG_KY = ["Mệnh", "Thiên Di", "Tài Bạch", "Phúc Đức", "Tật Ách"];
   var TRUC = [["Mệnh", "Thiên Di"], ["Tài Bạch", "Phúc Đức"]];
 
   function doi(i) { return (i + 6) % 12; }
@@ -20,7 +22,7 @@
     var c = TV.CAN.indexOf(can);
     return TV.TU_HOA[c].map(function (sao, k) {
       var i = viTriSao(dich, sao);
-      return i < 0 ? null : { hoa: k, sao: sao, i: i, cung: dich.cung[i].ten, xung: dich.cung[doi(i)].ten };
+      return i < 0 ? null : { hoa: k, sao: sao, i: i, cung: dich.cung[i].ten, than: !!dich.cung[i].laThan, xung: dich.cung[doi(i)].ten };
     }).filter(Boolean);
   }
 
@@ -47,7 +49,14 @@
       var loc = ds.filter(function (h) { return h.hoa === 0; })[0], ky_ = ds.filter(function (h) { return h.hoa === 3; })[0];
       if (loc && ky_ && loc.i === ky_.i) { nhan.push("Lộc và Kỵ cùng vào cung " + loc.cung + ": xem như hai Kỵ, được rồi vướng ngay ở đó."); xau = true; }
       if (n.id === "Mệnh" && loc && (loc.cung === "Mệnh" || loc.cung === "Tật Ách")) nhan.push("Hóa Lộc từ can cung Mệnh vào " + loc.cung + " của " + tenY + ": theo phái Hà Lạc là gắn bó sâu.");
-      return { id: "HB-PHI-" + huong + "-" + n.id, huong: huong, tieuDe: tenX + " → " + tenY + " theo " + n.ten + " " + n.can, cung: ds.map(function (h) { return h.cung; }),
+      // Bốn ô Lộc, Quyền, Khoa, Kỵ cho bảng; đánh dấu chỗ sáng và chỗ cần để ý.
+      var o = [0, 1, 2, 3].map(function (k) {
+        var h = ds.filter(function (z) { return z.hoa === k; })[0];
+        if (!h) return null;
+        var cungXau = k === 3 ? [h.cung, h.xung].filter(function (c) { return CUNG_KY.indexOf(c) >= 0; })[0] : undefined;
+        return { sao: h.sao, cung: h.cung, xung: h.xung, than: h.than, cat: k < 3 && (CUNG_SANG.indexOf(h.cung) >= 0 || h.than), xau: !!cungXau, cungXau: cungXau };
+      });
+      return { o: o, nguonTen: n.ten + " " + n.can, id: "HB-PHI-" + huong + "-" + n.id, huong: huong, tieuDe: tenX + " → " + tenY + " theo " + n.ten + " " + n.can, cung: ds.map(function (h) { return h.cung; }),
         y: y_.concat(nhan), canLuuY: xau, goiY: goiY.filter(function (g, i, a) { return a.indexOf(g) === i; }), nguon: "phi" };
     });
   }
@@ -106,7 +115,7 @@
     else ys.push(deu ? "Hai cung " + cX + " không trùng chính tinh: mỗi người một nếp, cần nói rõ mong đợi." : "Hai cung không trùng chính tinh: cần nói rõ mong đợi, đừng tự cho là người kia hiểu.");
     var nang = a.sat.length >= 2 || b.sat.length >= 2 || (a.sat.length && b.sat.length);
     if (nang) { ys.push("Cả hai cung đều chịu sát, kỵ hoặc một bên chịu nhiều: chỗ dễ va."); goiY.push(HB.GOI_Y[cX]); }
-    return { id: "HB-CHEO-" + huong + "-" + cX + "-" + cY, huong: huong, tieuDe: cX + " của " + tenX + " với " + cY + " của " + tenY, cung: [cX, cY], y: ys, canLuuY: !!nang, goiY: goiY, nguon: "tamhop" };
+    return { id: "HB-CHEO-" + huong + "-" + cX + "-" + cY, huong: huong, tieuDe: cX + " của " + tenX + " với " + cY + " của " + tenY, cung: [cX, cY], trung: trung.length > 0, y: ys, canLuuY: !!nang, goiY: goiY, nguon: "tamhop" };
   }
 
   // Năm nét tính cách từ sao ở Mệnh và Thân.
@@ -124,17 +133,29 @@
   }
 
   // a, b là hai lá số đã an cùng quy ước.
-  function hopBan(a, b, idNhom, tenA, tenB) {
+  // vai: "tren" hoặc "duoi" là vai của người thứ nhất; để trống là ngang hàng.
+  function hopBan(a, b, idNhom, tenA, tenB, vai) {
     var nhom = HB.NHOM.filter(function (n) { return n.id === idNhom; })[0];
     if (!nhom) throw new Error("Không có nhóm quan hệ " + idNhom);
-    var ds = [];
+    var ds = [], v = nhom.vai && (vai === "tren" || vai === "duoi") ? nhom.vai : null;
+    if (v) {
+      var aTren = vai === "tren";
+      tenA += " (" + (aTren ? v.tren : v.duoi) + ")"; tenB += " (" + (aTren ? v.duoi : v.tren) + ")";
+    }
     nhom.cheo.forEach(function (p) {
+      // Đã biết vai thì các cặp một phía được thay bằng cặp đúng vai ở dưới.
+      if (v && (p[0] !== p[1] || p[0] === "Huynh Đệ")) return;
       ds.push(cheo(a, b, p[0], p[1], tenA, tenB, "AB"));
       if (p[0] !== p[1]) ds.push(cheo(b, a, p[0], p[1], tenB, tenA, "BA"));
       else ds[ds.length - 1].huong = "chung";
     });
+    if (v) {
+      var tren = vai === "tren" ? [a, tenA, "AB"] : [b, tenB, "BA"], duoi = vai === "tren" ? [b, tenB, "BA"] : [a, tenA, "AB"];
+      ds.unshift(cheo(duoi[0], tren[0], v.cungDuoi, "Mệnh", duoi[1], tren[1], duoi[2]));
+      ds.unshift(cheo(tren[0], duoi[0], v.cungTren, "Mệnh", tren[1], duoi[1], tren[2]));
+    }
     return {
-      nhom: nhom, cheo: ds,
+      tenA: tenA, tenB: tenB, nhom: nhom, cheo: ds,
       phiAB: chieu(a, b, nhom, tenA, tenB, "AB"), phiBA: chieu(b, a, nhom, tenB, tenA, "BA"),
       xuyenLien: [xuyenLien(a), xuyenLien(b)], tuHoa: [tuHoa(a), tuHoa(b)], net: [netTinhCach(a), netTinhCach(b)]
     };

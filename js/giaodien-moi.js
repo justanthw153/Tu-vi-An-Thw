@@ -529,7 +529,8 @@
     n.querySelector('[data-muc="tomtat"]').hidden = !nangCao();
   }
   function sauVe(moi) {
-    if (moi && $("ss-kq")) { TV.hopBan.xoa(); veSoSanh(); } // đổi lá số thì bỏ kết quả hợp bàn cũ
+    if (moi && $("ss-kq")) { TV.hopBan.xoa(); veSoSanh(); }
+    if (moi) setTimeout(veCanhDuLieu, 0); // lá đang xem được lưu sau lượt vẽ // đổi lá số thì bỏ kết quả hợp bàn cũ
     if (moi) { dvChon = null; bangTu = null; }
     var tt = G().trangThai;
     if (!tt.la) return;
@@ -605,30 +606,40 @@
     $("hb-luu-o").hidden = !ds.length;
     luu.innerHTML = '<option value="">Nhập mới</option>' + ds.map(function (f, i) { return '<option value="' + i + '">' + esc(f.ten || ("Lá số " + f.nam + "/" + f.thang + "/" + f.ngay)) + "</option>"; }).join("");
     if (!$("hb-gio").options.length) $("hb-gio").innerHTML = $("gio").innerHTML;
-    $("hb-gio").value = $("hb-gio").value || "";
+    if (!$("hb-kd").options.length) $("hb-kd").innerHTML = $("kinh-do").innerHTML;
     TV.hopBan.chuanBi();
   }
-  var gioPhut = "";
+  // Có giờ phút chính xác thì canh giờ suy ra từ đó (mốc canh như trong ô "Giờ sinh").
+  function canhCuaPhut(t) { var h = +t.split(":")[0]; return String(h === 23 || h === 0 || h % 2 ? h : h - 1); }
+  // Cảnh báo cho lá số đang xem: chỉ Lập Xuân và Tý muộn (sát ranh giờ đã có thẻ riêng).
+  function veCanhDuLieu() {
+    var o = $("cb-du-lieu"), ds = TV.hopBan.canhBaoGio(MLStore.dang(), "Lá số này").filter(function (x) { return x.loai === "lapxuan" || x.loai === "tymuon"; });
+    o.hidden = !ds.length;
+    o.innerHTML = ds.map(function (x) { return "<p>⚠ " + esc(x.chu) + "</p>"; }).join("");
+  }
   document.addEventListener("change", function (e) {
     if (!e.target) return;
-    if (e.target.id === "hb-gio") gioPhut = "";
+    if (e.target.id === "hb-phut" && e.target.value) $("hb-gio").value = canhCuaPhut(e.target.value);
+    if (e.target.id === "hb-gio") $("hb-phut").value = "";
     if (e.target.id !== "hb-luu") return;
     var f = docDs()[+e.target.value];
     if (e.target.value === "" || !f) return;
     $("hb-ten").value = f.ten || ""; $("hb-lich").value = f.lich || "duong";
     $("hb-ngay").value = f.ngay; $("hb-thang").value = f.thang; $("hb-nam").value = f.nam;
     $("hb-nhuan").checked = !!f.nhuan; $("hb-gio").value = f.gio; $("hb-gioi").value = f.gioi;
-    gioPhut = f.gioChinh || "";
+    $("hb-phut").value = f.gioChinh || ""; $("hb-kd").value = f.kinhDo || "";
   });
   document.addEventListener("submit", function (e) {
     if (!e.target || e.target.id !== "hb-phieu") return;
     e.preventDefault();
+    var phut = $("hb-phut").value;
+    if (phut) $("hb-gio").value = canhCuaPhut(phut);
     var v = { d: +$("hb-ngay").value, m: +$("hb-thang").value, y: +$("hb-nam").value, gio: $("hb-gio").value, gioi: $("hb-gioi").value, lich: $("hb-lich").value, nhuan: $("hb-nhuan").checked };
     var p = TV.kiemPhieu(v), kq = $("ss-kq");
     if (p.loi) { kq.textContent = "Người thứ hai: " + p.loi; return; }
     try {
       var tt = G().trangThai, ten = $("hb-ten").value.trim();
-      var hs = MLStore.tuTuVi({ ten: ten, lich: v.lich, ngay: v.d, thang: v.m, nam: v.y, nhuan: v.nhuan, gio: v.gio, gioi: v.gioi, gioChinh: gioPhut });
+      var hs = MLStore.tuTuVi({ ten: ten, lich: v.lich, ngay: v.d, thang: v.m, nam: v.y, nhuan: v.nhuan, gio: v.gio, gioi: v.gioi, gioChinh: phut, kinhDo: $("hb-kd").value });
       var A = { la: tt.la, ten: tt.ten || "Bạn", hs: MLStore.dang() };
       var B = { la: TV.anTheoQuyUoc(p.input), ten: ten || "Người kia", hs: hs };
       if (B.ten === A.ten) B.ten += " (người thứ hai)";

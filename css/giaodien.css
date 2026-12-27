@@ -841,3 +841,12 @@ body:not(.co-ban) .chi-co-ban { display: none; }
 @keyframes hb-nhay { 0%, 40% { box-shadow: 0 0 0 4px rgba(180,131,62,.55); } 100% { box-shadow: 0 0 0 4px rgba(180,131,62,0); } }
 #so-sanh.nhay { border-radius: 10px; animation: hb-nhay 1.8s ease-out; }
 @media print { .nut-noi, #den-hop-ban { display: none !important; } body.in-gon #hop-ban { display: none !important; } }
+.hb-tom { background: #fbf4e6; border-color: #B4833E; }
+.hb-cuon table.hb-phi { min-width: 320px; font-size: 12px; table-layout: fixed; }
+table.hb-phi th, table.hb-phi td { padding: 4px; }
+table.hb-phi small { display: block; font-size: 10px; opacity: .75; }
+table.hb-phi .hb-cat { background: #e6f2e4; }
+table.hb-phi .hb-xau { background: #f9e3df; }
+.hb-phieu input[type=time] { width: 100%; padding: 7px 9px; border: 1px solid #E5DCCB; border-radius: 8px; background: #fffdf8; font-size: 16px; }
+#cb-du-lieu[hidden] { display: none; }
+#cb-du-lieu p { margin: 0; font-size: 13px; }

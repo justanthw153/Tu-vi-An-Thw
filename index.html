@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="css/giaodien.css?v=68">
+<link rel="stylesheet" href="css/giaodien.css?v=69">
 <!-- Lớp tiện ích Tailwind 3.4.17 đã dựng sẵn; thêm lớp mới vào HTML hoặc JS thì viết thêm quy tắc vào giaodien.css. -->
 <link rel="stylesheet" href="css/tw.css">
 </head>
@@ -96,6 +96,7 @@
     <!-- Lá số và Inspector -->
     <section id="sec-laso" hidden aria-label="Lá số">
       <div class="thanh-la the-goc"><p id="thanh-la-chu"></p><button type="button" class="nut-xem" data-mo-phieu>Đổi lá số</button></div>
+      <div id="cb-du-lieu" class="hb-canh" hidden></div>
       <div class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div id="han-khoi" class="flex flex-wrap items-center gap-3" hidden>
           <div class="chon-nam">
@@ -167,6 +168,7 @@
         <form id="hb-phieu" class="hb-phieu" novalidate>
           <label>Quan hệ <select id="ss-loai"></select></label>
           <p id="ss-ai"></p>
+          <label id="hb-vai-o" hidden>Vai của bạn <select id="hb-vai"></select></label>
           <label id="hb-luu-o" hidden>Lấy từ lá số đã lưu <select id="hb-luu"></select></label>
           <label>Tên người kia <input id="hb-ten" type="text" maxlength="40" autocomplete="off"></label>
           <label>Lịch <select id="hb-lich"><option value="duong">Dương lịch</option><option value="am">Âm lịch</option></select></label>
@@ -177,6 +179,8 @@
           </div>
           <label class="hb-o"><input id="hb-nhuan" type="checkbox"> Tháng nhuận (khi nhập âm lịch)</label>
           <label>Giờ sinh <select id="hb-gio"></select></label>
+          <label>Giờ và phút chính xác (không bắt buộc) <input id="hb-phut" type="time"></label>
+          <label>Nơi sinh (không bắt buộc) <select id="hb-kd"></select></label>
           <label>Giới tính <select id="hb-gioi"><option value="nam">Nam</option><option value="nu">Nữ</option></select></label>
           <button type="submit" id="ss-nut" class="nut-phu">Xem hợp bàn</button>
         </form>
@@ -357,9 +361,11 @@
 <script src="js/lien-ket.js?v=3"></script>
 <script src="js/bo-sung.js?v=1"></script>
 <script src="js/so-sanh.js"></script>
-<script src="js/hop-ban/quan-he.js?v=1"></script>
-<script src="js/hop-ban/tinh.js?v=1"></script>
-<script src="js/hop-ban/ve.js?v=2"></script>
+<script src="js/hop-ban/quan-he.js?v=2"></script>
+<script src="js/hop-ban/tinh.js?v=2"></script>
+<script src="js/hop-ban/canh-bao-gio.js?v=1"></script>
+<script src="js/hop-ban/tom-tat.js?v=1"></script>
+<script src="js/hop-ban/ve.js?v=3"></script>
 <script src="js/cach-dac-biet.js?v=2"></script>
 <script src="js/cachCuc.js?v=3"></script>
 <script src="js/careers.js?v=2"></script>
@@ -369,6 +375,6 @@
 <script src="js/luan-cung-sau.js?v=6"></script>
 <script src="js/nam-w-hai-h.js?v=7"></script>
 <script src="js/giaodien.js?v=15"></script>
-<script src="js/giaodien-moi.js?v=29"></script>
+<script src="js/giaodien-moi.js?v=30"></script>
 </body>
 </html>
