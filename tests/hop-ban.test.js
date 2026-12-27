@@ -1,6 +1,6 @@
 // Hợp bàn hai lá số (js/hop-ban). Chạy: deno run -A tests/hop-ban.test.js
 globalThis.window = globalThis;
-for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "../shared/gio", "hop-ban/quan-he", "hop-ban/tinh", "hop-ban/canh-bao-gio", "hop-ban/tom-tat"]) (0, eval)(await Deno.readTextFile(new URL("../js/" + f + ".js", import.meta.url)));
+for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "../shared/gio", "hop-ban/quan-he", "hop-ban/tinh", "hop-ban/canh-bao-gio", "hop-ban/tom-tat", "../battu/js/coso", "../battu/js/thansat", "../battu/js/laso", "hop-ban/bat-tu"]) (0, eval)(await Deno.readTextFile(new URL("../js/" + f + ".js", import.meta.url)));
 let dat = 0, hong = 0;
 const kt = (ten, ok) => { if (ok) dat++; else { hong++; console.log("HỎNG:", ten); } };
 const HB = TV.hopBan;
@@ -82,6 +82,19 @@ kt("tóm tắt luôn đủ ba phần " + xau, !xau);
 const t0 = performance.now();
 for (let i = 0; i < 200; i++) HB.tomTat(HB.tinh(A, B, HB.NHOM[i % 7].id, "An", "Bình"), "An", "Bình");
 console.log("Một lượt tính:", ((performance.now() - t0) / 200).toFixed(2), "ms");
+
+// Phần Bát Tự.
+const vao = (o) => ({ h: 10, mi: 0, gioiTinh: "nu", kinhDo: 105.8, tyMuon: "sau", ...o });
+const bt = HB.batTu(vao({ y: 1992, m: 1, d: 24, mi: 30, gioiTinh: "nam" }), vao({ y: 2002, m: 3, d: 15, h: 15, mi: 5 }), "Mẫu A", "Mẫu B");
+kt("Tứ Trụ hai mẫu", bt.tru.join("|") === "Mẫu A: Tân Mùi · Tân Sửu · Kỷ Hợi · Kỷ Tỵ|Mẫu B: Nhâm Ngọ · Quý Mão · Nhâm Ngọ · Mậu Thân");
+kt("Kỷ khắc Nhâm, thông quan bằng Kim", bt.the[0].y[0].startsWith("Mẫu A (Thổ) khắc Mẫu B (Thủy)") && bt.the[0].y.join(" ").includes("(thông quan) là Kim"));
+kt("Thập Thần hai chiều", bt.the[0].y[1].includes("Chính Tài") && bt.the[0].y[2].includes("Chính Quan"));
+let sai = "";
+for (let i = 0; i < 200; i++) {
+  const r = HB.batTu(vao({ y: 1955 + (i % 50), m: 1 + (i % 12), d: 1 + (i % 27), h: (i * 3) % 24 }), vao({ y: 1970 + ((i * 11) % 35), m: 1 + ((i * 7) % 12), d: 1 + ((i * 5) % 27), h: (i * 5) % 24 }), "An", "Bình");
+  if (r.the.length !== 4 || /undefined|NaN|thầy|chết|ly hôn|giàu|nghèo/i.test(JSON.stringify(r)) || r.the.some((t) => t.canLuuY && !t.goiY.length)) sai = "#" + i + " " + JSON.stringify(r);
+}
+kt("200 cặp Bát Tự không lỗi, mục cần lưu ý đều có cách gỡ " + sai.slice(0, 300), !sai);
 
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

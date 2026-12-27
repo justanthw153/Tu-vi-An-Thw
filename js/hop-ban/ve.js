@@ -1,7 +1,7 @@
 /* Giao diện hợp bàn trong khối #so-sanh. Chỉ vẽ; phần tính ở tinh.js. */
 (function (TV) {
   var HB = TV.hopBan, KHOA = "ml.hopban", cuoi = null;
-  var NHAN = { tamhop: "Đối chiếu cung (Tam Hợp)", phi: "Phi Tinh (ngoài bài giảng)", baigiang: "Bài giảng", ungdung: "Ứng dụng ghép" };
+  var NHAN = { tamhop: "Đối chiếu cung (Tam Hợp)", phi: "Phi Tinh (ngoài bài giảng)", baigiang: "Bài giảng", ungdung: "Ứng dụng ghép", batu: "Tử Bình · ứng dụng ghép" };
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function ul(a) { return "<ul>" + a.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }
@@ -38,6 +38,15 @@
       muc("Điểm mạnh khi phối hợp", tt.manh) + muc("Điểm dễ vướng", tt.vuong) + muc("Ba việc nên làm ngay", tt.viec) + "</article>";
   }
 
+  // Hai Tứ Trụ đặt cạnh nhau; lỗi ở phần này không được làm mất phần Tử Vi.
+  function khoiBatTu(A, B, ten, khoaCap) {
+    if (!HB.batTu || !window.BT || !window.MLStore) return "";
+    try {
+      var kq = HB.batTu(MLStore.sangBatTu(A.hs), MLStore.sangBatTu(B.hs), ten[0], ten[1]);
+      return '<p><small>Cách định Dụng Thần: Tử Bình (phù ức, điều hầu). Cách khác có thể cho kết luận ngược. Đây không phải chấm điểm.</small></p>' + ul(kq.tru) + kq.the.map(function (t) { return the(t, khoaCap); }).join("");
+    } catch (e) { console.error(e); return "<p>Chưa đối chiếu được Bát Tự cho cặp này.</p>"; }
+  }
+
   function khoiNet(kq, ten) {
     return '<article class="hb-the"><h5>Năm nét tính cách trong quan hệ ' + nhan("baigiang") + '</h5><div class="hb-cuon"><table><tr><th>Nét</th><th>' + esc(ten[0]) + "</th><th>" + esc(ten[1]) + "</th></tr>" +
       kq.net[0].map(function (n, i) {
@@ -68,7 +77,7 @@
     o.innerHTML = '<div class="hb-bao-cao"><h4>' + esc(A.ten) + " và " + esc(B.ten) + " · " + esc(kq.nhom.ten) + "</h4><p><i>" + esc(kq.nhom.hoi) + "</i></p>" +
       (bao.length ? '<div class="hb-canh"><b>⚠ Dữ liệu giờ sinh cần để ý</b>' + ul(bao) + "</div>" : "") + khoiTom(HB.tomTat(kq, ten[0], ten[1])) +
       "<p><small>Cung nên đọc cho nhóm này: " + esc(kq.nhom.xet.join(", ")) + ". Đây là gợi ý để hiểu nhau, không phải điều đã định.</small></p>" +
-      gap("Đối chiếu cung theo vai trò (" + kq.cheo.length + " cặp)", kq.cheo.map(function (t) { return the(t, k); }).join("")) + gap("Năm nét tính cách", khoiNet(kq, ten)) +
+      gap("Đối chiếu cung theo vai trò (" + kq.cheo.length + " cặp)", kq.cheo.map(function (t) { return the(t, k); }).join("")) + gap("Năm nét tính cách", khoiNet(kq, ten)) + gap("Bát Tự: hai Tứ Trụ đặt cạnh nhau", khoiBatTu(A, B, ten, k)) +
       gap("Góc nhìn chung", '<article class="hb-the">' + goc.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + ul(g.y); }).join("") + "</article>") +
       "<details class=\"hb-sau\"><summary>Phi Tinh hai chiều: " + esc(A.ten) + " → " + esc(B.ten) + " và ngược lại</summary>" + bangPhi(kq.phiAB, ten[0], ten[1], k) + bangPhi(kq.phiBA, ten[1], ten[0], k) + "</details>" +
       "<details class=\"hb-sau\"><summary>Dòng Tứ Hóa trong từng lá số</summary>" + khoiLien(kq.xuyenLien[0], kq.tuHoa[0], A.ten) + khoiLien(kq.xuyenLien[1], kq.tuHoa[1], B.ten) + "</details>" +
