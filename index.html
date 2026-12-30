@@ -165,7 +165,7 @@
     <section id="hop-ban" class="mt-6" hidden aria-label="Hợp bàn">
       <details class="cd-ghi" id="so-sanh"><summary>Hợp bàn với một người khác</summary>
         <p>Muốn xem quan hệ giữa bạn (lá số đang mở) và một người, hãy nhập lá số của người đó. Mọi tính toán nằm trên máy bạn.</p>
-        <form id="hb-phieu" class="hb-phieu" novalidate>
+        <form id="hb-phieu" class="hb-phieu" novalidate onsubmit="return false">
           <label>Quan hệ <select id="ss-loai"></select></label>
           <p id="ss-ai"></p>
           <label id="hb-vai-o" hidden>Vai của bạn <select id="hb-vai"></select></label>
@@ -280,7 +280,7 @@
       <ul id="dsla-ul" class="dsla-ul"></ul>
       <p class="dsla-ghi">Lưu ngay trên trình duyệt này, không gửi đi đâu. Xóa dữ liệu trình duyệt sẽ mất danh sách.</p>
     </section>
-    <form id="form" novalidate>
+    <form id="form" novalidate onsubmit="return false">
       <label>Tên hiển thị <small>không bắt buộc</small>
         <input id="ten" type="text" autocomplete="off" maxlength="40">
       </label>
@@ -365,12 +365,12 @@
 <script src="js/hop-ban/tinh.js?v=4"></script>
 <script src="js/hop-ban/canh-bao-gio.js?v=1"></script>
 <script src="js/hop-ban/tom-tat.js?v=2"></script>
-<script src="js/hop-ban/hoi-dap.js?v=4"></script>
+<script src="js/hop-ban/hoi-dap.js?v=5"></script>
 <script src="battu/js/coso.js?v=46"></script>
 <script src="battu/js/thansat.js?v=46"></script>
 <script src="battu/js/laso.js?v=46"></script>
 <script src="js/hop-ban/bat-tu.js?v=4"></script>
-<script src="js/hop-ban/ve.js?v=8"></script>
+<script src="js/hop-ban/ve.js?v=9"></script>
 <script src="js/cach-dac-biet.js?v=2"></script>
 <script src="js/cachCuc.js?v=3"></script>
 <script src="js/careers.js?v=2"></script>

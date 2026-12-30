@@ -126,5 +126,14 @@ for (let i = 0; i < 140; i++) {
 console.log("Phân bố:", JSON.stringify(dem));
 kt("câu khi nào đủ ba năm " + te2.slice(0, 300), !te2);
 
+// Câu báo "chưa thấy" không được mang dấu ✔ hay ⚠.
+let te3 = "";
+for (let i = 0; i < 600 && !te3; i++) {
+  const x = lap(1945 + ((i * 7) % 75), 1 + ((i * 5) % 12), 1 + ((i * 11) % 28), (i * 13) % 24), y = lap(1950 + ((i * 3) % 60), 1 + (i % 12), 1 + ((i * 7) % 28), (i * 5) % 24);
+  const n = HB.NHOM[i % 7], h = HB.hoiDap(HB.tinh(x, y, n.id, "An", "Bình"), x, y, "An", "Bình", n.id, "", 2026)[0];
+  if (h.y.some((s) => /^[✔⚠] Chưa thấy/.test(s))) te3 = h.y.join(" | ");
+}
+kt("câu trống không mang dấu " + te3, !te3);
+
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

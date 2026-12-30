@@ -69,7 +69,7 @@
     var goc = TV.soHai(A.la, B.la, A.ten, B.ten).concat(TV.boSung.hai(A.la, B.la, A.ten, B.ten));
     var gap = function (ten, noiDung) { return '<details class="hb-sau"><summary>' + ten + "</summary>" + noiDung + "</details>"; };
     var nay = new Date(), namAm = window.BT && BT.lich ? BT.lich.solar2Lunar(nay.getDate(), nay.getMonth() + 1, nay.getFullYear(), 7) : null;
-    var hd = HB.hoiDap(kq, A.la, B.la, A.ten, B.ten, loai, vai, namAm && (namAm.year || namAm.y || namAm[2])).map(function (t) { return the(t, k); }).join("");
+    var hd = HB.hoiDap(kq, A.la, B.la, A.ten, B.ten, loai, vai, namAm && namAm.y).map(function (t) { return the(t, k); }).join("");
     o.innerHTML = '<div class="hb-bao-cao"><h4>' + esc(ten[0]) + " và " + esc(ten[1]) + " · " + esc(kq.nhom.ten) + "</h4>" +
       (bao.length ? '<div class="hb-canh"><b>⚠ Dữ liệu giờ sinh cần để ý</b>' + ul(bao) + "</div>" : "") + '<div class="hb-hoi">' + hd + "</div>" +
       "<p><small>Các câu trả lời là gợi ý ứng dụng ghép từ hai lá số, không phải điều đã định.</small></p>" +

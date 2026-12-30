@@ -285,7 +285,7 @@
     h += '<div class="buoc"><h4>Bước 4 – Điều gì đang làm lá số mất cân bằng?</h4>' + p(b4) + '</div>';
     h += '<div class="buoc"><h4>Bước 5 – Chọn dụng thần: ' + tagHanh(dt.dung) + ', hỷ thần: ' + tagHanh(dt.hy) + '</h4>' + p(b5) + '</div>';
     h += '<div class="buoc"><h4>Bước 6 – Kỵ thần</h4>' + p(b6 + (dt.phep === 'tb' ? '' : ' Bài giảng: hành nào <b>thừa mứa</b> đến mức phá cân bằng các hành khác thì thành kỵ thần – kể cả Quan Sát, Ấn… vốn là thần tốt.')) + '</div>';
-    if (dt.phep === 'tb') h += p('<small class="mota">Đang dùng cách Tử Bình (phù ức, điều hậu), chưa xét thông quan và bệnh dược. Bài giảng còn có cách đếm thừa, thiếu, có thể cho kết quả ngược lại; đổi ở “Tùy chọn nâng cao” trong phần nhập thông tin.</small>');
+    if (dt.phep === 'tb') h += p('<small class="mota">Đang dùng cách Tử Bình (phù ức, điều hậu), chưa xét bệnh dược; thông quan chỉ nêu thêm khi có. Bài giảng còn có cách đếm thừa, thiếu, có thể cho kết quả ngược lại; đổi ở “Tùy chọn nâng cao” trong phần nhập thông tin.</small>');
     else if (dt.trungHoa) h += p('<small class="mota">Thân trung hòa nên phù ức chưa kết luận được; phần này tạm dùng cách thừa, thiếu.</small>');
     // 3 tiêu chuẩn chọn hỷ thần của bài giảng (buổi 16, 19)
     var tc1 = dt.dieuHau ? dt.dieuHau.ghiChu : 'Mùa sinh không chèn ép Nhật chủ đáng kể – tiêu chuẩn này không đòi hỏi thêm hành nào.';
@@ -300,7 +300,7 @@
       '<ol class="dk-list"><li><b>Theo tháng sinh</b> – chọn hành làm dịu sức ép của mùa sinh lên Nhật chủ: ' + tc1 + '</li>' +
       '<li><b>Theo thừa – thiếu</b> – chọn hành vừa làm hao hành thừa vừa bù hành thiếu (ví dụ trong bài giảng: Giáp Mộc, Hỏa nhiều, thiếu Kim → Thổ là hỷ thần vì Thổ hút bớt Hỏa và sinh Kim): ' + (dt.phep === 'tb' ? 'đây là cách thứ hai, lá số này đang đọc theo Tử Bình ở các bước trên.' : 'kết quả là các bước 4–5 ở trên → ' + tagHanh(dt.dung) + ', ' + tagHanh(dt.hy) + '.') + '</li>' +
       '<li><b>Theo công việc hiện tại</b> – mỗi hoàn cảnh cần một nhóm thập thần khác nhau:<ul>' +
-      nghe.map(function (n) { return '<li>' + n[0] + ': cần ' + n[2] + ' → ' + n[1].map(function (g) { return tagHanh(H(g)); }).join(' + ') + '</li>'; }).join('') +
+      nghe.map(function (n) { var ky = n[1].filter(function (g) { return [].concat(dt.ky || []).indexOf(H(g)) >= 0; }); return '<li>' + n[0] + ': cần ' + n[2] + ' → ' + n[1].map(function (g) { return tagHanh(H(g)); }).join(' + ') + (ky.length ? ' <i>(' + ky.map(function (g) { return cs.HANH[H(g)]; }).join(', ') + ' đang là kỵ thần: công việc đòi hỏi, nhưng tốn sức hơn)</i>' : '') + '</li>'; }).join('') +
       '</ul></li></ol>' +
       p('<i>Tiêu chuẩn 1 và 2 chỉ đúng cho lá số gốc. Khi đi qua mỗi đại vận, tỷ trọng ngũ hành thay đổi nên hỷ thần cũng có thể đổi – xem ghi chú trong từng đại vận.</i>') +
       p('Tự kiểm chứng: bài giảng nói hỷ thần thường là <b>những thứ bản năng bạn tự tìm đến</b> – màu sắc, hoạt động tự nhiên muốn có. Hãy để ý những năm/vận mang hành ' + cs.HANH[dt.dung] + ' và ' + cs.HANH[dt.hy] + ' bạn có thấy dễ thở, năng động hơn không.') + '</div>';
@@ -541,7 +541,9 @@
     if (canAn.length) cb.push('Cách học hợp với bạn theo can đóng vai Ấn: ' + canAn.map(function (c) { return '<b>' + cs.CAN[c] + '</b> – ' + T.hocTheoAn[c]; }).join('; ') + '.');
     else cb.push('Lá số không có Ấn: thường học qua làm – thử, sai rồi rút ra.');
     ls.nhom.forEach(function (v, n) {
-      if (v >= 30) cb.push(T.canBang[n]);
+      var dtc = ls.dungThan, loi = [].concat(dtc.dung, dtc.hy === undefined || dtc.hy === null ? [] : dtc.hy).indexOf(mod(cs.CAN_HANH[ls.nhatChu] + n, 5)) >= 0;
+      // (Mình suy ra, chờ duyệt) Câu 'Lưu ý' khi lời bớt dùng rơi đúng hành dụng, hỷ.
+      if (v >= 30) cb.push(T.canBang[n] + (loi ? ' <i>Lưu ý: hành của nhóm này đang là dụng hoặc hỷ thần của lá số. Lời khuyên ở dòng này nhắm vào lối nghĩ khi dùng quá đà, không phải bảo bạn tránh hành đó.</i>' : ''));
       else if (v < 4 && T.boNhom[n]) cb.push('Nuôi thêm ' + cs.NHOM[n] + ': ' + T.boNhom[n] + '.');
     });
     out += '<h4>Cách học và cân bằng (buổi 17–21)</h4>' + li(cb);
@@ -832,6 +834,12 @@
     var kd = function (t) { var n = nhomChi(t.chi); return T.kinhDoanhChi[n] + (n === 'chinh' ? ' – ' + T.kinhDoanhChinh[t.chi] + '.' : ''); };
     out.push('Chiến lược kinh doanh theo chi tháng ' + cs.CHI[ls.tru[1].chi] + ' (buổi 7): ' + kd(ls.tru[1]) + (g && g.chi !== ls.tru[1].chi ? ' Nếu làm sản xuất, xét thêm chi giờ ' + cs.CHI[g.chi] + ': ' + kd(g) : ''));
     var dt = ls.dungThan;
+    // (Mình suy ra, chờ duyệt) Câu 'Gộp lại' và ghi chú 'đang là kỵ thần' ở mục theo công việc.
+    // Gộp ba cách đọc nghề: ngành trùng giữa dụng, hỷ thần và Nhật chủ đáng xét trước.
+    var tach = function (s) { return String(s).toLowerCase().split(/[,–.]/).map(function (x) { return x.trim(); }).filter(Boolean); };
+    var theoHanh = tach(T.hanh[dt.dung].nghe + ', ' + T.hanh[dt.hy].nghe);
+    var trung = tach(T.can[ls.nhatChu].congViec).filter(function (x, i, a) { return theoHanh.indexOf(x) >= 0 && a.indexOf(x) === i; });
+    out.unshift('<b>Gộp lại</b> (app gộp ba cách đọc dưới đây): ' + (trung.length ? 'nên xét trước <b>' + trung.join(', ') + '</b> vì vừa thuộc hành dụng hoặc hỷ thần, vừa hợp bản chất Nhật chủ. ' : 'ngành chọn theo dụng, hỷ thần; bản chất Nhật chủ cho biết nên làm theo cách nào. ') + 'Vai trò trong ngành thì theo nhóm thập thần mạnh nhất: ' + motaNhom[ds[0][1]].replace(/^[^:]*: /, ''));
     out.push('Theo dụng thần ' + cs.HANH[dt.dung] + ': ' + T.hanh[dt.dung].nghe + '. Hỷ thần ' + cs.HANH[dt.hy] + ': ' + T.hanh[dt.hy].nghe + '.');
     out.push('Theo bản chất Nhật chủ ' + cs.CAN[ls.nhatChu] + ': ' + T.can[ls.nhatChu].congViec);
     return sec('su-nghiep', 'Sự nghiệp – Tài chính', li(out), 'Cả 10 thập thần đều có thể dùng để xét tài chính, không chỉ riêng Tài tinh.');
@@ -877,6 +885,23 @@
     'Chính Ấn: năm học hành, bằng cấp, được nâng đỡ; thuận nhà cửa – giấy tờ; sức khỏe được che chở.'
   ];
   var LV_TRU = { 0: 'gốc gác, cha mẹ, việc đi xa', 1: 'công việc, cấp trên, đồng nghiệp, đối tác', 2: 'bản thân và người hôn phối', 3: 'con cái, cấp dưới, sản phẩm, đầu tư' };
+
+  // Bộ ba tam hợp, tam hội mà chữ b của vận/năm ghép đủ cùng lá gốc (them: chi của đại vận khi xét lưu niên).
+  function boBaVan(ls, b, them) {
+    var co = ls.tru.filter(Boolean).map(function (t) { return t.chi; }).concat(them || []), ra = [];
+    [['tam hợp', cs.TAM_HOP], ['tam hội', cs.TAM_HOI]].forEach(function (nhom) {
+      nhom[1].forEach(function (th) {
+        var ba = th.slice(0, 3), du = function (ds) { return ba.every(function (c) { return ds.indexOf(c) >= 0; }); };
+        if (ba.indexOf(b) >= 0 && !du(co) && du(co.concat([b]))) ra.push({ ten: nhom[0] + ' ' + cs.HANH[th[3]], hanh: th[3], chi: ba.map(function (c) { return cs.CHI[c]; }).join('–') });
+      });
+    });
+    return ra;
+  }
+  // (Mình suy ra, chờ duyệt) Lời khuyên kèm bộ ba vận/năm: nên giữ sức hay có lợi là app suy từ hành dụng, kỵ.
+  function cauBoBa(ls, x, khi, voi) {
+    var d = BT.ls.diemHanh(ls, x.hanh);
+    return '<b>Đủ ' + x.ten + ' (' + x.chi + ')</b> ' + voi + ': khí ' + cs.HANH[x.hanh] + ' gom rất mạnh trong ' + khi + (d > 0 ? ', là hành có lợi với bạn.' : (d < 0 ? ', là hành bất lợi với bạn, nên giữ sức và đừng làm quá.' : '.')) + ' Mức đánh giá chung chưa tính bộ ba này.';
+  }
 
   function danhGiaTru(ls, s, b) {
     var d1 = BT.ls.diemHanh(ls, cs.CAN_HANH[s]);
@@ -953,6 +978,7 @@
         out.push('<b>Can xung trụ ' + vt + '</b>: va chạm ở bề mặt trong ' + LV_TRU[x.b] + '.');
       }
     });
+    boBaVan(ls, b).forEach(function (x) { out.push(cauBoBa(ls, x, tenVanThuong(loai), 'cùng lá số gốc')); });
     // Không vong
     if (ls.khongVong.indexOf(b) >= 0) out.push('<b>Rơi vào Không vong</b>: kế hoạch dễ hụt hẫng, nên tránh đầu tư vào thứ vô hình, thiếu kiểm chứng.');
     var sao = BT.ts.saoTrenTru(ls, s, b, loai).map(function (x) { return x.ten; });
@@ -1089,6 +1115,8 @@
     if (sat) them.push(sat.txt);
     if (tamTai(ls, tn.chi)) them.push('<b>Năm Tam tai</b> theo chi năm sinh: nên thận trọng các việc lớn, giữ sức khỏe, tránh liều lĩnh.');
     if (dv) {
+      var rieng = boBaVan(ls, tn.chi).map(function (x) { return x.ten; });
+      boBaVan(ls, tn.chi, [dv.chi]).filter(function (x) { return rieng.indexOf(x.ten) < 0; }).forEach(function (x) { them.push(cauBoBa(ls, x, 'năm này', 'cùng lá số gốc và đại vận')); });
       var q = BT.ls.tuongTacVoiLaSo({ tru: [dv] }, tn.can, tn.chi).filter(function (x) { return x.tang !== 'can' || x.q.loai === 'xung'; });
       q.forEach(function (x) {
         if (x.tang === 'chi' && x.q.loai === 'xung') them.push('Lưu niên <b>xung đại vận</b> (' + cs.CHI[tn.chi] + '–' + cs.CHI[dv.chi] + '): năm bản lề, nhiều thay đổi trong xu hướng của cả vận.');
@@ -1115,6 +1143,7 @@
       var tn = BT.ls.truNam(y), dg = danhGiaTru(ls, tn.can, tn.chi);
       var ghi = dg.qh.filter(function (x) { return x.tang === 'tru' || (x.tang === 'chi' && ['xung', 'pha', 'hai', 'hinh', 'tuhinh', 'luchop'].indexOf(x.q.loai) >= 0); })
         .map(function (x) { return x.tang === 'tru' ? (x.q.loai === 'phucngam' ? 'Phục ngâm ' : 'TKĐX ') + VI_TRI[x.b] : nhanQuanHe(x.q) + ' ' + VI_TRI[x.b]; });
+      boBaVan(ls, tn.chi).forEach(function (x) { ghi.push('Đủ ' + x.ten); });
       if (tamTai(ls, tn.chi)) ghi.push('Tam tai');
       if (satKhiNhuoc(ls, tn.can, tn.chi, BT.ls.daiVanTaiNam(ls, y))) ghi.push('<b>Thất Sát: để ý an toàn</b>');
       h += '<tr class="ln-row" data-y="' + y + '"><td>' + y + '</td><td>' + gz(tn.can, tn.chi) + '</td><td>' + (y - ls.input.y) + '</td><td>' + cs.THAP_THAN_TAT[cs.thapThan(ls.nhatChu, tn.can)] + ' / ' + cs.THAP_THAN_TAT[cs.thapThan(ls.nhatChu, cs.TANG_CAN[tn.chi][0][0])] + '</td><td>' + (ghi.join(', ') || '—') + '</td><td><span class="pill ' + dg.lop + '">' + dg.muc + '</span></td></tr>';

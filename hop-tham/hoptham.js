@@ -281,6 +281,7 @@
   function buoc1(kq) {
     var bt = kq.bt, tv = kq.tv, nh = cs.CAN_HANH[bt.nhatChu], ad = BT.lg.amDuong(bt);
     var tru = bt.tru.map(function (t, i) {
+      if (!t) return [NHAN_TRU[i], "–", "–", "chưa rõ giờ sinh", "–"];
       return [NHAN_TRU[i], '<b class="h' + cs.CAN_HANH[t.can] + '">' + CAN[t.can] + "</b> <b class=\"h" + cs.CHI_HANH[t.chi] + '">' + CHI[t.chi] + "</b>", esc(t.napAm), i === 2 ? "Nhật chủ" : esc(cs.THAP_THAN[t.thapThanCan] || ""),
         t.tangCan.map(function (x) { return CAN[x.can]; }).join(", ")];
     });

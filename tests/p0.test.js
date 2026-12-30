@@ -128,5 +128,16 @@ kiem("không có lời phán cứng, hù dọa", !/yểu|khắc chồng|khắc v
   }
   kiem("Bát Tự: luận 300 lá không lỗi chữ " + loi, !loi);
 }
+// Bộ ba tam hội do vận, năm ghép đủ phải được nêu; phần sự nghiệp có câu gộp.
+{
+  const ls = BT.ls.lapLaSo({ y: 1988, m: 6, d: 5, h: 14, mi: 10, gioi: "nu", kinhDo: 105.85, khongGio: false });
+  const nam = BT.lg.luuNien(ls, 2026).replace(/<[^>]+>/g, "");
+  kiem("Bính Ngọ ghép đủ tam hội Hỏa", nam.includes("Đủ tam hội Hỏa (Tỵ–Ngọ–Mùi)"));
+  const dv = ls.daiVan.ds.findIndex((t) => t.can === 0 && t.chi === 2);
+  const van = BT.lg.chiTietDaiVan(ls, dv).replace(/<[^>]+>/g, "");
+  const het = BT.lg.tatCa(ls).replace(/<[^>]+>/g, "");
+  kiem("vận Giáp Dần ghép đủ tam hội Mộc", van.includes("Đủ tam hội Mộc (Dần–Mão–Thìn)"));
+  kiem("sự nghiệp có câu gộp", het.includes("Gộp lại (app gộp ba cách đọc dưới đây)"));
+}
 console.log("Đạt " + dat + ", hỏng " + hong);
 if (hong) Deno.exit(1);

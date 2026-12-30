@@ -73,7 +73,8 @@
     var ra = [], them = function (id, hoi, y) { ra.push({ id: "HB-HD-" + id, tieuDe: hoi, y: y, goiY: [], canLuuY: false }); };
 
     them("HOP", tenA + " và " + tenB + " có hợp không?",
-      tt.manh.map(function (x) { return "✔ " + x; }).concat(tt.vuong.map(function (x) { return "⚠ " + x; })));
+      // Câu "chưa thấy..." không phải điểm mạnh hay chỗ vướng nên không gắn dấu.
+      tt.manh.map(function (x) { return (tt.cungManh.length ? "✔ " : "") + x; }).concat(tt.vuong.map(function (x) { return (tt.cungVuong.length ? "⚠ " : "") + x; })));
 
     var taNguoi = function (ten, ds) {
       return ds.length ? ds.map(function (n) { return ten + " " + NET[n][0] + "."; }) : [ten + " không nổi rõ nét nào trong các nét dễ gây va chạm mà ứng dụng xét."];
