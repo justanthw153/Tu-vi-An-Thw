@@ -484,6 +484,7 @@
     manh: ["Sao ở {cung} sáng: khi có biến động, bạn đứng vững hơn và thường không quá nặng.", "VH-03, VH-07"],
     catTinh: ["{sao} ở tam hợp Mệnh, Tài, Quan: bạn dễ có người giúp và dễ phát triển hơn khi chịu mở lời.", "BỘ-02"],
     ham: ["{sao} hãm ở {cung}: sao không mất năng lực mà chỉ không ổn định. Quyết định liên quan đến khía cạnh này nên cân nhắc nhiều lần.", "HÃM-02"],
+    hamNhieu: ["{ds}: sao không mất năng lực mà chỉ không ổn định. Quyết định liên quan đến những khía cạnh này nên cân nhắc nhiều lần.", "HÃM-02"],
     khongKiep: ["{sao} ở {cung}: điều bạn đạt được ở khía cạnh này có thể kèm cảm giác khó chịu, và nên kiểm kỹ trước khi đặt nhiều vào đó.", "ST-03, ST-08"],
     nhieuSat: ["{cung} có từ ba sát tinh trở lên: đây là nơi bạn trưởng thành qua va chạm. Có sao tốt dẫn dắt thì tính tốt của sát tinh lộ ra nhiều hơn.", "ST-04, ST-08"],
     doc: { hoaKy: "Hóa Kỵ nằm ở đây", ham: "có sao hãm ở cung quan trọng", than: "Thân cư ở đây", menh: "cung gốc của lá số", sat: "có nhiều sát tinh" },
@@ -587,11 +588,13 @@
     } else deY.push(TH.chuaKy);
     var quanTrong = tamMenh.slice();
     if (quanTrong.indexOf(iT) < 0) quanTrong.push(iT);
+    var dsHam = [], viTriHam = 0;
     quanTrong.forEach(function (i) {
       var c = la.cung[i];
       var ham = c.sao.filter(function (s) { return s.doSang === "H"; }).map(function (s) { return s.ten; });
       if (ham.length) {
-        deY.push([dien(TH.ham[0], { sao: noi(ham), cung: c.ten }), TH.ham[1]]);
+        if (!dsHam.length) viTriHam = deY.length;
+        dsHam.push({ sao: noi(ham), cung: c.ten });
         themDoc(c.ten, TH.doc.ham);
       }
       var kk = c.phu.filter(function (p) { return p.ten === "Địa Không" || p.ten === "Địa Kiếp"; }).map(function (p) { return p.ten; });
@@ -601,6 +604,9 @@
         themDoc(c.ten, TH.doc.sat);
       }
     });
+    // Gộp mọi cung có sao hãm vào một câu để đuôi câu không lặp theo số cung.
+    if (dsHam.length === 1) deY.splice(viTriHam, 0, [dien(TH.ham[0], dsHam[0]), TH.ham[1]]);
+    else if (dsHam.length) deY.splice(viTriHam, 0, [dien(TH.hamNhieu[0], { ds: dsHam.map(function (x) { return x.sao + " hãm ở " + x.cung; }).join("; ") }), TH.hamNhieu[1]]);
     if (iT !== iM) themDoc(la.thanCu, TH.doc.than);
 
     // 8. Nâng cao: sao nuôi gốc rễ, hoàn cảnh sống

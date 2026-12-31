@@ -73,6 +73,14 @@ for (let k = 0; k < 120; k++) {
     if (xau) loi += " " + xau[0] + " ở " + c.ten;
   });
   kiem(`ngăn kéo cung, lá ${inp.d}/${inp.m}/${inp.y}${loi}`, !loi);
+  // thẻ tổng quan: chỉ một câu nhắc sao hãm, và câu đó kể đủ mọi sao hãm ở Mệnh, Tài, Quan, Thân
+  const deY = TV.luanTongHop(la).deY.map((c) => c[0]);
+  const cau = deY.filter((c) => c.includes("cân nhắc nhiều lần"));
+  const iM = la.raw.menh;
+  const thieu = la.cung.filter((c, i) => c.laThan || (i - iM + 12) % 4 === 0)
+    .flatMap((c) => c.sao.filter((s) => s.doSang === "H").map((s) => s.ten))
+    .filter((t) => !(cau[0] || "").includes(t));
+  kiem(`câu sao hãm, lá ${inp.d}/${inp.m}/${inp.y}: ${cau.length} câu, thiếu ${thieu}`, cau.length <= 1 && !thieu.length);
 }
 console.log(`Đạt ${dat}, hỏng ${hong} (${n} lá số)`);
 Deno.exit(hong ? 1 : 0);
