@@ -18,7 +18,7 @@ window.TV = window.TV || {};
   function giap(la, i, sao) { return co(ten(la.cung[m12(i - 1)]), sao) || co(ten(la.cung[m12(i + 1)]), sao); }
 
   // B2-39a: gỡ Kim trước Hỏa; trong một cặp, sao manh động hơn trước.
-  // Mình suy ra: bài chưa nêu thứ tự giữa cặp Linh, Hỏa và cặp Không, Kiếp; đang xếp Linh, Hỏa trước.
+  // Sang duyệt 31/12/2026 (bài không nêu): thứ tự giữa cặp Linh, Hỏa và cặp Không, Kiếp; đang xếp Linh, Hỏa trước.
   function thuTuGo(sat) {
     var thu = loc(sat, LUC_SAT);
     if (thu.length < 2) return "";
@@ -60,7 +60,7 @@ window.TV = window.TV || {};
     return ra;
   }
 
-  // TA-03. Mình suy ra: ban ngày tính từ giờ Mão đến giờ Thân.
+  // TA-03. Sang duyệt 31/12/2026 (bài không nêu giờ): ban ngày tính từ giờ Mão đến giờ Thân.
   function chaMe(la, i) {
     var c = la.cung[i], ngay = la.raw.gio >= 3 && la.raw.gio <= 8, sat = loc(ten(c), LUC_SAT).length, ra = [];
     [["Thái Âm", "mẹ hoặc người nữ lớn trong nhà", !ngay], ["Thái Dương", "cha hoặc người nam lớn trong nhà", ngay]].forEach(function (r) {
