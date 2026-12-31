@@ -467,6 +467,7 @@
     if (iLN === van.cungTieuVan) trung.push("lưu niên và tiểu vận");
     if (iLN === van.cungLuuThaiTue) trung.push("Lưu Thái Tuế và lưu niên");
     kq.trung = trung.length ? [[dien(TRUNG.mo[0], { ds: noi(trung) }), TRUNG.mo[1]], TRUNG.nghiem] : [];
+    kq.hoaTrung = TV.hoaTrung ? TV.hoaTrung(la, van) : [];
     var dsNam = namTrung(la, iDV);
     kq.namTrung = dsNam.length ? [dien(TRUNG.ds, { ds: dsNam.join("; ") }), TRUNG.dsMa] : null;
 

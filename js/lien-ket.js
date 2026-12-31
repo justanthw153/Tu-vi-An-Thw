@@ -82,6 +82,8 @@ window.TV = window.TV || {};
     var satD = satTrong(d);
     ra.push("Cung xung chiếu " + d.ten + " (" + sao + ") là bối cảnh bên ngoài ập tới và cũng là điều bạn muốn hướng tới." +
       (satD.length ? " Có " + satD.join(", ") + " ở đó: đây là chuyện bất đắc dĩ từ bên ngoài ập vào." : ""));
+    var ke = function (j) { var x = la.cung[j]; return x.ten + " (" + (tenSao(x).length ? tenSao(x).join(", ") : "vô chính diệu") + ")"; };
+    ra.push("Tam hợp " + ke((i + 4) % 12) + " và " + ke((i + 8) % 12) + " cùng một mạch, góp sức trực tiếp cho cung này. Nhị hợp " + ke((13 - i + 12) % 12) + " bổ trợ ngầm.");
     if (!c.sao.length) ra.push("Cung " + c.ten + " vô chính diệu: mượn sao cung " + d.ten + " để đọc, nhưng chỉ dùng cho cách xử lý và hướng tới, đừng luận nghề hay tiền theo nghĩa của sao đó.");
     var g1 = la.cung[(i + 11) % 12], g2 = la.cung[(i + 1) % 12];
     var kep = satTrong(g1).length && satTrong(g2).length;

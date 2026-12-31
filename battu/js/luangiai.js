@@ -414,7 +414,7 @@
       if (cs.CAN_HANH[tn.can] === k && cs.CHI_HANH[tn.chi] === k) nam.push((y + i) + ' (' + cs.CAN[tn.can] + ' ' + cs.CHI[tn.chi] + ', cả can và chi)');
       else if (cs.CHI_HANH[tn.chi] === k) nam.push((y + i) + ' (' + cs.CAN[tn.can] + ' ' + cs.CHI[tn.chi] + ')');
     }
-    var van = ls.daiVan.ds.filter(function (v) { return v.namBatDau + 9 >= y && (cs.CAN_HANH[v.can] === k || cs.CHI_HANH[v.chi] === k); }).slice(0, 2)
+    var van = ls.daiVan.ds.filter(function (v) { return v.namBatDau + 9 >= y && v.namBatDau <= y + 30 && (cs.CAN_HANH[v.can] === k || cs.CHI_HANH[v.chi] === k); }).slice(0, 2)
       .map(function (v) { return cs.CAN[v.can] + ' ' + cs.CHI[v.chi] + ' (' + v.namBatDau + '–' + (v.namBatDau + 9) + ')'; });
     return { ten: cs.HANH[k], vi: vi.join(', '), nhom: nhom, lanAt: hh.thua, kyNhom: T.kyNhom[nhom], coQuan: hh.coQuan, mau: hh.mau, huong: hh.huong, ra: ra, nam: nam, van: van };
   }

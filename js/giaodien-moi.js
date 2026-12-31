@@ -325,9 +325,11 @@
     $("nghe-cach").innerHTML = TV.htmlNghe(tt.la, tt.nangCao);
     var the = TV.htmlTongQuan4(tt.la, tt.van), mo = tt.nangCao && moGoc;
     $("tq-day").hidden = !mo;
-    if (!tt.nangCao) { $("tq-luoi").innerHTML = the; return; }
-    if (!mo) { $("tq-luoi").innerHTML = the + '<p class="goi-nang-cao md:col-span-2"><button type="button" class="nut-xem" data-so-sanh>So sánh góc nhìn khác</button></p>'; return; }
-    var h = the;
+    // Bốn thẻ trả lời "bạn là người thế nào, năm nay ra sao" đứng ngay dưới lá số, không nằm cuối trang.
+    $("tq4-dau").innerHTML = the;
+    if (!tt.nangCao) { $("tq-luoi").innerHTML = ""; return; }
+    if (!mo) { $("tq-luoi").innerHTML = '<p class="goi-nang-cao md:col-span-2"><button type="button" class="nut-xem" data-so-sanh>So sánh góc nhìn khác</button></p>'; return; }
+    var h = "";
     if (TV.lqlNoiBat) {
       var nb = TV.lqlNoiBat(tt.la, true), thay = {}, ln = [];
       nb.forEach(function (x) { var k = x.cung + "|" + x.e.t; if (!thay[k] && ln.length < 14) { thay[k] = 1; ln.push(x); } });
@@ -567,6 +569,8 @@
     var tt = G().trangThai;
     var mo = moi ? [] : Array.prototype.map.call(document.querySelectorAll(".cd-the[open]"), function (e) { return e.getAttribute("data-cd"); });
     $("ho-so").innerHTML = TV.htmlHoSo(tt.la, tt.nangCao);
+    if (moi) $("khung-khoi").open = !!tt.nangCao;
+    $("khung-la").innerHTML = TV.khungLaSo(tt.la).map(function (x) { return "<div><h5>" + x.ten + "</h5><p>" + x.y + "</p></div>"; }).join("");
     var hnMo = Array.prototype.map.call(document.querySelectorAll(".hn[open]"), function (e) { return e.getAttribute("data-hn"); });
     $("hoi-nhanh").innerHTML = TV.htmlHoiNhanh(tt.la, tt.nangCao, namNay(), moi ? [] : hnMo);
     $("cd-luoi").innerHTML = TV.htmlChuDe(tt.la, tt.van, tt.nangCao, mo);

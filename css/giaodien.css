@@ -862,3 +862,17 @@ table.hb-phi .hb-xau { background: #f9e3df; }
 .hb-hoi .hb-the:first-child { background: #fbf4e6; border-color: #B4833E; }
 .hb-can-cu { margin-top: 12px; border-top: 1px dashed var(--ke-dam); padding-top: 8px; }
 .hb-can-cu > summary { font-weight: 600; cursor: pointer; }
+.ho-so-phu { display: block; font: 400 13px var(--sans); color: var(--chu-3); }
+.ml-gap summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 6px 0; }
+.ml-luoi { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ml-luoi li { border: 1px solid #E5DCCB; border-radius: 10px; padding: 8px 10px; display: grid; gap: 2px; font-size: 13px; line-height: 1.45; }
+.ml-luoi small { color: var(--chu-3); }
+.ml-cat { color: #2F6B3A; }
+.ml-xau { color: #A33324; }
+.tq4-dau { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+#khung-khoi summary { cursor: pointer; }
+.tq4-noi { margin: 8px 2px 0; font-size: 14px; }
+.tq4-noi a { color: #B83B2B; font-weight: 600; }
+
+.ml-them { margin: 0 0 10px; padding-left: 18px; }
+.ml-them li { margin-bottom: 6px; }

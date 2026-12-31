@@ -94,6 +94,13 @@ window.TV = window.TV || {};
       if (b) them(b[0] === "m" ? m : t, 10, b[1], b[2]);
     });
 
+    // ST-05, 23: Tham Lang dùng Linh, Hỏa; Phá Quân dùng Không, Kiếp; Thất Sát dùng Kình, Đà (dùng được sức, không làm sao hiền đi).
+    var LAM_CHU = { "Tham Lang": ["Hỏa Tinh", "Linh Tinh"], "Phá Quân": ["Địa Không", "Địa Kiếp"], "Thất Sát": ["Kình Dương", "Đà La"] };
+    c.sao.forEach(function (s) {
+      var co = (LAM_CHU[s.ten] || []).filter(coSao);
+      if (co.length) them(m, 30, "suc-bat", s.ten + " làm chủ được " + co.join(", ") + ": sức mạnh của " + (co.length > 1 ? "các sao" : "sao") + " này dùng được thành sức bật, tính quyết liệt vẫn còn");
+    });
+
     // Tổ hợp cần đọc theo ngữ cảnh, không cộng từng sao
     var sao = function (ten) { return c.sao.filter(function (s) { return s.ten === ten; })[0]; };
     var am = sao("Thái Âm"), duong = sao("Thái Dương"), vu = sao("Vũ Khúc"), goi = null;

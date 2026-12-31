@@ -381,7 +381,10 @@
     html += '<div class="ct-the"><h4><i></i>Sao chính</h4>' + chinh + "</div>";
     html += '<div class="ct-the"><h4><i></i>Tương tác</h4><div class="grid gap-2">' +
       '<div class="lien-nhom"><small>Tam hợp</small>' + chip(m12(i + 4), "tam") + chip(m12(i + 8), "tam") + "</div>" +
-      '<div class="lien-nhom"><small>Xung chiếu</small>' + chip(m12(i + 6), "xung") + "</div>";
+      '<div class="lien-nhom"><small>Xung chiếu</small>' + chip(m12(i + 6), "xung") + "</div>" +
+      '<div class="lien-nhom"><small>Nhị hợp</small>' + chip(m12(13 - i), "tam") + "</div>" +
+      '<div class="lien-nhom"><small>Giáp</small>' + chip(m12(i - 1), "tam") + chip(m12(i + 1), "tam") + "</div>" +
+      '<details class="ml-gap"><summary>Xem sáu cung cùng soi vào cung này</summary>' + TV.mangLuoiHtml(l, i) + "</details>";
     if (cat.length) html += '<div class="lien-nhom"><small>Hỗ trợ</small></div>' + nhomSao(cat);
     if (sat.length) html += '<div class="lien-nhom"><small>Cần lưu ý</small></div>' + nhomSao(sat);
     if (c.tuan || c.triet) html += '<div class="lien-nhom"><small>Tuần, Triệt</small></div><div class="nhom-sao"><span>' + [c.tuan ? "Tuần" : "", c.triet ? "Triệt" : ""].filter(Boolean).join(", ") + "</span></div>" +
@@ -572,6 +575,7 @@
         muc("SỨC KHỎE, ĐẤT DỤNG VÕ", ds(d.diaLoi)) + muc("HÒA HỢP VỚI NGƯỜI VÀ VỚI MÌNH", ds(d.nhanHoa)) + "</div>";
       if (d.tua && d.tua.length) h += muc("ĐIỂM TỰA TRONG VẬN", ds(d.tua));
       if (d.ghi.length) h += muc("NÊN CHUẨN BỊ", ds(d.ghi));
+      if (TV.tamHopVan) h += muc("SAO TRƯỚC, SAO SAU", ds([TV.tamHopVan(l, d.i)]));
       h += "</article>";
     }
     var t = v.tieuVan, cT = l.cung[l.cung.map(function (c) { return c.ten; }).indexOf(t.ten)];
@@ -584,6 +588,7 @@
       if (n.tua && n.tua.length) h += muc("ĐIỂM TỰA TRONG NĂM", ds(n.tua));
       if (n.anToan && n.anToan.length) h += muc("NÊN CHUẨN BỊ", ds(n.anToan));
       h += "</article>";
+      if (v.hoaTrung && v.hoaTrung.length) h += '<div class="lm-ghi">' + v.hoaTrung.map(function (x) { return "<p>" + x + "</p>"; }).join("") + "</div>";
       if (v.trung.length) h += '<div class="lm-ghi">' + v.trung.map(cau).join("") + "</div>";
       if (v.songSat && v.songSat.length) h += '<div class="lm-ghi">' + v.songSat.map(cau).join("") + "</div>";
     }

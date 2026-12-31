@@ -76,7 +76,7 @@
       '<details class="hb-can-cu"><summary>Vì sao nói vậy? Xem căn cứ từ hai lá số</summary>' +
       "<p><small>Cung đọc cho nhóm này: " + esc(kq.nhom.xet.join(", ")) + ".</small></p>" +
       gap("Đối chiếu cung theo vai trò (" + kq.cheo.length + " cặp)", the(HB.cungRoi(A.la, B.la, ten[0], ten[1]), k) + kq.cheo.map(function (t) { return the(t, k); }).join("")) + gap("Năm nét tính cách", khoiNet(kq, ten)) + gap("Bát Tự: hai Tứ Trụ đặt cạnh nhau", khoiBatTu(A, B, ten, k)) +
-      gap("Góc nhìn chung", '<article class="hb-the">' + goc.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + ul(g.y); }).join("") + "</article>") +
+      gap("Góc nhìn chung", '<article class="hb-the">' + goc.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + ul(g.y); }).join("") + (TV.haiMenhCuc ? "<h6>Mệnh và Cục của hai người</h6>" + ul(TV.haiMenhCuc(A.la, B.la, A.ten, B.ten)) : "") + "</article>") +
       "<details class=\"hb-sau\"><summary>Phi Tinh hai chiều: " + esc(A.ten) + " → " + esc(B.ten) + " và ngược lại</summary>" + bangPhi(kq.phiAB, ten[0], ten[1], k) + bangPhi(kq.phiBA, ten[1], ten[0], k) + "</details>" +
       "<details class=\"hb-sau\"><summary>Dòng Tứ Hóa trong từng lá số</summary>" + khoiLien(kq.xuyenLien[0], kq.tuHoa[0], A.ten) + khoiLien(kq.xuyenLien[1], kq.tuHoa[1], B.ten) + "</details></details>" +
       '<p><button type="button" class="nut-phu" id="hb-in">In báo cáo hợp bàn</button></p></div>';
