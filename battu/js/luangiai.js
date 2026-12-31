@@ -121,7 +121,7 @@
     // Tính cách theo địa chi ngày (buổi 7)
     var nhom = nhomChi(D.chi);
     out += '<h4>Tính cách theo chi ngày ' + tenChi(D.chi) + ' (buổi 7)</h4>' + li([T.chi[D.chi], 'Thuộc nhóm <b>' + T.nhomChi[nhom].ten + '</b>: ' + T.nhomChi[nhom].tc + '.']);
-    out += '<h4>Nghề nghiệp hợp với bản chất ' + c.ten + '</h4>' + p(c.congViec);
+    out += p('<small class="mota">Nghề hợp với bản chất ' + c.ten + ' được gộp chung với nghề theo dụng thần ở mục Sự nghiệp – Tài chính.</small>');
     if (c.ghiChu) out += p('<small class="mota">' + c.ghiChu + '</small>');
     return sec('nhat-chu', 'Nhật chủ & Tính cách', out, 'Thiên can ngày sinh (Nhật chủ) cho biết tư tưởng, quan điểm sống và cách bạn đối xử với những người thân thiết.');
   }
