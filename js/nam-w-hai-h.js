@@ -24,6 +24,16 @@ window.TV = window.TV || {};
     return { d: d, vi: sach(vi), dinhNghia: la0 };
   }
 
+  // Hai sao có lời giống hệt nhau (chỉ khác tên) thì gộp thành một câu.
+  function gopSao(ds) {
+    var ra = [], o = {};
+    ds.forEach(function (s) {
+      var m = /^(\S+ \S+)( [^:]*?)?(: | thuộc )(.*)$/.exec(s), k = m ? (m[2] || "") + m[3] + m[4] : s;
+      if (o[k] === undefined) { o[k] = ra.length; ra.push(s); }
+      else if (m) ra[o[k]] = ra[o[k]].replace(/^(\S+ \S+)/, "$1 và " + m[1]);
+    });
+    return ra;
+  }
   function nam2h(la, i, nangCao, tuoi) {
     var c = la.cung[i], R = TV.tongCung(la, i), G = gocCung(la, i, tuoi), L = TV.lienKet ? TV.lienKet(la, i, !!nangCao) : [];
     var S = TV.luanSau ? TV.luanSau(la, i, nangCao) : { goc: "", nhom: "", ban: [], nguoi: [], xa: [], the: [], combo: [] };
@@ -36,7 +46,8 @@ window.TV = window.TV || {};
 
     // 1. Cung này nói gì về bạn
     var TL = TV.tongLuan(la, i);
-    them("Nhìn chung cung này", "What", TL.chot);
+    // Phần "Phía đỡ, Phía dễ vướng" đã nêu đủ ở mục kết hợp bên dưới, không lặp ở đầu.
+    them("Nhìn chung cung này", "What", TL.chot.filter(function (s) { return !/^Phía /.test(s); }));
     them("Cung này nói gì về bạn", "What", [S.goc || cham("Cung " + tenCung + " nói về " + R.linhVuc), S.nhom]);
 
     them("Sao và thế kết hợp lại", "Why", TL.ban.concat(TL.gap));
@@ -54,7 +65,7 @@ window.TV = window.TV || {};
     if (!ban.length) ban = ["Bài giảng chưa có mục riêng cho sao này ở cung " + tenCung + ", nên dưới đây là tính chất chung của sao."].concat(R.manh.slice(0, 2).map(function (s) { return "Mặt mạnh: " + cham(s); }), R.than.slice(0, 2).map(function (s) { return "Cần thận trọng: " + cham(s); }));
     them("Với sao này, bạn ra sao", "What", ban.concat(S.combo));
 
-    them("Phụ tinh và sao đi cùng nói thêm", "What", S.phu.filter(function (s) { return !trungY(s, ban); }).slice(0, nangCao ? 14 : 7));
+    them("Phụ tinh và sao đi cùng nói thêm", "What", gopSao(S.phu.filter(function (s) { return !trungY(s, ban); })).slice(0, nangCao ? 14 : 7));
 
     // 4. Người xung quanh cung này
     var nguoi = S.nguoi.slice();
