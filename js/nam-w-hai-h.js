@@ -79,14 +79,22 @@ window.TV = window.TV || {};
     if (!ban.length) ban = ["Bài giảng chưa có mục riêng cho sao này ở cung " + tenCung + ", nên dưới đây là tính chất chung của sao."].concat(R.manh.slice(0, 2).map(function (s) { return "Mặt mạnh: " + cham(s); }), R.than.slice(0, 2).map(function (s) { return "Cần thận trọng: " + cham(s); }));
     them("Với sao này, bạn ra sao", "What", ban.concat(S.combo));
 
-    them("Phụ tinh và sao đi cùng nói thêm", "What", xepSao(gopSao(S.phu.filter(function (s) { return !trungY(s, ban); })), c, nangCao ? 14 : 7));
+    // Bỏ vế "; gặp <sao> thì …" khi sao đó không có trong cung đang xem.
+    var tai = c.sao.concat(c.phu).map(function (s) { return s.ten; });
+    var phuHien = xepSao(gopSao(S.phu.filter(function (s) { return !trungY(s, ban); })), c, nangCao ? 14 : 7).map(function (s) {
+      return s.replace(/; gặp ([^;.]+?) thì [^;.]*/g, function (m, sao) { return tai.indexOf(sao) < 0 ? "" : m; });
+    });
+    them("Phụ tinh và sao đi cùng nói thêm", "What", phuHien);
 
     // 4. Người xung quanh cung này
     var nguoi = S.nguoi.slice();
     if (PEOPLE[tenCung]) {
       G.d.kq.concat(G.d.ghi).forEach(function (s) { if (RX_NGUOI.test(s) && nguoi.indexOf(s) < 0 && !trungY(s, nguoi) && !trungY(s, ban)) nguoi.push(s); });
       if (!nguoi.length && !ban.some(function (s) { return RX_NGUOI.test(s); })) nguoi = nguoi.concat(S.giap(la, i, PEOPLE[tenCung].toLowerCase()));
-      them(PEOPLE[tenCung], "Who", nguoi);
+      them(PEOPLE[tenCung], "Who", nguoi.filter(function (s) {
+        var y = s.split(": ").pop().replace(/\.$/, "");
+        return !phuHien.some(function (p) { return p.indexOf(y) >= 0; });
+      }));
     }
 
     // 5. Cách xả, cách giải quyết

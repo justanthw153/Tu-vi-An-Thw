@@ -210,7 +210,7 @@ window.TV = window.TV || {};
     var kep = g[0].sat.length && g[1].sat.length;
     if (!c.sao.length || c.sao.some(function (s) { return s.ten === "Thiên Tướng"; }) || kep) {
       y.push("Hai cung giáp là " + g[0].c.ten + " (" + g[0].chinh + (g[0].sat.length ? ", " + noi(g[0].sat) : "") + ") và " + g[1].c.ten + " (" + g[1].chinh + (g[1].sat.length ? ", " + noi(g[1].sat) : "") + ")" +
-        (kep ? ": cả hai bên đều có sát tinh, bạn bị kẹp bởi người và việc xung quanh." : ": cung này phải xem kỹ hai bên vì dễ theo tác động xung quanh."));
+        (kep ? ": cả hai bên đều có sát tinh, nên mảng này dễ bị người và việc xung quanh chi phối." : ": cung này phải xem kỹ hai bên vì dễ theo tác động xung quanh."));
     }
     var ky = cungHoa(la)[3];
     if (ky.i === m12(i + 6)) y.push("Hóa Kỵ ở " + doi.c.ten + " chiếu thẳng sang đây: những bận lòng về " + DOMAIN[doi.c.ten][0] + " dễ dội vào " + DOMAIN[ten][0] + "; khi mảng kia căng thì hoãn quyết định lớn ở mảng này.");
