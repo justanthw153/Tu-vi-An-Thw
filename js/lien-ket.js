@@ -119,7 +119,8 @@ window.TV = window.TV || {};
     }
     var tam = [la.cung.findIndex(function (c) { return c.ten === "Mệnh"; })];
     tam = [tam[0], (tam[0] + 4) % 12, (tam[0] + 8) % 12, (tam[0] + 6) % 12];
-    if (TV.nhBoCach && i === tam[0]) // bộ cách của khung Mệnh chỉ nêu ở cung Mệnh, tránh lặp ở ba cung kia TV.nhBoCach(la, nangCao).slice(0, 4).forEach(them);
+    // Bộ cách của khung Mệnh chỉ nêu ở cung Mệnh, tránh lặp ở ba cung kia.
+    if (TV.nhBoCach && i === tam[0]) TV.nhBoCach(la, nangCao).slice(0, 4).forEach(them);
     return ra;
   }
 
