@@ -322,7 +322,7 @@
     '6-4': 'Canh Thìn: bảo vệ và bao dung rất cao (kể cả khi bị chèn ép), sức làm việc lớn mà vẫn điềm tĩnh, biết mưu tính rồi biến thành hành động. Tật: nhịn gần như vô hạn rồi bùng lên hung dữ, không ai cản nổi; chuyên quyền, càng ép càng chống. Giải: ý thức giới hạn chịu đựng (“vảy ngược”) và báo trước cho người khác.',
     '7-5': 'Tân Tỵ: biến mọi thứ thành điều đáng chú ý, hào sảng, muốn cứu giúp, cải tiến cho tập thể. Tật: tự tin, muốn tỏa sáng quá mức nên có thể vượt chuẩn mực đạo đức (không tách bạch giúp người với đúng sai); tự áp lực vì so sánh, khi stress thì xấu tính, chi tiêu mất cân đối.',
     '8-8': 'Nhâm Thân: thông minh thâm trầm, thao lược, kế hoạch nhiều tầng, tìm lời giải ở nơi không ai nghĩ tới. Tật: cảm xúc dữ dội cộng tính hiếu chiến dễ thành thao túng tâm lý, khó đoán; dễ vướng tranh quyền đoạt vị (ở nhà là tranh vai vế, nghĩa vụ). Giải: học hiểu tâm lý của chính mình để điều tiết cảm xúc.',
-    '9-11': 'Quý Hợi: tư duy phi hình tướng, thấy điều người khác không thấy, giỏi huyền học hoặc kiếm tiền theo cách không ai ngờ; rất chiều, quan tâm người khác. Tật: kỳ vọng thành thất vọng, lòng tham đột ngột và nỗi sợ chi phối, thông minh hóa mưu mô; khó được hiểu. Chú ý sức khỏe, thị phi, kiện tụng. Giải: dùng công cụ trung gian để diễn đạt (tarot, hình ảnh, sketchnote, nghệ thuật).'
+    '9-11': 'Quý Hợi: tư duy phi hình tướng, thấy điều người khác không thấy, giỏi huyền học hoặc kiếm tiền theo cách không ai ngờ; rất chiều, quan tâm người khác. Tật: kỳ vọng thành thất vọng, lòng tham đột ngột và nỗi sợ chi phối, thông minh hóa mưu mô; khó được hiểu. Chú ý sức khỏe, thị phi, kiện tụng. Giải: dùng công cụ trung gian để diễn đạt (hình ảnh, sketchnote, nghệ thuật).'
   };
 
   // ===== Thần sát =====

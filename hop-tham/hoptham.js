@@ -429,7 +429,7 @@
     var bu = T.dung.length ? NHOM_VIEC[m5(T.dung[0] - nh)] : "Giữ cân bằng giữa làm, học và nghỉ.";
     var hanhBu = T.dung.length ? "dụng " + tenH(T.dung) + ", hỉ " + tenH(T.hy) : "chưa chốt hành ưu tiên";
     var hoa = tv ? tuHoa(tv, tv.raw.can) : [];
-    var daGiai = false;
+    var daGiai = false, daBu = false;
     return PD.map(function (p, k) {
       var b = bts[k], t = tv ? tinHieuCung(tv, p.cung) : 0;
       var tt = tv ? trangThaiHop(dau3(b[0]), t) : "buTru";
@@ -451,7 +451,7 @@
         : (tt === "buTru" ? "Một bên yếu hơn, lấy " + hanhBu + " để kéo lại. " : "Hai hệ cùng một hướng. ") + (huong > 0 ? p.thuan : huong < 0 ? p.can : "Giữ nhịp ổn định.");
       var qhe = quanHeLinhVuc(bt, k);
       var goiY = tv && TV.tongCung ? TV.tongCung(tv, cungYeu).goiY : "";
-      return { ten: p.ten, tt: tt, ketLuanChung: ketLuanChung(dau3(b[0]), t), quanHe: qhe.canCu, chot: chot + (qhe.cau ? " " + qhe.cau : ""), lam: [(p.lam || bu) + " (" + hanhBu + ")", goiY || "Ghi lại việc đã làm mỗi tháng để tự điều chỉnh."], bt: b[1], tv: tvCau, huong: huong, btDau: b[0], tvDau: t };
+      return { ten: p.ten, tt: tt, ketLuanChung: ketLuanChung(dau3(b[0]), t), quanHe: qhe.canCu, chot: chot + (qhe.cau ? " " + qhe.cau : ""), lam: [p.lam ? p.lam + " (" + hanhBu + ")" : daBu ? "" : (daBu = true, bu + " (" + hanhBu + ")"), goiY || "Ghi lại việc đã làm mỗi tháng để tự điều chỉnh."].filter(Boolean), bt: b[1], tv: tvCau, huong: huong, btDau: b[0], tvDau: t };
     });
   }
   // Đoạn chốt chung: hai hệ có cùng báo hao sức không, và lấy gì để bù.

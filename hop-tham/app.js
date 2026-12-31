@@ -55,8 +55,9 @@
   function hopLe(i) {
     if (i.y && !(i.y >= 1900 && i.y <= 2100)) return "Năm sinh cần nằm trong khoảng 1900 đến 2100.";
     if (!(i.kinhDo >= -180 && i.kinhDo <= 180)) return "Kinh độ nơi sinh cần nằm trong khoảng -180 đến 180.";
-    var dt = new Date(Date.UTC(i.y, i.m - 1, i.d));
-    if (!i.d || !i.m || !i.y || dt.getUTCMonth() !== i.m - 1 || dt.getUTCDate() !== i.d) return "Ngày tháng năm chưa hợp lệ.";
+    if (!i.d || !i.m || !i.y) return "Ngày tháng năm chưa hợp lệ.";
+    var loiN = BT.cs.loiNgay(i.d, i.m, i.y);
+    if (loiN) return loiN;
     if (!i.khongGio && ($("f-h").value === "" || i.h < 0 || i.h > 23)) return "Hãy nhập giờ sinh (0 đến 23) hoặc chọn không rõ giờ sinh.";
     return "";
   }
@@ -71,7 +72,15 @@
     var cc = mc.querySelector('[href="#ht-cancu"]'); cc.onclick = function () { $("ht-cancu").open = true; };
     var ni = $("ht-nam");
     if (ni) {
-      var doi = function (v) { var min = +ni.min || 1900; v = Math.max(min, Math.min(2100, v || min)); ni.value = v; ve2(v); };
+      var doi = function (v) {
+        var min = +ni.min || 1900;
+        if (!(v >= min && v <= 2100)) {
+          ni.value = cur.nam; ni.setCustomValidity("Chọn năm từ " + min + " đến 2100."); ni.reportValidity();
+          setTimeout(function () { ni.setCustomValidity(""); }, 2500);
+          return;
+        }
+        ni.value = v; ve2(v);
+      };
       ni.addEventListener("change", function () { doi(+ni.value); });
       Array.prototype.forEach.call(document.querySelectorAll("[data-nam]"), function (b) { b.addEventListener("click", function () { doi(+ni.value + +b.getAttribute("data-nam")); }); });
     }

@@ -91,10 +91,20 @@
   }
   function datDang(x) { if (x) viet(DANG, x); }
   function dang() { return doc(DANG, null); }
+  function baoLinkSai() {
+    if (!window.document || !document.body || document.getElementById("ml-link-sai")) return;
+    var b = document.createElement("button");
+    b.id = "ml-link-sai"; b.type = "button"; b.setAttribute("role", "alert");
+    b.textContent = "Đường dẫn lá số này không đúng (ngày sinh không có thật hoặc thiếu thông tin). Bấm để đóng.";
+    b.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:999;padding:12px;border:1px solid #b93a2c;border-radius:10px;background:#fff4f2;color:#8a2418;font:inherit";
+    b.onclick = function () { b.remove(); };
+    document.body.appendChild(b);
+  }
   // Lá số cần mở khi vào trang: ưu tiên đường dẫn, sau đó là lá số đang xem.
   function moDau() {
     var u = window.location ? tuDuongDan(window.location.search) : null;
     if (u) { datDang(u); return u; }
+    if (window.location && /[?&]y=/.test(window.location.search || "")) baoLinkSai();
     return dang();
   }
   function lienKet() { var x = dang(); return x ? window.location.origin + window.location.pathname + tham(x) : ""; }

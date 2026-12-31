@@ -57,6 +57,16 @@ window.TV = window.TV || {};
   }
 
   function chiSo(la, ten) { for (var i = 0; i < 12; i++) if (la.cung[i].ten === ten) return i; return 0; }
+  // Mã quy tắc và nhãn nguồn nằm lại trong dữ liệu để truy, không đưa ra cho người xem.
+  var MA = /^(?:[A-ZĐ][A-ZĐ0-9]*-)+\d+$/;
+  function boMa(s) {
+    return String(s).replace(/ ?\(([^()<>]*)\)/g, function (ca, trong) {
+      var phan = trong.split(/[;,]/).map(function (x) { return x.trim(); }), con = phan.filter(function (x) { return !MA.test(x); });
+      return con.length === phan.length ? ca : con.length ? " (" + con.join(", ") + ")" : "";
+    });
+  }
+  function boSuyRa(s) { return String(s || "").split(";").map(function (x) { return x.trim(); }).filter(function (x) { return x && x.indexOf("Mình suy ra") < 0; }).join("; "); }
+
   function canCuCung(la, i) {
     var c = la.cung[i], hoaTinh = TV.TU_HOA[la.raw.can], ds = c.sao.map(function (s) { return s.ten + (s.doSang ? " (" + s.doSang + ")" : ""); });
     if (!ds.length) ds.push("vô chính diệu");
@@ -222,7 +232,7 @@ window.TV = window.TV || {};
       noi(rieng("Quan Lộc", "tich", 0) || dung(R["Quan Lộc"].manh[0]), dung(R["Thiên Di"].manh[0])),
       mau ? mau.giao : noi(dung(R["Quan Lộc"].goiY)),
       (mau ? mau.qua + " " : "") + "Đây là cách ghép của ứng dụng từ các ý đã có nguồn, chưa có bài giảng riêng về dụng người; chỉ dùng để gợi ý.",
-      cc(idx("Quan Lộc"), idx("Thiên Di")).concat(mau ? ["Mẫu người vòng Thái Tuế: " + mau.ten + " (Nam Việt); phần giao việc, quá tải là Mình suy ra"] : []), []);
+      cc(idx("Quan Lộc"), idx("Thiên Di")).concat(mau ? ["Mẫu người vòng Thái Tuế: " + mau.ten] : []), []);
 
     them("tong-ket", "Tổng kết & Lời khuyên hành động",
       noi(dung(R["Mệnh"].goiY)),
@@ -248,13 +258,13 @@ window.TV = window.TV || {};
     }).join("") + '</dl><p class="ghi-nho">Là xu hướng theo lá số để đối chiếu; vóc dáng, làn da còn phụ thuộc di truyền, nếp sống và sức khỏe. Chỗ hai sao tả khác nhau thì xem nét nào đúng với bạn hơn.</p>';
   }
   function htmlChuDe(la, van, nangCao, moSan, boSung) {
-    return chuDe(la, van, nangCao).map(function (t, k) {
+    return boMa(chuDe(la, van, nangCao).map(function (t, k) {
       var nhan = t.id === "tong-ket" ? ["Việc làm trước", "3 việc nên phát huy", "3 việc nên tiết chế"] : t.id === "dung-nguoi" ? ["Môi trường và vai trò hợp", "Cách giao việc, phản hồi", "Dấu hiệu quá tải"] : ["Đặc điểm chính", "Cơ hội / Điểm mạnh", "Lưu ý thực tế"];
       return '<details class="cd-the" data-cd="' + t.id + '"' + (moSan && moSan.indexOf(t.id) >= 0 ? " open" : "") + "><summary><span>" + (k + 1) + "</span>" + esc(t.ten) + "</summary>" +
         '<div class="cd-noi">' + (t.id === "ngoai-hinh" ? bangNH(la, nangCao) : "") + "<h5>" + nhan[0] + "</h5>" + y(t.dacDiem) + "<h5>" + nhan[1] + "</h5>" + y(t.coHoi) + "<h5>" + nhan[2] + "</h5>" + y(t.luuY) + ((boSung && boSung[t.id]) || "") + lienKet(t.lienKet, nangCao) +
         '<p class="cd-ph" data-ph="' + t.id + '"><span>Đoạn này có đúng với bạn không?</span><button type="button" data-v="dung">Đúng</button><button type="button" data-v="sai">Chưa đúng</button></p>' +
         '<details class="cd-cc"' + (nangCao ? " open" : "") + "><summary>Xem căn cứ sao</summary>" + t.canCu.map(function (s) { return '<span class="cd-nhan">' + esc(s) + "</span>"; }).join("") + "</details></div></details>";
-    }).join("");
+    }).join(""));
   }
   // Cách đặc biệt: Cơ bản chỉ nêu tối đa 3 cách nổi bật; Nâng cao nêu đủ kèm nguồn và căn cứ.
   function htmlCach(la, nangCao) {
@@ -264,7 +274,7 @@ window.TV = window.TV || {};
     return '<div class="ho-so-cach"><h5>Cách đặc biệt' + (nangCao || ds.length <= dung.length ? "" : " (nổi bật, còn " + (ds.length - dung.length) + " cách ở Nâng cao)") + "</h5><ul>" + dung.map(function (x) {
       var muc = function (nhan, v) { return v ? '<p class="cach-muc"><em>' + nhan + ":</em> " + esc(v) + "</p>" : ""; };
       return "<li><b>" + esc(x.ten) + "</b>: " + esc(x.y.join(" ")) + muc("Tốt cho việc gì", x.tot) +
-        muc("Giảm lực ra sao trên lá số này", x.giam && x.giam.length ? x.giam.join(" ") : "Không thấy yếu tố làm giảm rõ ở các cung liên quan.") + muc("Lưu ý", x.luu) + (nangCao ? ' <span class="cd-nhan">' + esc(x.nguon) + (x.canCu ? "; " + esc(x.canCu) : "") + "</span>" : "") + "</li>";
+        muc("Giảm lực ra sao trên lá số này", x.giam && x.giam.length ? x.giam.join(" ") : "Không thấy yếu tố làm giảm rõ ở các cung liên quan.") + muc("Lưu ý", x.luu) + (nangCao ? ' <span class="cd-nhan">' + esc(x.nguon) + (boSuyRa(x.canCu) ? "; " + esc(boSuyRa(x.canCu)) : "") + "</span>" : "") + "</li>";
     }).join("") + "</ul></div>";
   }
   function htmlHoSo(la, nangCao) {

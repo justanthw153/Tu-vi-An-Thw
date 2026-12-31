@@ -106,7 +106,15 @@
       return con ? ' (' + con + ')' : '';
     });
   }
+  // Lỗi của một ngày sinh dương lịch ("" là dùng được). Dùng cho Bát Tự và Hợp Tham.
+  function loiNgay(d, m, y) {
+    var t = new Date(Date.UTC(y, m - 1, d));
+    if (t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return 'Ngày dương lịch này không có thật.';
+    if (new Date(y, m - 1, d) > new Date()) return 'Ngày sinh ở tương lai. Vui lòng kiểm tra lại.';
+    return '';
+  }
   BT.cs = {
+    loiNgay: loiNgay,
     sach: sach,
     CAN: CAN, CHI: CHI, CAN_HAN: CAN_HAN, CHI_HAN: CHI_HAN, CON_GIAP: CON_GIAP, HANH: HANH, HANH_KEY: HANH_KEY,
     CAN_HANH: CAN_HANH, CHI_HANH: CHI_HANH, TANG_CAN: TANG_CAN, TRUONG_SINH: TRUONG_SINH,

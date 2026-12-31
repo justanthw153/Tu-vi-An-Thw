@@ -52,7 +52,8 @@
     }
     // Ngày dương lịch dùng để tính trụ ngày (theo giờ đã hiệu chỉnh)
     var jdLocal = L.jdFromUT(inp.y, inp.m, inp.d, 0) + gioDung / 24;
-    var dl = L.dateFromJD(jdLocal);
+    // Làm tròn tới phút: sai số số thực của Julian Day từng khiến 07:00 bị đọc thành 06:59 (sai trụ giờ).
+    var dl = L.dateFromJD(Math.round(jdLocal * 1440) / 1440 + 1e-6);
     var jdn = L.jdFromDate(dl.d, dl.m, dl.y);
     var h = dl.h;
     var tyMuonSangNgay = inp.tyMuon !== 'truoc';

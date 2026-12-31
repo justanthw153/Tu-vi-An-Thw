@@ -82,5 +82,28 @@ for (let k = 0; k < 120; k++) {
     .filter((t) => !(cau[0] || "").includes(t));
   kiem(`câu sao hãm, lá ${inp.d}/${inp.m}/${inp.y}: ${cau.length} câu, thiếu ${thieu}`, cau.length <= 1 && !thieu.length);
 }
+// D. lỗi thấy khi thử web ngày 31/12: trụ giờ ở mốc đổi canh, ngày sinh sai, kinh độ, chữ lọt ra màn hình
+{
+  let sai = 0;
+  for (let y = 1950; y <= 2010; y += 5) for (let m = 1; m <= 12; m++) for (let h = 0; h <= 23; h++)
+    if (BT.ls.lapLaSo({ y, m, d: 10, h, mi: 0, gioiTinh: "nam", tz: 7, kinhDo: 105.8 }).tru[3].chi !== Math.floor((h + 1) / 2) % 12) sai++;
+  kiem("trụ giờ sai ở " + sai + " mốc giờ", sai === 0);
+  kiem("ngày 31/2 bị từ chối", BT.cs.loiNgay(31, 2, 2002).includes("không có thật"));
+  kiem("ngày tương lai bị từ chối", BT.cs.loiNgay(1, 1, new Date().getFullYear() + 1).includes("tương lai"));
+  kiem("ngày hợp lệ được nhận", BT.cs.loiNgay(29, 2, 2000) === "");
+  const html = await Deno.readTextFile(new URL("battu/index.html", goc_));
+  kiem("ô kinh độ nhận hai số lẻ", /id="f-kinhdo" step="any"/.test(html));
+  for (const f of ["luan-nhhx", "luan-lql", "chu-de", "so-sanh"]) await nap("js/" + f + ".js");
+  const NHAN_NGUON = /Mình suy ra|\[Bài giảng\]|\(Nam Việt\)|\[Nam Việt\]|\b(?:[A-ZĐ][A-ZĐ0-9]*-)+\d+\b/;
+  for (let k = 0; k < 60; k++) {
+    const la = TV.anLaSo({ duong: { y: 1940 + (k * 7) % 80, m: 1 + k % 12, d: 1 + (k * 11) % 28, h: (k * 5) % 24 }, gioiTinh: k % 2 ? "nam" : "nu" });
+    for (const nc of [false, true]) {
+      const t = TV.htmlChuDe(la, null, nc).replace(/<[^>]+>/g, " "), x = t.match(NHAN_NGUON);
+      kiem("nhãn nguồn lọt ra Chủ đề: " + (x ? t.slice(x.index - 60, x.index + 30) : ""), !x);
+    }
+    const bt = BT.lg.tatCa(BT.ls.lapLaSo({ y: 1950 + k, m: 1 + k % 12, d: 1 + k % 28, h: k % 24, mi: 0, gioiTinh: k % 2 ? "nam" : "nu", tz: 7, kinhDo: 105.8 }));
+    kiem("chữ Tarot trong Bát Tự", !/tarot/i.test(bt));
+  }
+}
 console.log(`Đạt ${dat}, hỏng ${hong} (${n} lá số)`);
 Deno.exit(hong ? 1 : 0);

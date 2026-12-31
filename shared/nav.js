@@ -7,7 +7,7 @@
   var dang = /\/battu\//.test(p) ? 1 : /\/hop-tham\//.test(p) ? 2 : 0;
   var muc = [["Tử Vi", goc, "Đẩu số, an sao và luận 12 cung"], ["Bát Tự", goc + "battu/", "Tứ trụ, thập thần, đại vận"], ["Hợp Tham", goc + "hop-tham/", "Kết hợp Tử Vi và Bát Tự"]];
   var css = ".ml-dai{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 100%;width:100%;box-sizing:border-box;padding:5px 14px;background:#2a2420;color:#f1e7d3;font:500 12.5px/1.2 'Be Vietnam Pro',system-ui,sans-serif}" +
-    ".ml-dai b{font:700 14px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#e6c27a;white-space:nowrap}" +
+    ".ml-dai b{font:700 14px/1 'Cormorant Garamond','Times New Roman',serif;letter-spacing:.06em;color:#e6c27a;white-space:nowrap}" +
     ".ml-nav{display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.1)}" +
     ".ml-nav a{padding:4px 13px;border-radius:999px;color:#f1e7d3;text-decoration:none;white-space:nowrap}" +
     ".ml-nav a:hover{background:rgba(255,255,255,.14)}" +

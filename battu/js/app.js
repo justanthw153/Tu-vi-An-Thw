@@ -37,13 +37,22 @@
     }, function () { baoDS('Không đọc được file.'); });
   }
 
+  // Đổi ngày âm sang dương; null nếu ngày âm đó không có (tháng nhuận, ngày 30 của tháng thiếu).
+  function amSangDuong(d, m, y, nhuan, tz) {
+    if (!(d >= 1 && d <= 30 && m >= 1 && m <= 12)) return null;
+    var s = BT.lich.lunar2Solar(d, m, y, nhuan ? 1 : 0, tz);
+    if (!s) return null;
+    var kt = BT.lich.solar2Lunar(s.d, s.m, s.y, tz);
+    return kt.d === d && kt.m === m ? s : null;
+  }
+
   function docForm() {
     var lich = document.querySelector('input[name=lich]:checked').value;
     var d = +$('f-ngay').value, m = +$('f-thang').value, y = +$('f-nam').value;
     var tz = +$('f-tz').value;
     if (lich === 'am') {
-      var s = BT.lich.lunar2Solar(d, m, y, $('f-nhuan').checked ? 1 : 0, tz);
-      if (!s) { alert('Ngày âm lịch không hợp lệ (tháng nhuận không tồn tại?).'); return null; }
+      var s = amSangDuong(d, m, y, $('f-nhuan').checked, tz);
+      if (!s) { alert('Ngày âm lịch này không có thật (kiểm tra ngày và tháng nhuận).'); return null; }
       d = s.d; m = s.m; y = s.y;
     }
     return {
@@ -210,8 +219,8 @@
   function docFormB() {
     var d = +$('h-ngay').value, m = +$('h-thang').value, y = +$('h-nam').value, tz = +$('f-tz').value;
     if (document.querySelector('input[name=hlich]:checked').value === 'am') {
-      var s = BT.lich.lunar2Solar(d, m, y, $('h-nhuan').checked ? 1 : 0, tz);
-      if (!s) { alert('Ngày âm lịch của người thứ hai không hợp lệ.'); return null; }
+      var s = amSangDuong(d, m, y, $('h-nhuan').checked, tz);
+      if (!s) { alert('Ngày âm lịch của người thứ hai không có thật.'); return null; }
       d = s.d; m = s.m; y = s.y;
     }
     return {
@@ -238,6 +247,8 @@
     var inp = docFormB(); // chọn từ danh sách đã điền sẵn vào form
     if (!inp) return;
     if (inp.y < 1900 || inp.y > 2100 || inp.d < 1 || inp.d > 31 || inp.m < 1 || inp.m > 12) { msg('⚠ Ngày tháng năm chưa hợp lệ (năm trong khoảng 1900–2100).'); return; }
+    var loiB = cs.loiNgay(inp.d, inp.m, inp.y);
+    if (loiB) { msg('⚠ Người thứ hai: ' + loiB); return; }
     msg('');
     try {
       var B = BT.ls.lapLaSo(inp), old = $('hop-khac');
@@ -311,6 +322,9 @@
       e.preventDefault();
       var inp = docForm(); if (!inp) return;
       if (inp.y < 1900 || inp.y > 2100) { alert('Năm sinh nên trong khoảng 1900–2100.'); return; }
+      if (!inp.khongGio && $('f-gio').value === '') { alert('Hãy nhập giờ sinh, hoặc tích "Không rõ giờ sinh".'); return; }
+      var loi = cs.loiNgay(inp.d, inp.m, inp.y);
+      if (loi) { alert(loi); return; }
       try { hienThi(BT.ls.lapLaSo(inp)); } catch (err) { console.error(err); alert('Có lỗi khi lập lá số: ' + err.message); }
     };
     $('b-mau').onclick = function () {
