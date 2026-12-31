@@ -2,7 +2,7 @@
 // Chạy: deno run -A tests/khung.test.js
 globalThis.window = globalThis;
 const goc = new URL("../", import.meta.url);
-for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "khung", "tong-cung", "lien-ket"]) (0, eval)(await Deno.readTextFile(new URL("js/" + f + ".js", goc)));
+for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "khung", "ghi-chu", "tong-cung", "lien-ket"]) (0, eval)(await Deno.readTextFile(new URL("js/" + f + ".js", goc)));
 
 let dat = 0, hong = 0;
 const kiem = (ten, ok) => { if (ok) dat++; else { hong++; console.log("HỎNG:", ten); } };
@@ -37,6 +37,24 @@ for (let n = 0; n < 400; n++) {
 kiem("400 lá không lỗi chữ, đúng lưới " + loi, !loi);
 kiem("có lá trùng Lộc hoặc Kỵ", trung > 0);
 kiem("có cung chính tinh làm chủ sát tinh", lamChu > 0);
+// Ghi chú theo lá: không lỗi chữ, không trùng dòng, nhóm nào cũng có lá kích hoạt.
+const MAU = { go: "Gỡ theo thứ tự", tietChe: "đã có sao đỡ", gieo: "Gieo ở cung", chaMe: "giờ sinh", tuTuc: "cung Tử Tức của bạn", laVong: "luẩn quẩn chọn lựa", nap: "Nạp âm" };
+const thay = {};
+let loiGc = "";
+for (let n = 0; n < 1500; n++) {
+  const la = TV.anLaSo({ duong: { y: 1940 + (n % 80), m: 1 + (n % 12), d: 1 + (n % 28), h: (n * 5) % 24 }, gioiTinh: n % 3 ? "nam" : "nu" });
+  const tat = [TV.khungLaSo(la).map((x) => x.y).join(" ")];
+  for (let i = 0; i < 12; i++) {
+    const g = TV.ghiChuThem(la, i);
+    if (new Set(g).size !== g.length || g.some((x) => /undefined|NaN|null|\[object|cung \./.test(x))) loiGc = n + "/" + i + ": " + g.join(" | ");
+    const go = g.find((x) => x.startsWith("Gỡ theo thứ tự"));
+    if (go && go.includes("Đà La") && go.includes("Hỏa Tinh") && go.indexOf("Đà La") > go.indexOf("Hỏa Tinh")) loiGc = "sai thứ tự gỡ: " + go;
+    tat.push(...g);
+  }
+  for (const [k, v] of Object.entries(MAU)) if (tat.some((x) => x.includes(v))) thay[k] = true;
+}
+kiem("1500 lá ghi chú không lỗi " + loiGc.slice(0, 300), !loiGc);
+for (const k of Object.keys(MAU)) kiem("có lá ra ghi chú " + k, thay[k]);
 console.log("Đạt " + dat + ", hỏng " + hong + " (trùng " + trung + ", làm chủ " + lamChu + ")");
 if (hong) Deno.exit(1);
 

@@ -393,6 +393,8 @@
     html += "</div></div>";
     if (trangThai.nangCao) {
       var nc = "";
+      var them = TV.ghiChuThem ? TV.ghiChuThem(l, i) : [];
+      if (them.length) nc += '<div class="lien-nhom"><small>Đọc thêm theo lá số của bạn</small></div><ul class="ml-them">' + them.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
       if (khac.length) nc += '<div class="lien-nhom"><small>Sao khác</small></div>' + nhomSao(khac);
       if (laLaiNhan(i)) nc += '<p class="ct-tom"><b>Lai Nhân Cung</b> (theo Tứ Hóa phái): cung có thiên can trùng can năm sinh, được xem là gốc của bốn Hóa.</p>';
       nc += '<div class="lien-nhom"><small>Trường sinh</small></div><div class="nhom-sao"><span>' + esc(c.truongSinh) + "</span></div>";

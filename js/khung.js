@@ -10,12 +10,28 @@ window.TV = window.TV || {};
   var XAU = ["Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp", "Hóa Kỵ"];
   var SINH = { "Mộc": "Hỏa", "Hỏa": "Thổ", "Thổ": "Kim", "Kim": "Thủy", "Thủy": "Mộc" };
   var CUC_MENH = {
-    hoa: ["Cục và Mệnh cùng hành", "nền tảng của bạn và hoàn cảnh sống giống nhau, đời đi khá thuận mạch."],
+    hoa: ["Cục và Mệnh cùng hành", "nền tảng của bạn và hoàn cảnh sống giống nhau, đời đi khá thuận mạch, quan điểm cũng ít đổi."],
     cucSinh: ["Cục sinh Mệnh", "hoàn cảnh làm lợi cho nền tảng (không nhất thiết là tiền, có khi là một biến cố giúp bạn hiểu đời). Cách bạn hành xử dần thành tính, nên để ý lối sống."],
     menhSinh: ["Mệnh sinh Cục", "bạn bỏ công vào môi trường nên thay đổi được nó; tính chủ động."],
-    cucKhac: ["Cục khắc Mệnh", "vẫn được hoàn cảnh rèn nhưng khó chịu, phiền hơn; cách hành xử có lúc đi ngược tính khí."],
+    cucKhac: ["Cục khắc Mệnh", "vẫn được hoàn cảnh rèn nhưng khó chịu, phiền hơn; cách hành xử có lúc đi ngược tính khí; hoàn cảnh tác động mạnh nên dễ đổi ý."],
     menhKhac: ["Mệnh khắc Cục", "bản tính lệch với hoàn cảnh nên hay thấy mệt, đồng thời có sức thay đổi hoàn cảnh; đã quyết mà làm thì dễ dây dưa."]
   };
+
+  // B1-NH-01: mỗi hành dễ nóng vì một chuyện. B1-NH-07: nét riêng của vài nạp âm.
+  var NONG = { "Thủy": "bị kìm kẹp hoặc cảm xúc không được tôn trọng", "Mộc": "không được phát triển, thay đổi", "Hỏa": "nguyên tắc bị vi phạm", "Kim": "bị gây sự hoặc bị xử không công bằng" };
+  var NAP = {
+    "Lộ Bàng Thổ": "có giai đoạn làm nền, làm trung gian cho người khác, cống hiến trước rồi mới được trả",
+    "Sa Trung Thổ": "hay giằng co giữa các hướng đi",
+    "Hải Trung Kim": "cứng nhưng phải học thích nghi",
+    "Dương Liễu Mộc": "theo gió để đạt mục tiêu mà không dễ bị lay gốc",
+    "Tùng Bách Mộc": "hợp nơi khó khăn",
+    "Tang Đố Mộc": "lớn chậm"
+  };
+  function netMenh(la) {
+    var h = la.banMenh.hanh, n = NAP[la.banMenh.ten];
+    return (NONG[h] ? " Mệnh " + h + " dễ nóng khi " + NONG[h] + "." : " Mệnh Thổ kiên định, nhưng bị dồn lâu thì đổi hẳn.") +
+      (n ? " Nạp âm " + la.banMenh.ten + ": " + n + "." : "");
+  }
 
   // Tuần, Triệt đổi tính từng chính tinh. Chỉ có sáu sao bài giảng nói riêng; sao khác theo quy tắc chung.
   // m: sao đang sáng (M, V), h: sao hãm; T: gặp Tuần, R: gặp Triệt.
@@ -52,7 +68,7 @@ window.TV = window.TV || {};
   function ghiChuCung(la, i) {
     var c = la.cung[i], ra = [];
     if (c.ten === "Quan Lộc" || c.ten === "Tử Tức")
-      ra.push("Đọc Quan Lộc cùng Tử Tức: Quan đẹp mà Tử xấu thì làm ra nhiều nhưng chất lượng kém; Quan xấu mà Tử đẹp thì làm chậm nhưng ra sản phẩm chỉn chu.");
+      ra.push("Đọc Quan Lộc cùng Tử Tức: Quan đẹp mà Tử xấu thì làm ra nhiều nhưng chất lượng kém; Quan xấu mà Tử đẹp thì làm chậm nhưng ra sản phẩm chỉn chu. Mệnh mạnh chưa chắc Quan mạnh: Mệnh nói cá tính, Quan nói sức hành động trong công việc.");
     if (c.laThan && c.ten !== "Mệnh")
       ra.push("Đây là cung Thân: sao ở đây cho biết tính đổi theo hướng nào khi bạn dấn vào mảng này. Nếu mảng này bế tắc, có thể tạm dựa vào cung đối diện.");
     if (c.ten === "Mệnh") {
@@ -85,12 +101,13 @@ window.TV = window.TV || {};
       { ten: thuanLy(la) ? "Âm dương thuận lý" : "Âm dương nghịch lý", y: thuanLy(la)
         ? "Bên trong và cách bạn thể hiện ít mâu thuẫn, thường tự lực."
         : "Bên trong và biểu hiện dễ lệch nhau, có tình cảm mà khó bày tỏ; năng lực nằm nhiều ở phần ẩn, đường đi chật vật hơn, bù lại hay gặp người giúp." },
-      { ten: q[0], y: "Mệnh " + la.banMenh.hanh + " là nền tảng, Cục " + la.cuc.hanh + " là hoàn cảnh: " + q[1] },
+      { ten: q[0], y: "Mệnh " + la.banMenh.hanh + " là nền tảng, Cục " + la.cuc.hanh + " là hoàn cảnh: " + q[1] + netMenh(la) },
       { ten: "Tuần và Triệt", y: "Tuần ở " + tenCungCo(la, "tuan") + "; Triệt ở " + tenCungCo(la, "triet") + ". Tuần bó lại, Triệt cắt ngang, giảm cả mặt tốt lẫn mặt xấu của cung đó. Từ khoảng " + moc + " tuổi Triệt yếu dần, Tuần mạnh dần. Ngoại lệ: vòng Tràng Sinh không bị ảnh hưởng; Triệt không đổi cách đối nhân xử thế theo vòng Thái Tuế, chỉ ảnh hưởng sự cố đi kèm (như kiện tụng)." },
       { ten: than.ten === "Mệnh" ? "Mệnh, Thân đồng cung" : "Mệnh trước, Thân sau", y: (than.ten === "Mệnh"
         ? "Cung Mệnh (" + ta(menh) + ") cũng là cung Thân: tính lúc trẻ và lúc lớn cùng một hướng."
         : "Cung Mệnh (" + ta(menh) + ") rõ nhất trước khoảng 30 tuổi. Thân cư " + than.ten + " (" + ta(than) + ") rõ dần sau 30, hoặc sớm hơn khi bạn dùng nhiều mảng đó.") +
-        " Đọc kèm Phúc Đức (" + ta(phuc) + ") để biết sức bền tinh thần và nền gia đình." }
+        " Đọc kèm Phúc Đức (" + ta(phuc) + ") để biết sức bền tinh thần và nền gia đình." +
+        (than.ten === "Mệnh" ? "" : " Xét hiệu suất làm việc thì nhìn Thân trước; tình cảm, nhân cách thì nhìn Mệnh trước.") }
     ];
   }
 
@@ -105,8 +122,8 @@ window.TV = window.TV || {};
     return [
       o("Cung đang xem", i, "gốc của mảng này"),
       o("Xung chiếu", m12(i + 6), "chuyện bên ngoài tác động vào, và điều bạn hướng tới; trục này là " + trucCung(la.cung[i].ten)),
-      o("Tam hợp", m12(i + 4), "cùng một mạch, góp sức trực tiếp"),
-      o("Tam hợp", m12(i + 8), "cùng một mạch, góp sức trực tiếp"),
+      o("Tam hợp", m12(i + 4), "cùng một mạch, góp sức trực tiếp; sát tinh ở đây lộ rõ khi đụng việc của cung đó"),
+      o("Tam hợp", m12(i + 8), "cùng một mạch, góp sức trực tiếp; sát tinh ở đây lộ rõ khi đụng việc của cung đó"),
       o("Nhị hợp", m12(13 - i), "bổ trợ ngầm cho nhau; nhiều sát tinh thì giúp theo kiểu khó chịu"),
       o("Giáp", m12(i - 1), "kẹp một bên, sức ép từ người xung quanh"),
       o("Giáp", m12(i + 1), "kẹp bên còn lại")
@@ -115,7 +132,7 @@ window.TV = window.TV || {};
   function ketGiap(la, i) {
     var c = la.cung[i], g = [la.cung[m12(i - 1)], la.cung[m12(i + 1)]];
     var haiBen = function (ds) { return g.every(function (x) { return loc(x, ds).length; }); };
-    if (haiBen(XAU)) return "Hai bên đều có sát tinh: cung này đang bị kẹp, cần tính đến.";
+    if (haiBen(XAU)) return "Hai bên đều có sát tinh: cung này đang bị kẹp. Chuyện khó chịu đến từ người xung quanh, nhưng phần phải đổi vẫn là mình.";
     // Mình suy ra: cát tinh đứng cả hai bên thì coi là được đỡ.
     if (haiBen(CAT)) return "Hai bên đều có cát tinh: cung này được đỡ từ hai phía.";
     if (!c.sao.length || c.sao.some(function (s) { return s.ten === "Thiên Tướng"; })) return "Cung vô chính diệu hoặc có Thiên Tướng nên cần xem kỹ hai cung giáp.";
@@ -159,6 +176,15 @@ window.TV = window.TV || {};
     if (mA === "Hỏa" && mB === "Hỏa") y.push("Hai Mệnh Hỏa dễ va nhau vì mỗi người một bộ nguyên tắc: nên thống nhất luật chung sớm.");
     if (mA === "Thổ" && mB === "Thổ") y.push("Hai Mệnh Thổ dễ cùng khó bày tỏ cảm xúc: nên chủ động nói ra.");
     if ((mA === "Thủy" && mB === "Hỏa") || (mA === "Hỏa" && mB === "Thủy")) y.push("Thủy với Hỏa vẫn ổn khi nguyên tắc của người Mệnh Hỏa là nguyên tắc tốt.");
+    var cungTen = function (la, t) { return la.cung.filter(function (c) { return c.ten === t; })[0]; };
+    [[A, B, tenA, tenB], [B, A, tenB, tenA]].forEach(function (r) {
+      if (cungTen(r[0], "Tử Tức").chi === cungTen(r[1], "Mệnh").chi)
+        y.push("Mệnh của " + r[3] + " đóng đúng cung Tử Tức của " + r[2] + ": " + r[2] + " dễ có cảm tình, nên phân biệt giữa thành quả mình mong và người mình hợp.");
+    });
+    var linhHoa = function (la) {
+      return ["Mệnh", "Tài Bạch", "Quan Lộc"].some(function (t) { return loc(cungTen(la, t), ["Linh Tinh", "Hỏa Tinh"]).length; });
+    };
+    if (linhHoa(A) && linhHoa(B)) y.push("Cả hai đều có Linh hoặc Hỏa ở Mệnh, Tài, Quan: dễ vương vấn, ám ảnh nhau; giận thì nên nói ra sớm.");
     y.push("Quan trọng hơn cặp Mệnh là Mệnh của mỗi người sinh khắc thế nào với sao trên chính lá số đó.");
     return y;
   }
