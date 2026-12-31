@@ -886,3 +886,11 @@ table.hb-phi .hb-xau { background: #f9e3df; }
 .sang-ren{display:grid;gap:.75rem}
 .sang-ren h5{margin:0;font-weight:700}
 .sang-ren p{margin:.15rem 0 0}
+
+/* Phần chuyển từ Hỏi nhanh vào mảng đời sống và khối Nền tảng */
+.hn-them{margin-top:10px;border-top:1px dashed var(--line,#ddd);padding-top:8px}.hn-them h6{font-weight:700;margin:6px 0 2px}
+.cd-nhay{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cd-nhay button{border:1px solid #B83B2B;color:#B83B2B;border-radius:999px;padding:3px 12px;font-size:13px;background:none;cursor:pointer}
+.cd-the{scroll-margin-top:130px}
+.ct-tt ul{list-style:none;padding:0;margin:0 0 10px}.ct-tt li{font-size:14px;line-height:1.55;margin:4px 0}
+.ct-them>summary{cursor:pointer;font-weight:600;margin:10px 0}
+@media print{body.in-gon #nghe-cach,body.in-gon #cd-nhay{display:none!important}}

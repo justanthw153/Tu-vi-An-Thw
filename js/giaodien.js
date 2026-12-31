@@ -377,10 +377,11 @@
     var chip = function (x, cls) { return '<button type="button" class="lien-chip ' + cls + '" data-chon="' + x + '">' + esc(ten(x)) + " · " + CHI[x] + "</button>"; };
     var html = '<div class="ct"><div class="ct-dau"><div><h3>' + esc(c.ten) + (c.laThan ? '<span class="dau-son">Thân</span>' : "") + "</h3><p>" +
       esc(c.can + " " + c.chi) + " · đại vận " + c.daiVan + " · tiểu hạn " + esc(c.tieuHan) + "</p></div></div>";
-    // Bản luận liên kết đầy đủ, cùng nội dung với ngăn kéo ở mục 12 cung; bản tóm tắt cũ thu gọn bên dưới.
-    html += TV.htmlNam2h ? '<div class="ct-the">' + TV.htmlNam2h(l, i, trangThai.nangCao, trangThai.van ? trangThai.van.tuoi : 0) + "</div>" +
-      '<details class="ct-the ct-gon"><summary>Tóm tắt nhanh theo sao</summary>' + TV.htmlTongCung(TV.tongCung(l, i)) + "</details>"
-      : '<div class="ct-the"><h4><i></i>Tổng hợp cung</h4>' + TV.htmlTongCung(TV.tongCung(l, i)) + "</div>";
+    // Khung cạnh lá số chỉ tóm tắt vài dòng; bản đầy đủ ở ngăn kéo, số liệu sao gập bên dưới.
+    html += '<div class="ct-the ct-tt"><ul>' + TV.tomTatCung(l, i).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<button type="button" class="nut-xem" data-luan-cung="' + esc(c.ten) + '">Xem luận chi tiết cung này ›</button></div>';
+    html += '<details class="ct-them"><summary>Sao, cung chiếu và số liệu của cung</summary>';
+    html += '<div class="ct-the ct-gon">' + TV.htmlTongCung(TV.tongCung(l, i)) + "</div>";
     html += '<div class="ct-the"><h4><i></i>Sao chính</h4>' + chinh + "</div>";
     html += '<div class="ct-the"><h4><i></i>Tương tác</h4><div class="grid gap-2">' +
       '<div class="lien-nhom"><small>Tam hợp</small>' + chip(m12(i + 4), "tam") + chip(m12(i + 8), "tam") + "</div>" +
@@ -416,7 +417,7 @@
     html += '<div class="ct-the"><h4><i></i>Đọc thêm</h4>';
     html += '<p class="ghi-luan mt-3"><button type="button" class="nut-xem" data-xem-cung="' + esc(c.ten) + '">Xem căn cứ tử vi ›</button></p></div></div>';
     var ct = $("chi-tiet");
-    ct.innerHTML = html; ct.hidden = false;
+    ct.innerHTML = html + "</details>"; ct.hidden = false;
   }
 
   function veHan() {
@@ -822,6 +823,8 @@
     $("chi-tiet").addEventListener("click", function (e) {
       var ch = e.target.closest && e.target.closest("[data-chon]");
       if (ch) { chonCung(+ch.getAttribute("data-chon")); return; }
+      var day = e.target.closest && e.target.closest("[data-luan-cung]");
+      if (day && TV.ui) { TV.ui.moCung(day.getAttribute("data-luan-cung")); return; }
       var xem = e.target.closest && e.target.closest("[data-xem-cung]");
       if (xem && TV.ui) { TV.ui.moCung(xem.getAttribute("data-xem-cung")); return; }
       var a = e.target.closest ? e.target.closest('a[href^="#luan-"]') : null;

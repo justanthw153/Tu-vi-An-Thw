@@ -247,11 +247,11 @@ window.TV = window.TV || {};
       return "<dt>" + m.ten + "</dt><dd>" + (y.length ? y.map(esc).join("<br>") : "Bài giảng chưa tả nét này cho các sao của bạn.") + "</dd>";
     }).join("") + '</dl><p class="ghi-nho">Là xu hướng theo lá số để đối chiếu; vóc dáng, làn da còn phụ thuộc di truyền, nếp sống và sức khỏe. Chỗ hai sao tả khác nhau thì xem nét nào đúng với bạn hơn.</p>';
   }
-  function htmlChuDe(la, van, nangCao, moSan) {
+  function htmlChuDe(la, van, nangCao, moSan, boSung) {
     return chuDe(la, van, nangCao).map(function (t, k) {
       var nhan = t.id === "tong-ket" ? ["Việc làm trước", "3 việc nên phát huy", "3 việc nên tiết chế"] : t.id === "dung-nguoi" ? ["Môi trường và vai trò hợp", "Cách giao việc, phản hồi", "Dấu hiệu quá tải"] : ["Đặc điểm chính", "Cơ hội / Điểm mạnh", "Lưu ý thực tế"];
       return '<details class="cd-the" data-cd="' + t.id + '"' + (moSan && moSan.indexOf(t.id) >= 0 ? " open" : "") + "><summary><span>" + (k + 1) + "</span>" + esc(t.ten) + "</summary>" +
-        '<div class="cd-noi">' + (t.id === "ngoai-hinh" ? bangNH(la, nangCao) : "") + "<h5>" + nhan[0] + "</h5>" + y(t.dacDiem) + "<h5>" + nhan[1] + "</h5>" + y(t.coHoi) + "<h5>" + nhan[2] + "</h5>" + y(t.luuY) + lienKet(t.lienKet, nangCao) +
+        '<div class="cd-noi">' + (t.id === "ngoai-hinh" ? bangNH(la, nangCao) : "") + "<h5>" + nhan[0] + "</h5>" + y(t.dacDiem) + "<h5>" + nhan[1] + "</h5>" + y(t.coHoi) + "<h5>" + nhan[2] + "</h5>" + y(t.luuY) + ((boSung && boSung[t.id]) || "") + lienKet(t.lienKet, nangCao) +
         '<p class="cd-ph" data-ph="' + t.id + '"><span>Đoạn này có đúng với bạn không?</span><button type="button" data-v="dung">Đúng</button><button type="button" data-v="sai">Chưa đúng</button></p>' +
         '<details class="cd-cc"' + (nangCao ? " open" : "") + "><summary>Xem căn cứ sao</summary>" + t.canCu.map(function (s) { return '<span class="cd-nhan">' + esc(s) + "</span>"; }).join("") + "</details></div></details>";
     }).join("");
@@ -272,6 +272,8 @@ window.TV = window.TV || {};
   }
 
   TV.docCung = docCung;
+  TV.hoSo = hoSo;
+  TV.htmlCach = htmlCach;
   // Gộp các mục một sao có lời giống hệt nhau (chỉ khác tên sao), ví dụ năm sao "bộ trí tuệ" ở Mệnh,
   // thành một mục nêu tên cả nhóm. Không đổi dữ liệu gốc, chỉ đổi cách hiển thị.
   function gomMucLap(ds) {

@@ -236,7 +236,6 @@
   function datTab(n, tuBanPhim) {
     // Cơ bản chỉ có phần vận hạn; giữ tab đang chọn để trở lại khi sang Nâng cao.
     if (nangCao()) tabHienTai = n; else n = 2;
-    $("nghe-cach").hidden = nangCao() && n !== 0; // Nâng cao: đi cùng tab Đọc nhanh; Cơ bản: luôn hiện
     for (var k = 0; k < 3; k++) {
       var on = k === n;
       $("tab-" + k).hidden = !on;
@@ -524,7 +523,7 @@
     if (n.getAttribute("data-xong")) return;
     n.setAttribute("data-xong", "1");
     n.innerHTML = '<a href="#sec-laso" data-muc="laso">Lá số</a><a href="#sec-chude" data-muc="chude">Chủ đề</a><a href="#sec-tomtat" data-muc="tomtat">Biểu đồ</a>' +
-      '<a href="#hop-ban" data-muc="hop-ban">Hợp bàn</a><a href="#nghe-cach" class="chi-co-ban">Hướng nghề</a><a href="#sec-luan" data-tab="0">Tổng quan</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
+      '<a href="#hop-ban" data-muc="hop-ban">Hợp bàn</a><a href="#nghe-cach">Hướng nghề</a><a href="#sec-luan" data-tab="0">Tổng quan</a><a href="#sec-luan" data-tab="1">12 cung</a><a href="#sec-luan" data-tab="2">Vận hạn</a>';
     n.querySelector('[data-muc="tomtat"]').hidden = !nangCao();
   }
   function sauVe(moi) {
@@ -565,14 +564,23 @@
   function veChuDe(moi) {
     var tt = G().trangThai;
     var mo = moi ? [] : Array.prototype.map.call(document.querySelectorAll(".cd-the[open]"), function (e) { return e.getAttribute("data-cd"); });
-    $("ho-so").innerHTML = TV.htmlHoSo(tt.la, tt.nangCao);
+    $("cach-khoi").innerHTML = TV.htmlCach(tt.la, tt.nangCao);
     if (moi) $("khung-khoi").open = !!tt.nangCao;
     $("khung-la").innerHTML = TV.nenTang(tt.la).map(function (x) { return "<div><h5>" + x.ten + "</h5><p>" + esc(x.y) + "</p></div>"; }).join("");
-    var hnMo = Array.prototype.map.call(document.querySelectorAll(".hn[open]"), function (e) { return e.getAttribute("data-hn"); });
-    $("hoi-nhanh").innerHTML = TV.htmlHoiNhanh(tt.la, tt.nangCao, namNay(), moi ? [] : hnMo);
-    $("cd-luoi").innerHTML = TV.htmlChuDe(tt.la, tt.van, tt.nangCao, mo);
+    var them = TV.boSungThe(tt.la, tt.nangCao, namNay());
+    $("nen-them").innerHTML = them["nen-tang"] || "";
+    $("cd-luoi").innerHTML = TV.htmlChuDe(tt.la, tt.van, tt.nangCao, mo, them);
+    $("cd-nhay").innerHTML = Array.prototype.map.call($("cd-luoi").querySelectorAll(".cd-the"), function (d) {
+      return '<button type="button" data-nhay="' + d.getAttribute("data-cd") + '">' + esc(d.querySelector("summary").lastChild.textContent) + "</button>";
+    }).join("");
     veTrangPhanHoi();
   }
+  document.addEventListener("click", function (e) {
+    var nut = e.target && e.target.closest ? e.target.closest("[data-nhay]") : null;
+    if (!nut) return;
+    var the = document.querySelector('.cd-the[data-cd="' + nut.getAttribute("data-nhay") + '"]');
+    if (the) { the.open = true; the.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
   /* ---------- In bản một trang: hồ sơ nhanh và các thẻ, mở hết, bỏ căn cứ ---------- */
   document.addEventListener("click", function (e) {
     if (!e.target || e.target.id !== "in-gon") return;

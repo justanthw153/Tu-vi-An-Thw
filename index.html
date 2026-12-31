@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="css/giaodien.css?v=74">
+<link rel="stylesheet" href="css/giaodien.css?v=75">
 <!-- Lớp tiện ích Tailwind 3.4.17 đã dựng sẵn; thêm lớp mới vào HTML hoặc JS thì viết thêm quy tắc vào giaodien.css. -->
 <link rel="stylesheet" href="css/tw.css">
 </head>
@@ -131,12 +131,15 @@
 
     <!-- Hồ sơ nhanh và 10 thẻ chủ đề -->
     <section id="sec-chude" class="mt-6" hidden aria-label="Chủ đề đời sống">
-      <article class="the-goc ho-so"><h3>Bốn nét chính của bạn</h3><div id="ho-so" class="ho-so-luoi"></div></article>
+      <h3 class="cd-tieu">Chân dung của bạn</h3>
       <div id="tq4-dau" class="tq4-dau"></div>
       <p class="tq4-noi"><a href="hop-tham/">Xem Bát Tự nói gì về cùng lá số này, chỗ nào hai môn cùng xác nhận, chỗ nào khác nhau ›</a></p>
-      <details class="the-goc ho-so mt-3" id="khung-khoi" open><summary><b>Nền tảng của bạn</b> <small class="ho-so-phu">con người gốc, cha mẹ, dòng họ, nhà cửa, anh chị em</small></summary><div id="khung-la" class="ho-so-luoi"></div></details>
-      <div id="hoi-nhanh"></div>
+      <h3 class="cd-tieu">Nền tảng, cách đặc biệt và hướng nghề</h3>
+      <details class="the-goc ho-so mt-3" id="khung-khoi" open><summary><b>Nền tảng của bạn</b> <small class="ho-so-phu">con người gốc, cha mẹ, dòng họ, nhà cửa, anh chị em</small></summary><div id="khung-la" class="ho-so-luoi"></div><div id="nen-them"></div></details>
+      <article class="the-goc ho-so mt-3" id="cach-khoi"></article>
+      <div id="nghe-cach" class="mt-3"></div>
       <h3 class="cd-tieu">10 mảng đời sống <button type="button" id="in-gon" class="nut-in-gon">In bản một trang</button></h3>
+      <nav id="cd-nhay" class="cd-nhay" aria-label="Nhảy tới mảng đời sống"></nav>
       <div id="cd-luoi" class="cd-luoi"></div>
       <details class="cd-ghi" id="ph-tong"><summary>Phản hồi của bạn về các thẻ</summary>
         <p>Chỉ lưu trên máy này. Bảng dưới đếm các lần bạn bấm Đúng hoặc Chưa đúng; bản xuất không chứa ngày giờ sinh hay tên.</p>
@@ -198,7 +201,6 @@
         <button type="button" role="tab" id="tab-n1" aria-controls="tab-1" aria-selected="false" data-tab="1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>12 cung</button>
         <button type="button" role="tab" id="tab-n2" aria-controls="tab-2" aria-selected="false" data-tab="2" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Vận hạn<span class="tab-phu"> &amp; Năm nay</span></button>
       </div>
-      <div id="nghe-cach" class="mt-5" hidden></div>
       <div class="mt-5">
         <div id="tab-0" role="tabpanel" aria-labelledby="tab-n0" tabindex="0">
           <div id="tq-luoi" class="grid gap-4 md:grid-cols-2"></div>
@@ -363,7 +365,7 @@
 <script src="js/luan-van.js?v=2"></script>
 <script src="js/khung.js?v=5"></script>
 <script src="js/ghi-chu.js?v=1"></script>
-<script src="js/tong-cung.js?v=4"></script>
+<script src="js/tong-cung.js?v=5"></script>
 <script src="js/lien-ket.js?v=7"></script>
 <script src="js/bo-sung.js?v=1"></script>
 <script src="js/so-sanh.js"></script>
@@ -381,13 +383,13 @@
 <script src="js/cachCuc.js?v=3"></script>
 <script src="js/careers.js?v=2"></script>
 <script src="js/nghe-cach.js?v=6"></script>
-<script src="js/hoi-nhanh.js?v=1"></script>
-<script src="js/chu-de.js?v=11"></script>
+<script src="js/hoi-nhanh.js?v=2"></script>
+<script src="js/chu-de.js?v=12"></script>
 <script src="js/luan-cung-sau.js?v=8"></script>
 <script src="js/tong-luan.js?v=7"></script>
 <script src="js/nam-w-hai-h.js?v=13"></script>
-<script src="js/giaodien.js?v=19"></script>
-<script src="js/giaodien-moi.js?v=33"></script>
+<script src="js/giaodien.js?v=20"></script>
+<script src="js/giaodien-moi.js?v=34"></script>
 <p style="text-align:center;font-size:.85rem;margin:1rem 0"><a href="la-mau.html">Xem một lá số mẫu dạng chữ</a></p>
 </body>
 </html>

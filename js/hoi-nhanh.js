@@ -213,12 +213,23 @@
   function htmlDong(x) {
     return '<div class="hn-dong"><p><b>' + esc(x.nhan) + ":</b> " + esc(x.chu) + "</p>" + (x.sao ? '<p class="hn-sao">' + esc(x.sao) + "</p>" : "") + "</div>";
   }
-  function htmlHoiNhanh(la, nangCao, nay, moSan) {
-    var h = hoiNhanh(la, nangCao, nay || new Date().getFullYear()).map(function (m) {
-      var than = m.cot ? '<div class="hn-cot">' + m.cot.map(function (c) { return "<section><h5>" + esc(c.ten) + "</h5>" + c.dong.map(htmlDong).join("") + "</section>"; }).join("") + "</div>" : m.dong.map(htmlDong).join("");
-      return '<details class="hn' + (m.cot ? " hn-rong" : "") + '" data-hn="' + m.id + '"' + (moSan && moSan.indexOf(m.id) >= 0 ? " open" : "") + "><summary>" + esc(m.ten) + '</summary><div class="hn-noi">' + than + (m.ghi ? '<p class="hn-ghi">' + esc(m.ghi) + "</p>" : "") + "</div></details>";
-    }).join("");
-    return '<h3 class="cd-tieu">Hỏi nhanh theo chủ đề đời thực</h3><div class="hn-luoi">' + h + "</div>";
+  // Nội dung sáu chủ đề được đặt vào đúng mảng đời sống hoặc khối Nền tảng; dòng nào cũng phải có chỗ.
+  var CHO = { "Phúc đức": "nen-tang", "Gia tiên": "nen-tang", "Ở xa hay gần": "su-nghiep", "Cha mẹ": "nen-tang", "Anh chị em": "nen-tang", "Hai cung kề Mệnh": "dung-nguoi", "Làm ăn chung": "dung-nguoi" };
+  var THE = { "thoi-gian": "van-han", "tinh-duyen": "tinh-duyen", "suc-khoe": "suc-khoe", "nha-cua": "nha-dat" };
+  function khoi(ten, than, ghi) { return '<div class="hn-them"><h5>' + esc(ten) + "</h5>" + than + (ghi ? '<p class="hn-ghi">' + esc(ghi) + "</p>" : "") + "</div>"; }
+  function boSungThe(la, nangCao, nay) {
+    var ra = {}, them = function (id, h) { ra[id] = (ra[id] || "") + h; };
+    hoiNhanh(la, nangCao, nay || new Date().getFullYear()).forEach(function (m) {
+      if (m.cot) {
+        them(THE[m.id], khoi(m.ten, '<div class="hn-cot">' + m.cot.map(function (c) { return "<section><h6>" + esc(c.ten) + "</h6>" + c.dong.map(htmlDong).join("") + "</section>"; }).join("") + "</div>", m.ghi));
+      } else if (THE[m.id]) them(THE[m.id], khoi(m.ten, m.dong.map(htmlDong).join(""), m.ghi));
+      else {
+        var nhom = {};
+        m.dong.forEach(function (d) { var id = CHO[d.nhan] || "nen-tang"; nhom[id] = (nhom[id] || "") + htmlDong(d); });
+        Object.keys(nhom).forEach(function (id) { them(id, khoi(m.ten, nhom[id], m.ghi)); });
+      }
+    });
+    return ra;
   }
-  TV.hoiNhanh = hoiNhanh; TV.htmlHoiNhanh = htmlHoiNhanh;
+  TV.hoiNhanh = hoiNhanh; TV.boSungThe = boSungThe;
 })(window);

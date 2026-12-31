@@ -238,6 +238,11 @@ window.TV = window.TV || {};
     return y;
   }
 
+  // Vài dòng cho khung cạnh lá số: nhận định chung, lưu ý sức khỏe nếu có, nét chính, việc nên làm.
+  TV.tomTatCung = function (la, i) {
+    var y = chot(la, i), tim = function (re) { return y.filter(function (s) { return re.test(s); })[0]; };
+    return [y[0], tim(/^Phần sức khỏe/), tim(/^(Phát huy|Nét của)/), tim(/^(Việc nên làm|Phía dễ vướng)/)].filter(Boolean);
+  };
   TV.tongLuan = function (la, i) {
     return { chot: chot(la, i), ban: banCung(la, i), gap: gapNhau(la, i), lien: lienCung(la, i) };
   };

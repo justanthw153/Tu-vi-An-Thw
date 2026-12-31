@@ -186,7 +186,14 @@ window.TV = window.TV || {};
       (r.goiY ? '<p class="tc-goi"><b>Gợi ý:</b> ' + r.goiY + "</p>" : "") + "</div>";
   }
   function htmlTongQuan(la, van) {
-    return tongQuan(la, van).map(function (the) {
+    var ds = tongQuan(la, van);
+    // Gộp "Bốn nét chính" vào đúng thẻ để một ý chỉ xuất hiện ở một chỗ.
+    var VAO = { "Tính cách cốt lõi": 0, "Khí chất nổi bật": 0, "Hướng phát triển chính": 1, "Điều dễ vướng": 2 };
+    (TV.hoSo ? TV.hoSo(la) : []).forEach(function (x) {
+      var the = ds[VAO[x[0]]];
+      if (the && x[1] && the.y.join(" ").indexOf(x[1].replace(/\.$/, "")) < 0) the.y.push("<b>" + x[0] + ":</b> " + x[1].replace(/^Điều dễ vướng là (.)/, function (m, c) { return c.toUpperCase(); }));
+    });
+    return ds.map(function (the) {
       var li = the.y.map(function (x) { return "<li>" + x + "</li>"; }).join("");
       return '<section class="khoi tc-the tc-' + the.id + '"><h3>' + the.ten + "</h3><ul>" + li + "</ul></section>";
     }).join("");
