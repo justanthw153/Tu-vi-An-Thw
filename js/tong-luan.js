@@ -14,7 +14,7 @@ window.TV = window.TV || {};
     "Phá Quân": { loi: "phá cái cũ để làm cái mới, đi trước", sang: "tiên phong, gỡ được chỗ bế tắc", toi: "đổi hướng liên tục, làm người quanh trở tay không kịp", ren: "giải thích lý do trước khi thay đổi" },
     "Tham Lang": { loi: "ham biết, ham thử, ham kết nối", sang: "nhiều ý tưởng, quan hệ rộng và khéo", toi: "mở nhiều hướng mà khó khép, dễ theo lời người khác", ren: "bỏ một việc cũ trước khi nhận việc mới" },
     "Thiên Cơ": { loi: "suy tính, sắp đặt, tìm cách", sang: "thấy mấu chốt nhanh, tham mưu giỏi", toi: "nghĩ nhiều mà làm ít, khó nghe người khác", ren: "làm một bước nhỏ trước rồi nghĩ tiếp" },
-    "Thiên Đồng": { loi: "làm mềm, làm vui, sống theo hứng thú", sang: "dễ gần, hóa giải căng thẳng tốt", toi: "không thích thì khó bắt tay, tin cảm giác hơn số liệu", ren: "đặt hạn ngắn và đo lại kết quả" },
+    "Thiên Đồng": { loi: "làm mềm, làm vui, sống theo hứng thú", sang: "dễ gần, hóa giải căng thẳng tốt", toi: "không thích là khó bắt tay, hay tin cảm giác hơn số liệu", ren: "đặt hạn ngắn và đo lại kết quả" },
     "Thái Âm": { loi: "cảm nhận tinh, chăm chút, tích dần", sang: "trực giác đúng, giữ được của", toi: "lo nhiều, muốn được quan tâm mà không nói", ren: "kiểm trực giác bằng dữ kiện và nói rõ điều mình cần" },
     "Thiên Lương": { loi: "che chở, phân tích, khuyên đúng chỗ", sang: "điềm đạm, gỡ việc khó, được người tin", toi: "gánh việc người khác, góp ý dễ thành dạy đời", ren: "hỏi người ta cần gì rồi mới góp ý" },
     "Cự Môn": { loi: "soi kỹ, hỏi tới cùng, dùng lời nói", sang: "thấy sớm rủi ro, lập luận thuyết phục", toi: "đa nghi, lời thẳng dễ gây phật lòng", ren: "nói cả mặt được trước mặt chưa được, góp ý riêng" },
@@ -33,7 +33,7 @@ window.TV = window.TV || {};
     "Địa Không": ["s", "kế hoạch dễ hụt, nghĩ khác người"], "Địa Kiếp": ["s", "biến động đột ngột, dễ hao công hao của"],
     "Thiên Không": ["s", "có lúc thấy mọi thứ trống, buông giữa chừng"], "Thiên Hình": ["s", "khắt khe, nghiêm, dễ đụng luật lệ"],
     "Tang Môn": ["s", "hay lo xa, nét buồn"], "Bạch Hổ": ["s", "gan lì, dễ gặp chuyện gắt"], "Thiên Khốc": ["s", "lo buồn khó nói"], "Thiên Hư": ["s", "kỳ vọng cao hơn thực tế, dễ hụt hẫng"],
-    "Đại Hao": ["s", "tiêu nhiều, đổi nhiều"], "Tiểu Hao": ["s", "hao lặt vặt, ngồi không yên"], "Phục Binh": ["s", "đề phòng, có chuyện ngầm"], "Cô Thần": ["s", "tự xoay một mình"], "Quả Tú": ["s", "kín, khó hòa vào số đông"],
+    "Đại Hao": ["s", "tiêu nhiều, đổi nhiều"], "Tiểu Hao": ["s", "hao lặt vặt, ngồi không yên"], "Phục Binh": ["s", "có chuyện ngầm, phải để ý"], "Cô Thần": ["s", "tự xoay một mình"], "Quả Tú": ["s", "kín, khó hòa vào số đông"],
     "Quốc Ấn": ["c", "được tin giao trách nhiệm, con dấu, chứng nhận"], "Tướng Quân": ["c", "dứt khoát, dám đứng ra cầm việc"],
     "Thiên Đức": ["c", "gặp khó dễ được giải"], "Phúc Đức": ["c", "gặp khó dễ được giải"], "Long Đức": ["c", "gặp khó dễ được giải"], "Nguyệt Đức": ["c", "gặp khó dễ được giải"],
     "Thiên Giải": ["c", "có đường gỡ khi vướng"], "Địa Giải": ["c", "có đường gỡ khi vướng"], "Giải Thần": ["c", "có đường gỡ khi vướng"],
@@ -223,6 +223,7 @@ window.TV = window.TV || {};
     var diem = can(la, i), D = DOMAIN[c.ten];
     var goi = c.ten === "Mệnh" ? "nền tảng bản thân của bạn" : "mảng " + D[0] + " của bạn";
     y.push(hoaD(goi) + (diem >= 2 ? (sat.length ? " vững, nên chủ động dựa vào, nhưng còn chỗ hở ở " + noi(sat.slice(0, 2)) + "." : " vững, nên chủ động dựa vào.") : diem >= 0 ? " dùng được, có đỡ có vướng." : " cần để tâm rèn; làm được thì đây thành bản lĩnh riêng, không phải điểm kém."));
+    if (c.ten === "Tật Ách") y.push("Phần sức khỏe đây là luận theo lá số, thực tế quan trọng hơn: ngủ đủ, vận động và khám định kỳ vẫn là chính.");
     var ng = NGUOI[c.ten];
     if (ng) {
       if (d) y.push("Nét của " + ng + " theo cung này: " + d.loi + ". Lúc thuận: " + d.sang + ". Lúc chưa thuận: " + d.toi + ".");
@@ -267,22 +268,23 @@ window.TV = window.TV || {};
    n: vóc dáng, m: mặt, d: da, t: tay chân và cử chỉ, k: tóc và mắt, p: thần thái. */
 (function (TV) {
   var NH = {
-    "Tử Vi": { m: "nét vuông vức ở mặt hoặc dáng người (TV-04)", p: "giữ khoảng cách lúc đầu, càng lớn càng điềm đạm (TV-04)" },
-    "Thiên Phủ": { n: "nhóm này không quá cao (B2-10)", p: "giọng và nét mặt nhẹ nhàng, dễ nghe (B2-10)" },
+    "Tử Vi": { n: "người cao, đẫy đà (TTH-01)", d: "da sáng (TTH-01)", m: "nét vuông vức ở mặt hoặc dáng người (TV-04)", p: "giữ khoảng cách lúc đầu, càng lớn càng điềm đạm (TV-04)" },
+    "Thiên Phủ": { n: "nhóm này không quá cao (B2-10)", m: "nét thanh tú, phúc hậu (TTH-05)", p: "giọng và nét mặt nhẹ nhàng, dễ nghe (B2-10)" },
     "Thiên Tướng": { n: "cổ hơi ngắn, vai dày, dáng vững (LQL-02)", m: "gương mặt có nét, ưa nhìn; gặp sát tinh hoặc Tuần, Triệt dễ có sẹo, mụn (B2-11)" },
+    "Vũ Khúc": { n: "người thấp đậm, chắc khỏe (TTH-04)", m: "nét mặt cương nghị (TTH-04)" },
     "Liêm Trinh": { k: "chân mày đậm, tóc dễ bạc sớm khi căng thẳng (B2-12)" },
     "Thất Sát": { m: "hàm hơi vuông, mặt góc cạnh, nhiều xương ít thịt (B2-19)", p: "nhìn thẳng, nói trực diện khi chủ động (TS-05)" },
     "Phá Quân": { m: "trán hơi dô, cao (B2-20)", p: "bộc trực, khó giấu cảm xúc trên mặt (B2-20)" },
     "Tham Lang": { n: "thân hình nhiều thịt, sức sống mạnh (LQL-02)", k: "tóc dày, lông nhiều (B2-15)", p: "dễ thương, có điểm cuốn mắt (B2-15)" },
-    "Thiên Cơ": { m: "mắt linh hoạt, đảo nhanh khi suy nghĩ (TC-14)", t: "hay bấm, nghịch ngón tay (B2-26)" },
+    "Thiên Cơ": { m: "sao sáng thì mặt dài đầy đặn, sao chưa sáng thì mặt tròn, người hơi thấp (TTH-02)", k: "mắt linh hoạt, đảo nhanh khi suy nghĩ (TC-14)", t: "hay bấm, nghịch ngón tay (B2-26)" },
     "Thiên Đồng": { n: "thân hình tròn đầy, đẫy đà (LQL-02)", m: "nét mặt hiền, dễ gây thiện cảm (LQL-02)" },
     "Thái Âm": { m: "mặt tròn, mềm, hơi mũm mĩm (B2-22)", p: "ưa sạch sẽ, gọn gàng (B2-22)" },
     "Thiên Lương": { n: "vóc cao, hơi gầy; ăn uống không giữ thì dễ quá cân (B2-24)", m: "nét hài hòa, vừa vặn; có khi già trước tuổi, hơi khắc khổ (B2-24)", p: "quan tâm hình thức, ăn mặc có gu khi đã rèn (B2-24)" },
     "Cự Môn": { n: "sáng thì đường nét đầy, tròn mềm; chưa sáng thì khó tăng cân (B2-29)", p: "bề ngoài thâm trầm, hướng nội (CM-03)" },
     "Thái Dương": { n: "thân hình mỏng, vóc từ vừa đến gầy (LQL-02, B2-31)", m: "trán cao, mắt sáng nhìn xa; khi sao chưa sáng thì nét này kém nổi hơn (B2-31, LQL-02)" },
     "Tướng Quân": { n: "cao lớn, khung xương to, dáng đứng thẳng (LQL-02; có cách xem chỉ tính ở dáng đứng)", p: "ánh mắt thẳng, tác phong dứt khoát (NV-TQ-01)" },
-    "Địa Kiếp": { m: "mặt có xu hướng dài hoặc hình thoi, hàm lõm, mày xếch, tai mỏng (LQL-11)", d: "da hơi sạm (LQL-11)" },
-    "Địa Không": { m: "mặt có xu hướng dài hoặc hình thoi, hàm lõm (LQL-11)", d: "da hơi sạm (LQL-11)", k: "mắt sâu, ít lấp lánh (KK-13)" },
+    "Địa Kiếp": { n: "thiên gầy (TTH-09)", t: "tay chân có phần thô (LQL-11)", m: "mặt có xu hướng dài hoặc hình thoi, hàm lõm, mày xếch, tai mỏng (LQL-11)", d: "da hơi sạm (LQL-11)" },
+    "Địa Không": { t: "tay chân có phần thô (LQL-11)", m: "mặt có xu hướng dài hoặc hình thoi, hàm lõm (LQL-11)", d: "da hơi sạm (LQL-11)", k: "mắt sâu, ít lấp lánh (KK-13)" },
     "Thiên Khôi": { m: "mặt sáng, trán cao rộng (LQL-01)", d: "da sáng (LQL-01)" },
     "Thiên Việt": { n: "vai vững, chững chạc hơn tuổi (NV-KV-01)", d: "da ngăm hơn (LQL-01)" },
     "Đào Hoa": { k: "tóc dày, mắt dài và ướt (LQL-10)", d: "da sáng (LQL-10)", p: "cười tươi, dáng nhẹ nhàng (LQL-10)" },
@@ -291,7 +293,7 @@ window.TV = window.TV || {};
     "Long Trì": { m: "mũi cao, to (NV-LTR-01, LQL-06)" },
     "Thiên Mã": { t: "bàn tay, bàn chân to; dễ có sẹo va quẹt từ nhỏ (LQL-06)" },
     "Thiên Riêu": { k: "lông tóc nhiều (LQL-06)", p: "thu hút nhưng thất thường (LQL-06)" },
-    "Kình Dương": { t: "cử chỉ mạnh tay hơn mình tưởng (B2-37)" },
+    "Kình Dương": { m: "nét góc cạnh, dễ có vết sẹo nhỏ (TTH-12)", t: "cử chỉ mạnh tay hơn mình tưởng (B2-37)" },
     "Linh Tinh": { n: "ăn nhiều khó béo (NV-LH-01)", k: "tóc ánh nâu đỏ dưới đèn (LH-02)", t: "tay chân khó ngồi yên (NV-LH-01)" },
     "Hỏa Tinh": { n: "ăn nhiều khó béo (NV-LH-01)", k: "tóc ánh nâu đỏ, mắt sáng nhanh (LH-02, NV-LH-01)", t: "tay chân khó yên (NV-LH-01)" },
     "Tang Môn": { p: "ánh mắt hơi buồn, hay lo xa (NV-TTU-10)" },

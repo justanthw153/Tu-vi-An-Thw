@@ -34,6 +34,27 @@ window.TV = window.TV || {};
     });
     return ra;
   }
+  // Xếp các câu về sao phụ thành ba nhóm đỡ, cản, đổi sắc thái, mở đầu bằng một câu cân hai bên.
+  // Mình suy ra: cách xếp nhóm theo bảng ở js/tong-luan.js; sao chưa phân loại vào nhóm sắc thái.
+  function xepSao(ds, c, toiDa) {
+    var PHU = TV.TONG_LUAN.PHU, mang = TV.TONG_LUAN.DOMAIN[c.ten][0];
+    var co = c.phu.map(function (s) { return s.ten; });
+    var cua = function (k) { return co.filter(function (t) { return (PHU[t] ? PHU[t][0] : "t") === k; }); };
+    ds = ds.filter(function (s) { return !/chưa có bài riêng/.test(s); });
+    var nhom = { c: [], s: [], t: [] };
+    ds.forEach(function (s) {
+      var dau = null, vt = 1e9;
+      co.forEach(function (t) { var j = s.indexOf(t); if (j >= 0 && j < vt) { vt = j; dau = t; } });
+      nhom[dau && PHU[dau] ? PHU[dau][0] : "t"].push(s);
+    });
+    var ra = nhom.c.map(function (s) { return "Đỡ: " + s; })
+      .concat(nhom.s.map(function (s) { return "Cần để ý: " + s; }), nhom.t.map(function (s) { return "Sắc thái: " + s; })).slice(0, toiDa);
+    if (!ra.length) return ra;
+    var d = cua("c"), k = cua("s"), lech = d.length > k.length + 1 ? "nghiêng về đỡ" : k.length > d.length + 1 ? "nghiêng về phía phải giữ gìn" : "khá cân bằng";
+    var ke = function (a) { return a.slice(0, 4).join(", ") + (a.length > 4 ? " và " + (a.length - 4) + " sao nữa" : ""); };
+    if (d.length || k.length) ra.unshift("Với " + mang + ", các sao nhỏ " + lech + ": " + [d.length ? "đỡ có " + ke(d) : "", k.length ? "cản có " + ke(k) : ""].filter(Boolean).join("; ") + ".");
+    return ra;
+  }
   function nam2h(la, i, nangCao, tuoi) {
     var c = la.cung[i], R = TV.tongCung(la, i), G = gocCung(la, i, tuoi), L = TV.lienKet ? TV.lienKet(la, i, !!nangCao) : [];
     var S = TV.luanSau ? TV.luanSau(la, i, nangCao) : { goc: "", nhom: "", ban: [], nguoi: [], xa: [], the: [], combo: [] };
@@ -51,13 +72,6 @@ window.TV = window.TV || {};
     them("Cung này nói gì về bạn", "What", [S.goc || cham("Cung " + tenCung + " nói về " + R.linhVuc), S.nhom]);
 
     them("Sao và thế kết hợp lại", "Why", TL.ban.concat(TL.gap));
-    // 2. Sao và thế của cung
-    var ai = [c.sao.length ? "Chính tinh: " + c.sao.map(ten).join(", ") + "." : "Cung vô chính diệu: đọc bằng sao ở cung xung chiếu và hai cung giáp."];
-    var phuDay = cat.concat(sat).map(ten);
-    if (phuDay.length) ai.push("Phụ tinh đáng chú ý: " + phuDay.join(", ") + ".");
-    if (hoa.length) ai.push("Tứ Hóa: " + hoa.join(", ") + ".");
-    if (c.tuan || c.triet) ai.push("Có " + [c.tuan ? "Tuần" : "", c.triet ? "Triệt" : ""].filter(Boolean).join(" và ") + ".");
-    them("Sao và thế của cung", "Who", ai);
 
     // 3. Với sao này, bạn ra sao
     var ban = S.ban.concat(G.d.kq.filter(function (s) { return !trungY(s, S.ban); })).slice(0, nangCao ? 8 : 5);
@@ -65,7 +79,7 @@ window.TV = window.TV || {};
     if (!ban.length) ban = ["Bài giảng chưa có mục riêng cho sao này ở cung " + tenCung + ", nên dưới đây là tính chất chung của sao."].concat(R.manh.slice(0, 2).map(function (s) { return "Mặt mạnh: " + cham(s); }), R.than.slice(0, 2).map(function (s) { return "Cần thận trọng: " + cham(s); }));
     them("Với sao này, bạn ra sao", "What", ban.concat(S.combo));
 
-    them("Phụ tinh và sao đi cùng nói thêm", "What", gopSao(S.phu.filter(function (s) { return !trungY(s, ban); })).slice(0, nangCao ? 14 : 7));
+    them("Phụ tinh và sao đi cùng nói thêm", "What", xepSao(gopSao(S.phu.filter(function (s) { return !trungY(s, ban); })), c, nangCao ? 14 : 7));
 
     // 4. Người xung quanh cung này
     var nguoi = S.nguoi.slice();

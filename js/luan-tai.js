@@ -85,7 +85,7 @@
     },
     "Thái Âm": {
       kq: [
-        ["Thái Âm được ưa ở cung tiền bạc, nhưng không có nghĩa là giàu. Sao này nói về sự phong phú và tích lũy dần.", "TA-02, TA-19"],
+        ["Thái Âm được ưa ở cung tiền bạc, hợp cách tích lũy dần hơn là kiếm nhanh.", "TA-02, TA-19"],
         ["Bạn dễ huy động được nguồn tiền khi thật sự cần.", "TA-02"],
         ["Khi một mình ở cung này, bạn giữ được tiền.", "TÀI-02"]
       ],

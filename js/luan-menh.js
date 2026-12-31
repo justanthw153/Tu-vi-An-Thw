@@ -321,7 +321,7 @@
         { sao: ["Hóa Quyền"], t: ["Thái Âm Hóa Quyền: vào môi trường nào cũng ít nhiều có ảnh hưởng ngầm.", "TA-10"] }
       ],
       nangCao: [
-        ["Thái Âm hành Thủy, thuộc Quý Thủy, hóa khí Phú: phong phú về nội tâm và kinh nghiệm, không có nghĩa là giàu.", "TA-01, TA-02"],
+        ["Thái Âm hành Thủy, thuộc Quý Thủy, hóa khí Phú: phong phú về nội tâm và kinh nghiệm.", "TA-01, TA-02"],
         ["Quý Thủy khi thanh tịnh thì rất tỉnh, biết rõ ý đồ của người khác và của mình. Khi bất ổn thì rất dễ bị dắt đi.", "TA-11"],
         ["Hình tượng của Thái Âm là con mèo: rất cần an toàn, không an toàn thì thu mình lại.", "TA-09"]
       ]
