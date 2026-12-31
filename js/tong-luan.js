@@ -147,8 +147,8 @@ window.TV = window.TV || {};
     c.sao.forEach(function (s) { (LAM_CHU[s.ten] || []).forEach(function (x) { if (co(x)) lam.push(x); }); });
     var satCo = phu.filter(function (t) { return SAT6.indexOf(t) >= 0 && lam.indexOf(t) < 0; });
     if (lam.length) y.push(noi(chinhTen) + " dùng được " + noi(lam) + ": sát tinh ở đây thành sức bật, làm việc khó rất bạo, đổi lại nhịp sống không êm.");
-    if (dau && satCo.length && CHINH[dau]) y.push(dau + " muốn " + CHINH[dau].loi.replace(/^muốn /, "") + ", còn " + noi(satCo) + " khiến " + satCo.map(function (t) { return PHU[t][1]; }).slice(0, 2).join(", ") + ". Kết quả: phẩm chất chính vẫn có nhưng hay bị ngắt nhịp; việc cần làm là " + CHINH[dau].ren + ".");
-    if (co("Hóa Lộc") && (co("Địa Không") || co("Địa Kiếp") || co("Thiên Không"))) y.push("Hóa Lộc gặp sao Không, Kiếp: thấy mối lợi là ham, dễ vội và bị hớ. Lộc vẫn có nhưng khó giữ; với món lớn thì để qua một đêm rồi mới quyết.");
+    if (dau && satCo.length && CHINH[dau]) y.push("Vì có " + noi(satCo) + " đi cùng, phẩm chất của " + dau + " vẫn có nhưng hay bị ngắt nhịp giữa chừng; một lần hụt chưa có nghĩa là bạn không làm được.");
+    if (co("Hóa Lộc") && (co("Địa Không") || co("Địa Kiếp") || co("Thiên Không"))) y.push("Hóa Lộc gặp " + noi(["Địa Không", "Địa Kiếp", "Thiên Không"].filter(co)) + ": thấy mối lợi là ham, dễ vội và bị hớ. Lộc vẫn có nhưng khó giữ; với món lớn thì để qua một đêm rồi mới quyết.");
     else if (co("Lộc Tồn") && (co("Địa Không") || co("Địa Kiếp") || co("Linh Tinh") || co("Hỏa Tinh"))) y.push("Lộc Tồn đi cùng " + noi(["Địa Không", "Địa Kiếp", "Hỏa Tinh", "Linh Tinh"].filter(co)) + ": vẫn có nguồn để giữ, nhưng tiền đến kèm căng thẳng và có khoản ra bất chợt. Nên tách phần để dành ngay khi có thu.");
     var ky = co("Hóa Kỵ");
     if (ky) {
@@ -186,7 +186,7 @@ window.TV = window.TV || {};
   }
   function tacDong(x, cung) {
     var D = DOMAIN[x.c.ten], dau = x.ch.ds[0], mang = dau && CHINH[dau.ten] ? (toi(dau) ? CHINH[dau.ten].toi : CHINH[dau.ten].sang) : "";
-    var kq = x.diem >= 1 ? "Thế đang đỡ: " + D[1] + "." : x.diem <= -1 ? "Thế đang ép: " + D[2] + "." : "Thế hai mặt: lúc ổn thì " + D[1] + ", lúc trục trặc thì " + D[2] + ".";
+    var kq = x.diem >= 1 ? "Chỗ này đang hỗ trợ: " + D[1] + "." : x.diem <= -1 ? "Chỗ này đang tạo sức ép: " + D[2] + "." : "Chỗ này có cả hỗ trợ lẫn sức ép: lúc ổn thì " + D[1] + ", lúc trục trặc thì " + D[2] + ".";
     var co = [];
     if (x.cat.length) co.push(noi(x.cat) + " đem lại " + PHU[x.cat[0]][1]);
     if (x.sat.length) co.push(noi(x.sat) + " gây " + PHU[x.sat[0]][1]);
@@ -197,7 +197,7 @@ window.TV = window.TV || {};
     var c = la.cung[i], ten = c.ten, y = [];
     var nhom = NHOM.filter(function (n) { return n.indexOf(ten) >= 0 && n.indexOf(ten) < 3; })[0];
     var doi = mot(la, m12(i + 6));
-    y.push("Đối diện là " + doi.c.ten + ", vừa là hoàn cảnh bên ngoài ập vào " + DOMAIN[ten][0] + ", vừa là điều bạn hướng tới: " + tacDong(doi));
+    y.push("Đối diện là " + doi.c.ten + ", vừa là hoàn cảnh bên ngoài tác động vào " + DOMAIN[ten][0] + ", vừa là điều bạn hướng tới: " + tacDong(doi));
     var tam = [mot(la, m12(i + 4)), mot(la, m12(i + 8))];
     tam.forEach(function (x, k) {
       y.push((k ? "Cùng tam hợp còn có " : "Cùng tam hợp" + (nhom ? " (nhóm " + nhom[3] + ")" : "") + " có ") + x.c.ten + ", góp sức thẳng vào đây: " + tacDong(x));
@@ -222,7 +222,7 @@ window.TV = window.TV || {};
     var cat = phu.filter(function (t) { return PHU[t][0] === "c"; }), sat = phu.filter(function (t) { return SAT6.indexOf(t) >= 0 || t === "Hóa Kỵ"; }).concat(phu.filter(function (t) { return PHU[t][0] === "s" && SAT6.indexOf(t) < 0 && t !== "Hóa Kỵ"; }));
     var diem = can(la, i), D = DOMAIN[c.ten];
     var goi = c.ten === "Mệnh" ? "nền tảng bản thân của bạn" : "mảng " + D[0] + " của bạn";
-    y.push("Tóm lại, " + goi + (diem >= 2 ? (sat.length ? " vững, nên chủ động dựa vào, nhưng còn chỗ hở ở " + noi(sat.slice(0, 2)) + "." : " vững, nên chủ động dựa vào.") : diem >= 0 ? " dùng được, có đỡ có vướng." : " cần để tâm rèn; làm được thì đây thành bản lĩnh riêng, không phải điểm kém."));
+    y.push(hoaD(goi) + (diem >= 2 ? (sat.length ? " vững, nên chủ động dựa vào, nhưng còn chỗ hở ở " + noi(sat.slice(0, 2)) + "." : " vững, nên chủ động dựa vào.") : diem >= 0 ? " dùng được, có đỡ có vướng." : " cần để tâm rèn; làm được thì đây thành bản lĩnh riêng, không phải điểm kém."));
     var ng = NGUOI[c.ten];
     if (ng) {
       if (d) y.push("Nét của " + ng + " theo cung này: " + d.loi + ". Lúc thuận: " + d.sang + ". Lúc chưa thuận: " + d.toi + ".");
@@ -246,7 +246,7 @@ window.TV = window.TV || {};
     var idx = function (t) { for (var i = 0; i < 12; i++) if (la.cung[i].ten === t) return i; return 0; };
     var khung = TV.khungLaSo ? TV.khungLaSo(la) : [], iT = 0, ra = [];
     la.cung.forEach(function (c, i) { if (c.laThan) iT = i; });
-    var iM = idx("Mệnh"), sauMoi = function (i) { return chot(la, i).slice(0, 3).join(" ").replace(/^Tóm lại, m/, "M").replace(/^Tóm lại, n/, "N"); };
+    var iM = idx("Mệnh"), sauMoi = function (i) { return chot(la, i).slice(0, 3).join(" "); };
     var tinh = function (i) { var s = chinhCua(la, i).ds[0], d = s && CHINH[s.ten]; return d ? d.loi + "; " + (toi(s) ? "chưa rèn thì " + d.toi + ", rèn rồi thì " + d.sang : d.sang) : "đổi theo hoàn cảnh và người ở cạnh"; };
     ra.push({ ten: "Con người gốc của bạn", y: "Bạn " + tinh(iM) + ". " + sauMoi(iM).replace(/ Phát huy:.*?(?= Đề phòng:|$)/, "") });
     if (khung[0]) ra.push({ ten: "Bên trong và bên ngoài", y: khung[0].y });
