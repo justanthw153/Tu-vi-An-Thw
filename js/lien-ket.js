@@ -105,8 +105,13 @@ window.TV = window.TV || {};
     var ra = [], thay = {}, them = function (e) {
       var k = e.t.slice(0, 28);
       if (thay[k] || ra.length >= toiDa) return;
+      // Mục nói hai sao "cùng" hay "gặp" nhau chỉ hiện khi các sao đó thật sự ở cung đang xem.
+      var o = la.cung[i].sao.concat(la.cung[i].phu).map(function (s) { return s.ten; });
+      if (/ cùng | gặp /.test(e.t) && (e.s || []).some(function (t) { return o.indexOf(t) < 0; })) return;
       thay[k] = 1;
-      ra.push(tieuDeCach(e.t) + (e.y && e.y[0] ? " — " + lamSach(e.y[0]).split(". ")[0].replace(/\.$/, "") + "." : ""));
+      var cau = e.y && e.y[0] ? lamSach(e.y[0]).split(". ")[0].replace(/\.$/, "") : "";
+      if (/miếu|vượng|đắc|hãm/.test(cau)) cau = ""; // câu có điều kiện độ sáng mà không kiểm được thì chỉ nêu tên cách
+      ra.push(tieuDeCach(e.t) + (cau ? " — " + cau + "." : ""));
     };
     if (TV.lqlCung) {
       var ds = TV.lqlCung(la, i, nangCao).filter(function (e) { return !/Cách học|da sẫm|ngoại hình|Nguyệt Đức|Thiên Đức|Thiên Việt/.test(e.t); });

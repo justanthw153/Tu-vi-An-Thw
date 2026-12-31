@@ -217,12 +217,13 @@ window.TV = window.TV || {};
     return y;
   }
 
+  var YEU = ["Mộc Dục", "Suy", "Bệnh", "Tử", "Mộ", "Tuyệt"];
   function chot(la, i) {
     var c = la.cung[i], ch = chinhCua(la, i), d = ch.ds[0] && CHINH[ch.ds[0].ten], phu = saoPhu(la, i), y = [];
     var cat = phu.filter(function (t) { return PHU[t][0] === "c"; }), sat = phu.filter(function (t) { return SAT6.indexOf(t) >= 0 || t === "Hóa Kỵ"; }).concat(phu.filter(function (t) { return PHU[t][0] === "s" && SAT6.indexOf(t) < 0 && t !== "Hóa Kỵ"; }));
     var diem = can(la, i), D = DOMAIN[c.ten];
     var goi = c.ten === "Mệnh" ? "nền tảng bản thân của bạn" : "mảng " + D[0] + " của bạn";
-    y.push(hoaD(goi) + (diem >= 2 ? (sat.length ? " vững, nên chủ động dựa vào, nhưng còn chỗ hở ở " + noi(sat.slice(0, 2)) + "." : " vững, nên chủ động dựa vào.") : diem >= 0 ? " dùng được, có đỡ có vướng." : " cần để tâm rèn; làm được thì đây thành bản lĩnh riêng, không phải điểm kém."));
+    y.push(hoaD(goi) + (diem >= 2 && YEU.indexOf(c.truongSinh) >= 0 ? " có sao đỡ tốt, nhưng sức bền chưa đều (vòng Tràng Sinh ở " + c.truongSinh + "), nên dựa vào được mà vẫn phải giữ nhịp." : diem >= 2 ? (sat.length ? " vững, nên chủ động dựa vào, nhưng còn chỗ hở ở " + noi(sat.slice(0, 2)) + "." : " vững, nên chủ động dựa vào.") : diem >= 0 ? " có mặt thuận và mặt khó đan nhau." : " cần để tâm rèn; làm được thì đây thành bản lĩnh riêng, không phải điểm kém."));
     if (c.ten === "Tật Ách") y.push("Phần sức khỏe đây là luận theo lá số, thực tế quan trọng hơn: ngủ đủ, vận động và khám định kỳ vẫn là chính.");
     var ng = NGUOI[c.ten];
     if (ng) {
@@ -231,7 +232,7 @@ window.TV = window.TV || {};
       if (sat.length) y.push("Phía dễ vướng: " + sat.slice(0, 4).map(function (t) { return PHU[t][1] + " (" + t + ")"; }).join("; ") + ".");
       return y;
     }
-    if (d) y.push((toi(ch.ds[0]) ? "Phát huy (khi đã rèn): " : "Phát huy: ") + d.sang + (cat.length ? "; tận dụng " + noi(cat.slice(0, 3)) : "") + ".");
+    if (d) y.push((toi(ch.ds[0]) ? "Phát huy (khi đã rèn): " : "Phát huy: ") + d.sang + (cat.length ? ". Chỗ đỡ để tận dụng: " + cat.slice(0, 3).map(function (t) { return PHU[t][1] + " (" + t + ")"; }).join("; ") : "") + ".");
     if (sat.length || (d && toi(ch.ds[0]))) y.push("Đề phòng: " + [d && toi(ch.ds[0]) ? d.toi : ""].concat(sat.slice(0, 4).map(function (t) { return PHU[t][1]; })).filter(Boolean).join("; ") + ".");
     if (d) y.push("Việc nên làm: " + d.ren + (TS[c.truongSinh] ? "; " + TS[c.truongSinh][1] : "") + ".");
     return y;
@@ -310,11 +311,16 @@ window.TV = window.TV || {};
       return ds.concat(c.phu).map(function (s) { return s.ten; }).filter(function (t) { return NH[t]; });
     };
     var goc = lay(iM), sau = iT === iM ? [] : lay(iT).filter(function (t) { return goc.indexOf(t) < 0; }), cm = la.cung[iM];
+    var daGiai = false;
     return MUC.map(function (m) {
       var y = goc.filter(function (t) { return NH[t][m[0]]; }).map(function (t) { return t + ": " + NH[t][m[0]]; });
       if (m[0] === "n" && cm.triet) y.push("Triệt ở Mệnh: xu hướng thấp, đậm người, rõ nhất lúc trẻ (LQL-13)");
       if (m[0] === "n" && cm.tuan) y.push("Tuần ở Mệnh: xu hướng cao (LQL-13)");
-      sau.forEach(function (t) { if (NH[t][m[0]] && y.length < 4) y.push("Sau 30 tuổi thêm nét " + t + ": " + NH[t][m[0]]); });
+      sau.forEach(function (t) {
+        if (!NH[t][m[0]] || y.length >= 4) return;
+        y.push((daGiai ? "Sau 30 tuổi thêm nét " : "Sau 30 tuổi (lúc cung an Thân lên tiếng rõ hơn) thêm nét ") + t + ": " + NH[t][m[0]]);
+        daGiai = true;
+      });
       return { ten: m[1], y: y };
     });
   };

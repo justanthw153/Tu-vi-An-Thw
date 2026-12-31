@@ -280,7 +280,7 @@ window.TV = window.TV || {};
     "Ân Quang": "Ân Quang mềm, nhu hòa, có tâm cứu giúp, thích việc phúc thiện, biết sợ nhân quả nên hàm dưỡng; thích bảo bọc người xung quanh.",
     "Thiên Quý": "Thiên Quý mềm, nhu hòa, có tâm cứu giúp, thích việc phúc thiện, biết sợ nhân quả nên hàm dưỡng; thích bảo bọc người xung quanh.",
     "Thiên Phúc": "Thiên Phúc mềm, nhu hòa, có tâm cứu giúp, thích việc phúc thiện, biết sợ nhân quả nên hàm dưỡng. Có quan niệm rằng Thiên Phúc cho khả năng cảm điều vô hình.",
-    "Quốc Ấn": "Quốc Ấn là quyền sinh sát, quyết định; cùng Tướng Quân, Thiên Hình, Phục Binh thành bộ gợi quân đội, dịch vụ cộng đồng.",
+    "Quốc Ấn": "Quốc Ấn là quyền sinh sát, quyết định; chỉ khi đủ bộ với Tướng Quân, Thiên Hình, Phục Binh mới gợi quân đội, dịch vụ cộng đồng.",
     "Bác Sĩ": "Bác Sĩ nghĩa là bác học: trí tuệ, kiến thức uyên thâm, theo hướng đầu tư bền; chữ này không chỉ nói người làm nghề y. Nên đi với Lộc Tồn để có người có tiền và người có kiến thức tá trợ nhau.",
     "Hoa Cái": "Hoa Cái: linh tính, dự cảm; thiên về truyền đạo, phụng sự.",
     "Thiên Tài": "Thiên Tài là nhân: nơi có Thiên Tài là nguyên nhân của chuyện ở cung này. Hành Thổ, trung tinh.",

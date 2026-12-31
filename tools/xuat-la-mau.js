@@ -6,7 +6,8 @@ for (const f of ["lich", "phutinh", "hanh-sao", "ansao", "vanhan", "bocuc", "lua
   (0, eval)(await Deno.readTextFile(new URL("js/" + f + ".js", goc)));
 
 const la = TV.anLaSo({ duong: { y: 2002, m: 3, d: 15, h: 15 }, gioiTinh: "nu" });
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const boMa = (s) => String(s).replace(/\s*\((?:[A-Z]{1,3}\d?-)+\d+[a-z]?(?:[,;]\s*(?:[A-Z]{1,3}\d?-)+\d+[a-z]?)*\)/g, "");
+const esc = (s) => boMa(s).replace(/\((?:[A-Z]{1,3}\d?-)+\d+[a-z]?;\s*/g, "(").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const ds = (a) => "<ul>" + a.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
 const ten = (a) => a.map((s) => s.ten + (s.doSang ? " (" + s.doSang + ")" : "")).join(", ");
 const ra = [];

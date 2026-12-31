@@ -13,7 +13,7 @@ window.TV = window.TV || {};
   // Mỗi cách: [tốt cho việc gì, lưu ý gì, loại để giải nghĩa phần giảm lực]. Mình suy ra từ nghĩa của cách đã nêu, chờ người dùng duyệt.
   var Y = {
     "tam-hoa": ["Hợp việc cần cả nguồn lực, quyền quyết và uy tín: làm nghề chuyên môn, đứng tên một mảng, gọi người cùng làm.", "Được nhiều thứ cùng lúc dễ ôm quá nhiều; chọn một hướng chính.", "tien"],
-    "song-loc": ["Thuận cho việc tạo thu nhập và giữ lại: nhận việc có thưởng theo kết quả, tích góp đều, mở thêm một nguồn phụ.", "Có nguồn vào không tự thành của để dành. Tách phần giữ lại ngay khi có thu, và đừng quyết món lớn trong lúc đang hứng.", "tien"],
+    "song-loc": ["Thuận cho việc mở nguồn thu (giữ lại được hay không còn do cách bạn quản): nhận việc có thưởng theo kết quả, tích góp đều, mở thêm một nguồn phụ.", "Có nguồn vào không tự thành của để dành. Tách phần giữ lại ngay khi có thu, và đừng quyết món lớn trong lúc đang hứng.", "tien"],
     "minh-loc": ["Thuận cho việc có một nguồn chính và thêm nguồn phụ: nghề tay trái, hoa hồng, người giới thiệu.", "Ghi rõ từng nguồn, làm đúng giấy tờ và thuế.", "tien"],
     "tu-duc": ["Tốt khi gặp rắc rối: tranh chấp, bệnh, hỏng việc thường còn đường lùi hoặc có người giúp gỡ. Hợp việc giúp người, chăm sóc, hòa giải.", "Sao giải không ngăn chuyện xảy ra, chỉ giúp nó nhẹ và dễ qua; vẫn phải phòng từ đầu.", "giai"],
     "tam-giai": ["Tốt cho lúc kẹt: tìm được cách gỡ thủ tục, hiểu lầm, việc đang bế tắc.", "Đừng vì hay thoát được mà liều thêm.", "giai"],

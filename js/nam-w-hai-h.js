@@ -68,7 +68,7 @@ window.TV = window.TV || {};
     // 1. Cung này nói gì về bạn
     var TL = TV.tongLuan(la, i);
     // Phần "Phía đỡ, Phía dễ vướng" đã nêu đủ ở mục kết hợp bên dưới, không lặp ở đầu.
-    them("Nhìn chung cung này", "What", TL.chot.filter(function (s) { return !/^Phía /.test(s); }));
+    them("Nhìn chung cung này", "What", TL.chot.filter(function (s) { return !/^(Phía |Phát huy|Đề phòng)/.test(s); })); // chỗ đỡ, chỗ vướng đã giải ở mục ngay dưới
     them("Cung này nói gì về bạn", "What", [S.goc || cham("Cung " + tenCung + " nói về " + R.linhVuc), S.nhom]);
 
     them("Sao và thế kết hợp lại", "Why", TL.ban.concat(TL.gap));
