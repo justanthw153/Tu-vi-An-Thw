@@ -111,7 +111,7 @@
 
   var CACH = {
     tamHoa: ["Cách Tam Hóa: tam hợp Mệnh, Tài Bạch, Quan Lộc có đủ Lộc, Quyền, Khoa. Về cơ bản là tốt, nhưng Hóa chỉ là gia tăng, không bảo đảm gì: nhiều cát tinh thì giỏi thật, nhiều sát tinh thì có thể chỉ trông có vẻ giỏi.", "TH4-08"],
-    songLoc: ["Cách Song Lộc: Hóa Lộc và Lộc Tồn cùng ở tam hợp Mệnh, Tài Bạch, Quan Lộc hoặc Thiên Di. Không thiếu cách kiếm tiền, nhưng bạn nghĩ về tiền rất nhiều và hay thấy chưa đủ. Đây không có nghĩa là giàu.", "TH4-10"],
+    songLoc: ["Cách Song Lộc: Hóa Lộc và Lộc Tồn cùng ở tam hợp Mệnh, Tài Bạch, Quan Lộc hoặc Thiên Di. Không thiếu cách kiếm tiền, nhưng bạn nghĩ về tiền rất nhiều và hay thấy chưa đủ. Cách này nói về cách tiền đến, còn giữ được bao nhiêu là do bạn quản.", "TH4-10"],
     songLocDong: ["Hóa Lộc và Lộc Tồn cùng một cung: Lộc Tồn muốn chậm mà chắc, Hóa Lộc muốn nhanh, nên bạn nghĩ về tiền nhiều mà khó kiên nhẫn, có lúc thúc người khác quá mức.", "TH4-10"],
     minhAm: ["Cách Minh Lộc ám Lộc: Hóa Lộc và Lộc Tồn ở hai cung nhị hợp. Bạn có nguồn thu chính thức và thêm nguồn ngầm, ngầm ở đây không có nghĩa là mờ ám.", "TH4-11"],
     goiKy: ["Khi đang lo vì chuyện ở cung {ky}, hãy làm việc của cung {khoa}, nơi có Hóa Khoa: đó là chỗ giúp bạn tỉnh ra.", "TH4-06, TDG-44"],

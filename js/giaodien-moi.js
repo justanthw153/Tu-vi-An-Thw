@@ -294,22 +294,19 @@
     if (d.bo && d.bo.ten) ra.push(["#" + gom(d.bo.ten), ""]);
     $("tag-khoa").innerHTML = ra.map(function (x) { return '<span class="tag' + (x[1] ? " hh hh-" + x[1] : "") + '">' + esc(x[0]) + "</span>"; }).join("");
   }
-  function doSangCung(l, i) {
-    var M = G().MUC_SANG, c = l.cung[i], ds = c.sao, muon = false;
-    if (!ds.length) { ds = l.cung[(i + 6) % 12].sao; muon = true; }
-    var sat = c.phu.filter(function (s) { return SAT.indexOf(s.ten) >= 0; }).length;
-    if (!ds.length) return { v: 0, muon: muon, sat: sat };
-    var tong = 0; ds.forEach(function (s) { tong += M[s.doSang] || 0; });
-    return { v: tong / ds.length, muon: muon, sat: sat };
-  }
+  // Không vẽ cột cao thấp: người đọc dễ hiểu là bị chấm điểm. Thay bằng: mảng nào dùng ngay được, mảng nào cần rèn và rèn ra sao.
   function veThanh() {
-    var l = G().trangThai.la, TEN = G().TEN_SANG;
+    var l = G().trangThai.la, CH = TV.TONG_LUAN.CHINH;
     var ds = [["Tính cách", "Mệnh"], ["Sự nghiệp", "Quan Lộc"], ["Tài lộc", "Tài Bạch"], ["Tình cảm", "Phu Thê"]];
-    var chu = ["", "sáng thấp", "sáng vừa", "sáng khá", "sáng cao", "sáng rất cao"];
     $("thanh-dai").innerHTML = ds.map(function (x) {
-      var i = chiSoCung(x[1]), d = doSangCung(l, i), muc = Math.round(d.v);
-      var nhan = (chu[muc] || "chưa rõ") + (d.muon ? ", mượn đối cung" : "") + (d.sat ? ", " + d.sat + " sát tinh" : "");
-      return '<div class="thanh-dong"><span>' + x[0] + '</span><div class="thanh-nen" role="img" aria-label="' + esc(x[0] + ": " + nhan) + '"><i style="width:' + Math.max(6, Math.round(d.v / 5 * 100)) + '%"></i></div><em>' + esc(nhan) + "</em></div>";
+      var i = chiSoCung(x[1]), c = l.cung[i], sao = c.sao.length ? c.sao : l.cung[(i + 6) % 12].sao;
+      var y = sao.map(function (s) {
+        var d = CH[s.ten]; if (!d) return "";
+        var toi = s.doSang === "H" || s.doSang === "B";
+        return "<p>" + esc(s.ten) + (toi ? " · cần rèn mới ra: khi chưa rèn thì " + esc(d.toi) + ". Cách rèn: " + esc(d.ren) + ". Rèn được thì " + esc(d.sang) + "."
+          : " · dùng được ngay: " + esc(d.sang) + ".") + "</p>";
+      }).join("");
+      return "<div><h5>" + x[0] + (c.sao.length ? "" : " (mượn sao cung đối)") + "</h5>" + (y || "<p>Không có chính tinh để xét.</p>") + "</div>";
     }).join("");
   }
 
@@ -570,7 +567,7 @@
     var mo = moi ? [] : Array.prototype.map.call(document.querySelectorAll(".cd-the[open]"), function (e) { return e.getAttribute("data-cd"); });
     $("ho-so").innerHTML = TV.htmlHoSo(tt.la, tt.nangCao);
     if (moi) $("khung-khoi").open = !!tt.nangCao;
-    $("khung-la").innerHTML = TV.khungLaSo(tt.la).map(function (x) { return "<div><h5>" + x.ten + "</h5><p>" + x.y + "</p></div>"; }).join("");
+    $("khung-la").innerHTML = TV.nenTang(tt.la).map(function (x) { return "<div><h5>" + x.ten + "</h5><p>" + esc(x.y) + "</p></div>"; }).join("");
     var hnMo = Array.prototype.map.call(document.querySelectorAll(".hn[open]"), function (e) { return e.getAttribute("data-hn"); });
     $("hoi-nhanh").innerHTML = TV.htmlHoiNhanh(tt.la, tt.nangCao, namNay(), moi ? [] : hnMo);
     $("cd-luoi").innerHTML = TV.htmlChuDe(tt.la, tt.van, tt.nangCao, mo);

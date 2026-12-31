@@ -35,8 +35,11 @@ window.TV = window.TV || {};
     var hoa = c.sao.concat(c.phu).map(function (s) { return s.ten; }).filter(function (t) { return /^Hóa /.test(t); });
 
     // 1. Cung này nói gì về bạn
+    var TL = TV.tongLuan(la, i);
+    them("Nhìn chung cung này", "What", TL.chot);
     them("Cung này nói gì về bạn", "What", [S.goc || cham("Cung " + tenCung + " nói về " + R.linhVuc), S.nhom]);
 
+    them("Sao và thế kết hợp lại", "Why", TL.ban.concat(TL.gap));
     // 2. Sao và thế của cung
     var ai = [c.sao.length ? "Chính tinh: " + c.sao.map(ten).join(", ") + "." : "Cung vô chính diệu: đọc bằng sao ở cung xung chiếu và hai cung giáp."];
     var phuDay = cat.concat(sat).map(ten);
@@ -82,15 +85,10 @@ window.TV = window.TV || {};
     if (c.laThan) kn.push("Cung này có Thân: càng về sau 30 tuổi càng rõ.");
     them("Khi nào rõ nhất", "When", kn);
 
-    // 9. Liên quan cung khác
-    var ch = L.filter(function (g) { return g.nhan === "Cung chiếu và cung giáp"; })[0];
-    var tam = [la.cung[(i + 4) % 12], la.cung[(i + 8) % 12]];
-    var tenSao = function (x) { return x.ten + " (" + (x.sao.length ? x.sao.map(function (s) { return s.ten; }).join(", ") : "vô chính diệu") + ")"; };
-    var od = ["Tam hợp: " + tam.map(tenSao).join(", ") + "."];
+    // 9. Liên quan cung khác: nêu cung nào, qua đường nào, gây việc gì
+    var od = TL.lien.slice();
     (REL[tenCung] || []).forEach(function (r) { var k = la.cung.filter(function (x) { return x.ten === r[0]; })[0]; if (k) od.push(r[1] + " " + (k.sao.length ? k.sao.map(function (s) { return s.ten; }).join(", ") : "vô chính diệu") + "."); });
-    if (ch) od = od.concat(ch.y.slice(0, 3));
     them("Liên quan tới cung nào", "Where", od);
-
     // 10. Làm thế nào
     var lam = G.d.nen.slice(0, 2);
     if (!lam.length && R.nenLam) lam.push(R.nenLam);

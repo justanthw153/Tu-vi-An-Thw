@@ -876,3 +876,13 @@ table.hb-phi .hb-xau { background: #f9e3df; }
 
 .ml-them { margin: 0 0 10px; padding-left: 18px; }
 .ml-them li { margin-bottom: 6px; }
+
+/* Ngoại hình theo từng nét, mục của cách đặc biệt, độ sáng sao */
+.nh-bang{display:grid;grid-template-columns:minmax(8rem,11rem) 1fr;gap:.4rem .9rem;margin:0 0 .5rem}
+.nh-bang dt{font-weight:700}
+.nh-bang dd{margin:0}
+@media(max-width:520px){.nh-bang{grid-template-columns:1fr;gap:.1rem}.nh-bang dd{margin-bottom:.5rem}}
+.cach-muc{margin:.3rem 0 0}
+.sang-ren{display:grid;gap:.75rem}
+.sang-ren h5{margin:0;font-weight:700}
+.sang-ren p{margin:.15rem 0 0}

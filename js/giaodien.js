@@ -377,7 +377,10 @@
     var chip = function (x, cls) { return '<button type="button" class="lien-chip ' + cls + '" data-chon="' + x + '">' + esc(ten(x)) + " · " + CHI[x] + "</button>"; };
     var html = '<div class="ct"><div class="ct-dau"><div><h3>' + esc(c.ten) + (c.laThan ? '<span class="dau-son">Thân</span>' : "") + "</h3><p>" +
       esc(c.can + " " + c.chi) + " · đại vận " + c.daiVan + " · tiểu hạn " + esc(c.tieuHan) + "</p></div></div>";
-    html += '<div class="ct-the"><h4><i></i>Tổng hợp cung</h4>' + TV.htmlTongCung(TV.tongCung(l, i)) + "</div>";
+    // Bản luận liên kết đầy đủ, cùng nội dung với ngăn kéo ở mục 12 cung; bản tóm tắt cũ thu gọn bên dưới.
+    html += TV.htmlNam2h ? '<div class="ct-the">' + TV.htmlNam2h(l, i, trangThai.nangCao, trangThai.van ? trangThai.van.tuoi : 0) + "</div>" +
+      '<details class="ct-the ct-gon"><summary>Tóm tắt nhanh theo sao</summary>' + TV.htmlTongCung(TV.tongCung(l, i)) + "</details>"
+      : '<div class="ct-the"><h4><i></i>Tổng hợp cung</h4>' + TV.htmlTongCung(TV.tongCung(l, i)) + "</div>";
     html += '<div class="ct-the"><h4><i></i>Sao chính</h4>' + chinh + "</div>";
     html += '<div class="ct-the"><h4><i></i>Tương tác</h4><div class="grid gap-2">' +
       '<div class="lien-nhom"><small>Tam hợp</small>' + chip(m12(i + 4), "tam") + chip(m12(i + 8), "tam") + "</div>" +

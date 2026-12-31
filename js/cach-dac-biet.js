@@ -10,6 +10,32 @@ window.TV = window.TV || {};
     return ra;
   }
   function dem(la, ds, vung) { return ds.filter(function (s) { return cungCo(la, s).some(function (i) { return vung.indexOf(i) >= 0; }); }); }
+  // Mỗi cách: [tốt cho việc gì, lưu ý gì, loại để giải nghĩa phần giảm lực]. Mình suy ra từ nghĩa của cách đã nêu, chờ người dùng duyệt.
+  var Y = {
+    "tam-hoa": ["Hợp việc cần cả nguồn lực, quyền quyết và uy tín: làm nghề chuyên môn, đứng tên một mảng, gọi người cùng làm.", "Được nhiều thứ cùng lúc dễ ôm quá nhiều; chọn một hướng chính.", "tien"],
+    "song-loc": ["Thuận cho việc tạo thu nhập và giữ lại: nhận việc có thưởng theo kết quả, tích góp đều, mở thêm một nguồn phụ.", "Có nguồn vào không tự thành của để dành. Tách phần giữ lại ngay khi có thu, và đừng quyết món lớn trong lúc đang hứng.", "tien"],
+    "minh-loc": ["Thuận cho việc có một nguồn chính và thêm nguồn phụ: nghề tay trái, hoa hồng, người giới thiệu.", "Ghi rõ từng nguồn, làm đúng giấy tờ và thuế.", "tien"],
+    "tu-duc": ["Tốt khi gặp rắc rối: tranh chấp, bệnh, hỏng việc thường còn đường lùi hoặc có người giúp gỡ. Hợp việc giúp người, chăm sóc, hòa giải.", "Sao giải không ngăn chuyện xảy ra, chỉ giúp nó nhẹ và dễ qua; vẫn phải phòng từ đầu.", "giai"],
+    "tam-giai": ["Tốt cho lúc kẹt: tìm được cách gỡ thủ tục, hiểu lầm, việc đang bế tắc.", "Đừng vì hay thoát được mà liều thêm.", "giai"],
+    "luc-cat": ["Tốt cho học hành, thi cử, làm việc nhóm, được người trên tiến cử.", "Người giúp chỉ giúp khi mình nói rõ mình cần gì.", "nguoi"],
+    "an-quy": ["Tốt cho quan hệ lâu dài: được người nhớ ơn, quý mến, nhờ đó có cơ hội.", "Giữ lời hứa; tiếng tốt mất thì cách này mất phần lớn.", "nguoi"],
+    "quan-phuc": ["Tốt khi cần che chở: môi trường có tổ chức, có người bảo lãnh.", "Đừng chủ quan vì tin mình gặp may.", "giai"],
+    "loc-ma-giao": ["Tốt cho việc phải đi lại, xoay chuyển: kinh doanh, giao dịch, làm xa.", "Càng ngồi yên cách này càng ít dùng được; đi thì tính trước đường lui.", "tien"],
+    "loc-doi-ma": ["Tốt khi ra ngoài tìm cơ hội, nguồn thu đến qua di chuyển, giao tiếp.", "Cơ hội đến nhanh, cần chốt có kiểm tra.", "tien"],
+    "tam-ky": ["Tốt cho việc ra ngoài lập danh: thi tuyển, nhận chức, làm thương hiệu cá nhân.", "Lực nâng không che được sát tinh; vẫn phải làm chắc.", "danh"]
+  };
+  var Y_CHUNG = ["Cách này nâng phần đã nêu ở trên khi bạn chủ động dùng.", "Tên cách chỉ là xu hướng; kết quả còn do cách làm và hoàn cảnh.", "danh"];
+  var GIAM = {
+    "Địa Không": { tien: "tiền và kế hoạch dễ hụt giữa đường, khó giữ", giai: "đường gỡ có nhưng hay đổi phút chót", nguoi: "người hứa giúp dễ lỡ hẹn", danh: "danh tiếng khó bền nếu thiếu nền" },
+    "Địa Kiếp": { tien: "có khoản mất hoặc chi đột ngột, nhất là khi ham làm lớn", giai: "gỡ được nhưng phải trả giá", nguoi: "quan hệ dễ đứt đột ngột vì chuyện lợi", danh: "lên nhanh cũng dễ xuống nhanh" },
+    "Kình Dương": { tien: "kiếm được nhưng kèm tranh chấp, va chạm", giai: "gỡ xong vẫn còn sứt mẻ", nguoi: "người giúp dễ thành đối đầu nếu nói gắt", danh: "được việc mà mất lòng" },
+    "Đà La": { tien: "tiền về chậm, hay bị treo", giai: "gỡ lâu, phải theo tới cùng", nguoi: "giúp đỡ đến trễ", danh: "công nhận đến muộn" },
+    "Hỏa Tinh": { tien: "dễ quyết vội rồi tiếc", giai: "nóng lên thì làm chuyện nhỏ thành lớn", nguoi: "giận là mất người giúp", danh: "bùng rồi nguội" },
+    "Linh Tinh": { tien: "kiếm tiền kèm căng ngầm, khó ngủ yên", giai: "chuyện đã gỡ mà lòng còn lo", nguoi: "để bụng làm quan hệ nguội dần", danh: "áp lực âm ỉ khi đứng trước việc lớn" },
+    "Tuần": { tien: "nguồn vào bị bó, đến chậm hơn", giai: "cứu giải chậm một nhịp", nguoi: "phải qua trung gian mới được giúp", danh: "phải làm lại một lần mới được nhận" },
+    "Triệt": { tien: "nguồn vào đứt quãng, nhất là trước khoảng 30 tuổi", giai: "lúc trẻ khó trông vào cứu giải", nguoi: "lúc trẻ ít người đỡ", danh: "khởi đầu hay gãy, về sau khá hơn" },
+    "Hóa Kỵ": { tien: "có tiền vẫn lo, dễ xót và nghĩ quẩn", giai: "hiểu lầm kéo dài hơn chuyện thật", nguoi: "nói thật quá làm người giúp phật ý", danh: "dễ bị hiểu sai ý" }
+  };
   function cachDacBiet(la) {
     var ra = [], iM = la.raw.menh, tam = [iM, (iM + 4) % 12, (iM + 8) % 12], tamX = tam.concat([(iM + 6) % 12]);
     var them = function (id, tenCach, y, nguon, can) { ra.push({ id: id, ten: tenCach, y: y, nguon: nguon, canCu: can || "" }); };
@@ -84,9 +110,23 @@ window.TV = window.TV || {};
       return r;
     };
     var noiGiam = function (cungs) { var r = giamLuc(cungs); return r.length ? "Điều làm giảm lực trên lá số này: " + r.join("; ") + "." : "Không thấy yếu tố phá cách rõ ở các cung liên quan."; };
+    // Cung cần soát phần giảm lực của từng cách: Mệnh và nơi đóng các sao làm nên cách.
+    var oCua = function (a) { return a.map(function (t) { return o(t); }); };
+    var LIEN = { "tam-hoa": hoa.slice(0, 3), "tam-ky": hoa.slice(0, 3), "song-loc": [hoa[0], o("Lộc Tồn")], "minh-loc": [hoa[0], o("Lộc Tồn")],
+      "tu-duc": [iM].concat(oCua(["Thiên Đức", "Nguyệt Đức", "Phúc Đức", "Long Đức"])), "tam-giai": [iM].concat(oCua(["Thiên Giải", "Địa Giải", "Giải Thần"])),
+      "hoa-tham": [o("Tham Lang")], "linh-tham": [o("Tham Lang")], "luc-cat": tam, "an-quy": tam, "quan-phuc": tam, "loc-ma-giao": [o("Thiên Mã")], "loc-doi-ma": [o("Thiên Mã")] };
     ra.forEach(function (x) {
-      if (x.id === "tam-hoa") { x.y.push(noiGiam(hoa.slice(0, 3))); x.nguon += "; phần giảm lực: " + TH; }
-      if (x.id === "song-loc" || x.id === "minh-loc") { x.y.push(noiGiam([hoa[0], o("Lộc Tồn")])); x.nguon += "; phần giảm lực: " + TH; }
+      var y = Y[x.id] || Y_CHUNG, loai = y[2], cc = (LIEN[x.id] || [iM]).filter(function (v, k, a) { return v >= 0 && a.indexOf(v) === k; });
+      x.tot = y[0]; x.luu = y[1];
+      // Phần giảm lực đã tách thành mục riêng (x.giam), bỏ câu gộp trong lời chính.
+      x.y = x.y.map(function (v) { return v.replace(/\s*(Điều làm giảm lực trên lá số này|Không thấy yếu tố phá cách rõ)[^.]*\./g, "").trim(); }).filter(Boolean);
+      x.giam = [];
+      cc.forEach(function (i) {
+        var c = la.cung[i], co = ["Địa Không", "Địa Kiếp", "Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh"].filter(function (s) { return coO(i, s); });
+        if (c.tuan) co.push("Tuần"); if (c.triet) co.push("Triệt");
+        if (hoa[3] === i) co.push("Hóa Kỵ");
+        if (co.length) x.giam.push(co.join(", ") + " ở " + c.ten + ": " + co.map(function (s) { return GIAM[s][loai]; }).filter(function (v, k, a) { return a.indexOf(v) === k; }).join("; ") + ".");
+      });
     });
 
     // Tam Kỳ gồm cả Thiên Di; tam hợp đủ cả ba thì đã là Tam Hóa ở trên. Tam Hóa Liên Châu: ba Hóa cát ở Mệnh, Phụ Mẫu, Huynh Đệ, mỗi cung một sao.

@@ -21,11 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="css/giaodien.css?v=73">
+<link rel="stylesheet" href="css/giaodien.css?v=74">
 <!-- Lớp tiện ích Tailwind 3.4.17 đã dựng sẵn; thêm lớp mới vào HTML hoặc JS thì viết thêm quy tắc vào giaodien.css. -->
 <link rel="stylesheet" href="css/tw.css">
 </head>
 <body class="font-sans text-muc antialiased">
+<noscript><p>Trang này dựng lá số bằng JavaScript. Bản chữ thuần của một lá số mẫu: <a href="la-mau.html">la-mau.html</a>.</p></noscript>
 <a href="#sec-laso" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Bỏ qua tới lá số</a>
 
 <header id="dau" class="dau-nen sticky top-0 z-40">
@@ -133,7 +134,7 @@
       <article class="the-goc ho-so"><h3>Bốn nét chính của bạn</h3><div id="ho-so" class="ho-so-luoi"></div></article>
       <div id="tq4-dau" class="tq4-dau"></div>
       <p class="tq4-noi"><a href="hop-tham/">Xem Bát Tự nói gì về cùng lá số này, chỗ nào hai môn cùng xác nhận, chỗ nào khác nhau ›</a></p>
-      <details class="the-goc ho-so mt-3" id="khung-khoi"><summary><b>Khung lá số</b> <small class="ho-so-phu">âm dương, mệnh và cục, Tuần Triệt: nền để đọc mọi phần khác</small></summary><div id="khung-la" class="ho-so-luoi"></div></details>
+      <details class="the-goc ho-so mt-3" id="khung-khoi" open><summary><b>Nền tảng của bạn</b> <small class="ho-so-phu">con người gốc, cha mẹ, dòng họ, nhà cửa, anh chị em</small></summary><div id="khung-la" class="ho-so-luoi"></div></details>
       <div id="hoi-nhanh"></div>
       <h3 class="cd-tieu">10 mảng đời sống <button type="button" id="in-gon" class="nut-in-gon">In bản một trang</button></h3>
       <div id="cd-luoi" class="cd-luoi"></div>
@@ -157,9 +158,9 @@
           <p class="ghi-nho">Các nhãn lấy từ chính lá số: bản mệnh, cục, sao ở Mệnh và Thân, gốc Thái Tuế.</p>
         </article>
         <article class="the-goc bento-the" id="bento-thanh">
-          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Độ sáng sao theo mảng (không phải điểm tốt xấu)</div>
-          <div id="thanh-dai" class="thanh-dai"></div>
-          <p class="ghi-nho">Đây là độ sáng trung bình của sao ở từng cung, không phải điểm tốt hay xấu. Cung vô chính diệu mượn sao ở cung đối diện.</p>
+          <div class="bento-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Mảng nào dùng ngay, mảng nào cần rèn</div>
+          <div id="thanh-dai" class="sang-ren"></div>
+          <p class="ghi-nho">Sao chưa sáng không có nghĩa là bạn kém hơn người. Nó chỉ cho biết phẩm chất đó đến nhờ rèn luyện thay vì có sẵn.</p>
         </article>
       </div>
     </section>
@@ -357,7 +358,7 @@
 <script src="js/luan-tai.js"></script>
 <script src="js/luan-phu.js"></script>
 <script src="js/luan-cung.js"></script>
-<script src="js/luan-hoa.js"></script>
+<script src="js/luan-hoa.js?v=1"></script>
 <script src="js/luan-tonghop.js"></script>
 <script src="js/luan-van.js?v=2"></script>
 <script src="js/khung.js?v=5"></script>
@@ -376,15 +377,17 @@
 <script src="battu/js/laso.js?v=46"></script>
 <script src="js/hop-ban/bat-tu.js?v=4"></script>
 <script src="js/hop-ban/ve.js?v=10"></script>
-<script src="js/cach-dac-biet.js?v=2"></script>
+<script src="js/cach-dac-biet.js?v=3"></script>
 <script src="js/cachCuc.js?v=3"></script>
 <script src="js/careers.js?v=2"></script>
 <script src="js/nghe-cach.js?v=6"></script>
 <script src="js/hoi-nhanh.js?v=1"></script>
-<script src="js/chu-de.js?v=9"></script>
+<script src="js/chu-de.js?v=11"></script>
 <script src="js/luan-cung-sau.js?v=7"></script>
-<script src="js/nam-w-hai-h.js?v=7"></script>
-<script src="js/giaodien.js?v=18"></script>
-<script src="js/giaodien-moi.js?v=32"></script>
+<script src="js/tong-luan.js?v=2"></script>
+<script src="js/nam-w-hai-h.js?v=8"></script>
+<script src="js/giaodien.js?v=19"></script>
+<script src="js/giaodien-moi.js?v=33"></script>
+<p style="text-align:center;font-size:.85rem;margin:1rem 0"><a href="la-mau.html">Xem một lá số mẫu dạng chữ</a></p>
 </body>
 </html>

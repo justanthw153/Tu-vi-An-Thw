@@ -239,11 +239,19 @@ window.TV = window.TV || {};
     if (!ds || !ds.length) return "";
     return '<details class="cd-lk"><summary>Các cung và sao liên kết với nhau</summary>' + ds.map(function (g) { return "<h6>" + esc(g.nhan) + "</h6>" + y(g.y); }).join("") + "</details>";
   }
+  // Ngoại hình theo từng nét. Cơ bản giấu mã nguồn trong ngoặc; Nâng cao giữ.
+  function bangNH(la, nangCao) {
+    if (!TV.ngoaiHinh) return "";
+    return '<dl class="nh-bang">' + TV.ngoaiHinh(la).map(function (m) {
+      var y = m.y.map(function (s) { return nangCao ? s : s.replace(/\s*\([^()]*\b[A-Z0-9]{1,4}-[^()]*\)/g, ""); });
+      return "<dt>" + m.ten + "</dt><dd>" + (y.length ? y.map(esc).join("<br>") : "Bài giảng chưa tả nét này cho các sao của bạn.") + "</dd>";
+    }).join("") + '</dl><p class="ghi-nho">Là xu hướng theo lá số để đối chiếu; vóc dáng, làn da còn phụ thuộc di truyền, nếp sống và sức khỏe. Chỗ hai sao tả khác nhau thì xem nét nào đúng với bạn hơn.</p>';
+  }
   function htmlChuDe(la, van, nangCao, moSan) {
     return chuDe(la, van, nangCao).map(function (t, k) {
       var nhan = t.id === "tong-ket" ? ["Việc làm trước", "3 việc nên phát huy", "3 việc nên tiết chế"] : t.id === "dung-nguoi" ? ["Môi trường và vai trò hợp", "Cách giao việc, phản hồi", "Dấu hiệu quá tải"] : ["Đặc điểm chính", "Cơ hội / Điểm mạnh", "Lưu ý thực tế"];
       return '<details class="cd-the" data-cd="' + t.id + '"' + (moSan && moSan.indexOf(t.id) >= 0 ? " open" : "") + "><summary><span>" + (k + 1) + "</span>" + esc(t.ten) + "</summary>" +
-        '<div class="cd-noi"><h5>' + nhan[0] + "</h5>" + y(t.dacDiem) + "<h5>" + nhan[1] + "</h5>" + y(t.coHoi) + "<h5>" + nhan[2] + "</h5>" + y(t.luuY) + lienKet(t.lienKet, nangCao) +
+        '<div class="cd-noi">' + (t.id === "ngoai-hinh" ? bangNH(la, nangCao) : "") + "<h5>" + nhan[0] + "</h5>" + y(t.dacDiem) + "<h5>" + nhan[1] + "</h5>" + y(t.coHoi) + "<h5>" + nhan[2] + "</h5>" + y(t.luuY) + lienKet(t.lienKet, nangCao) +
         '<p class="cd-ph" data-ph="' + t.id + '"><span>Đoạn này có đúng với bạn không?</span><button type="button" data-v="dung">Đúng</button><button type="button" data-v="sai">Chưa đúng</button></p>' +
         '<details class="cd-cc"' + (nangCao ? " open" : "") + "><summary>Xem căn cứ sao</summary>" + t.canCu.map(function (s) { return '<span class="cd-nhan">' + esc(s) + "</span>"; }).join("") + "</details></div></details>";
     }).join("");
@@ -254,7 +262,9 @@ window.TV = window.TV || {};
     var ds = TV.cachDacBiet(la), dung = nangCao ? ds : ds.filter(function (x) { return x.muc <= 3; }).slice(0, 3);
     if (!dung.length) return '<div class="ho-so-cach"><h5>Cách đặc biệt</h5><p>Chưa thấy cách nào có tên nổi bật trên lá số này; điều đó không có nghĩa là kém, chỉ là lá số đi theo cách thường.</p></div>';
     return '<div class="ho-so-cach"><h5>Cách đặc biệt' + (nangCao || ds.length <= dung.length ? "" : " (nổi bật, còn " + (ds.length - dung.length) + " cách ở Nâng cao)") + "</h5><ul>" + dung.map(function (x) {
-      return "<li><b>" + esc(x.ten) + "</b>: " + esc(x.y.join(" ")) + (nangCao ? ' <span class="cd-nhan">' + esc(x.nguon) + (x.canCu ? "; " + esc(x.canCu) : "") + "</span>" : "") + "</li>";
+      var muc = function (nhan, v) { return v ? '<p class="cach-muc"><em>' + nhan + ":</em> " + esc(v) + "</p>" : ""; };
+      return "<li><b>" + esc(x.ten) + "</b>: " + esc(x.y.join(" ")) + muc("Tốt cho việc gì", x.tot) +
+        muc("Giảm lực ra sao trên lá số này", x.giam && x.giam.length ? x.giam.join(" ") : "Không thấy yếu tố làm giảm rõ ở các cung liên quan.") + muc("Lưu ý", x.luu) + (nangCao ? ' <span class="cd-nhan">' + esc(x.nguon) + (x.canCu ? "; " + esc(x.canCu) : "") + "</span>" : "") + "</li>";
     }).join("") + "</ul></div>";
   }
   function htmlHoSo(la, nangCao) {
