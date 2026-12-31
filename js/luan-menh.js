@@ -627,7 +627,7 @@
     viSao: ["Sợ lỡ cơ hội khiến bạn dễ vội và đẻ thêm dự án. Dự án thêm thì phải đổ thêm tiền, dễ thành vòng xoáy mất cân đối tài chính.", "VK-22"],
     nenLam: [
       ["Trước khi mở thêm việc mới, hãy tính xem việc cũ có đang thực sự có lãi không.", "VK-19, VK-22"],
-      ["Kiếm giỏi chưa phải là giàu. Hãy học thêm cách giữ tiền và để tiền sinh tiền.", "VK-22"]
+      ["Kiếm giỏi chưa chắc đã giữ được. Hãy học thêm cách giữ tiền và để tiền sinh tiền.", "VK-22"]
     ],
     nangCao: [["Người xưa quan niệm cặp này trước 30 tuổi bôn ba thì sau 30 tuổi ổn định. Có thể hiểu là chật vật sớm đã dạy bạn bớt hấp tấp.", "VK-22"]]
   });

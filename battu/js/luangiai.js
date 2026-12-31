@@ -199,14 +199,14 @@
   }
 
   // ===== 4. Vượng suy & dụng thần =====
-  // Giải thích từng bước vì sao chọn dụng thần – theo 3 điều kiện vượng suy của buổi 24
+  // Giải thích từng bước vì sao chọn dụng thần – theo 3 điều kiện vượng suy
   var MUA = ['xuân (Mộc)', 'hạ (Hỏa)', 'thu (Kim)', 'đông (Thủy)'];
   var VAI_NHOM = [
     'Tỷ Kiếp – “anh em, bạn bè cùng gánh”',
     'Thực Thương – “mình bỏ sức ra để tạo tác, thể hiện” (làm hao sức mình)',
     'Tài – “việc, tiền mình phải nắm giữ, quản lý” (tốn sức mình)',
     'Quan Sát – “áp lực, trách nhiệm, người quản mình” (khắc mình)',
-    'Ấn – “người thầy, cha mẹ, sự học, chỗ che chở” (sinh ra mình)'];
+    'Ấn – “người hướng dẫn, cha mẹ, sự học, chỗ che chở” (sinh ra mình)'];
   function giaiThichDungThan(ls) {
     var vs = ls.vuongSuy, dt = ls.dungThan, d = ls.nhatChu, dh = cs.CAN_HANH[d], nhom = ls.nhom;
     var H = function (n) { return cs.hanhCuaNhom(dh, n); };
@@ -248,7 +248,7 @@
       var tm = dt.thuaMua, pT = ls.nguHanh.pct;
       b4 = 'Xét theo sức (bước 3) thì Nhật chủ ' + (vs.score < 46 ? 'hơi yếu' : 'không yếu') + ', nhưng nhìn bảng ngũ hành thì ' + tagHanh(tm.T) + ' lại là hành <b>thừa nhất</b> (' + pT[tm.T].toFixed(0) + '%), còn ' + tagHanh(tm.W) + ' yếu nhất (' + pT[tm.W].toFixed(0) + '%). Nếu chỉ theo phép phù ức (yếu thì bồi, mạnh thì tiết – chế) sẽ chọn ' + cs.HANH[tm.phuUcDung] + '/' + cs.HANH[tm.phuUcHy] +
         ([tm.phuUcDung, tm.phuUcHy].some(function (x) { return x === tm.T || x === mod(tm.T - 1, 5); }) ? ' – tức là đổ thêm vào chính hành đang thừa.' : ' – chưa phải lựa chọn tối ưu theo tiêu chuẩn thừa – thiếu của bài giảng (xem bước 5).');
-      b5 = 'Bài giảng (buổi 16, 19): <b>hành thừa mứa thì thành kỵ thần</b>, và hỷ thần là hành <b>vừa làm hao hành thừa vừa bù hành thiếu</b>. Ví dụ “Superman” trong bài giảng: Quý Thủy sinh tháng Thổ nên Nhật chủ nhược, nhưng Thủy quá nhiều → bài giảng chọn <b>Mộc</b> làm dụng thần, Tỷ Kiếp (Thủy) là kỵ. Áp vào lá số này: ' +
+      b5 = 'Bài giảng (buổi 16, 19): <b>hành thừa mứa thì thành kỵ thần</b>, và hỷ thần là hành <b>vừa làm hao hành thừa vừa bù hành thiếu</b>. Ví dụ: Quý Thủy sinh tháng Thổ nên Nhật chủ nhược, nhưng Thủy quá nhiều → bài giảng chọn <b>Mộc</b> làm dụng thần, Tỷ Kiếp (Thủy) là kỵ. Áp vào lá số này: ' +
         tagHanh(tm.tiet) + ' hao bớt ' + cs.HANH[tm.T] + ' (' + cs.HANH[tm.T] + ' sinh ' + cs.HANH[tm.tiet] + '), ' + tagHanh(tm.che) + ' chế ngự ' + cs.HANH[tm.T] + (mod(tm.che + 1, 5) === tm.W ? ' và còn sinh cho ' + cs.HANH[tm.W] + ' đang thiếu' : '') + '.' + (function () {
           var sT = mod(tm.T - 1, 5), lyDoBo = [];
           [tm.tiet, tm.che].forEach(function (x) {
@@ -268,7 +268,7 @@
     } else if (vs.score < 46) {
       var hai = [1, 2, 3].sort(function (a, b) { return nhom[b] - nhom[a]; })[0];
       b4 = 'Lực lớn nhất đang làm Nhật chủ yếu là <b>' + VAI_NHOM[hai] + '</b>, hành ' + tagHanh(H(hai)) + ' (≈ ' + nhom[hai].toFixed(0) + '%).';
-      if (hai === 3) b5 = tagHanh(H(3)) + ' đang khắc thẳng ' + tagHanh(dh) + '. Nếu chỉ thêm ' + cs.HANH[dh] + ' (Tỷ Kiếp) thì như thêm người cùng chịu trận, vẫn bị khắc trực tiếp. Cách hay hơn là thêm <b>' + cs.HANH[H(4)] + ' (Ấn)</b> đứng giữa: ' + cs.HANH[H(3)] + ' sinh ' + cs.HANH[H(4)] + ', ' + cs.HANH[H(4)] + ' sinh ' + cs.HANH[dh] + ' → áp lực không đánh thẳng vào mình mà đi vòng qua Ấn để <b>nuôi</b> mình. Bài giảng (buổi 21): khi Quan Sát áp đảo thì cần Ấn, Chính Ấn tốt hơn Thiên Ấn. Đời thực: người áp lực nhiều cần người thầy, sự học, chỗ dựa – áp lực khi đó biến thành uy tín.';
+      if (hai === 3) b5 = tagHanh(H(3)) + ' đang khắc thẳng ' + tagHanh(dh) + '. Nếu chỉ thêm ' + cs.HANH[dh] + ' (Tỷ Kiếp) thì như thêm người cùng chịu trận, vẫn bị khắc trực tiếp. Cách hay hơn là thêm <b>' + cs.HANH[H(4)] + ' (Ấn)</b> đứng giữa: ' + cs.HANH[H(3)] + ' sinh ' + cs.HANH[H(4)] + ', ' + cs.HANH[H(4)] + ' sinh ' + cs.HANH[dh] + ' → áp lực không đánh thẳng vào mình mà đi vòng qua Ấn để <b>nuôi</b> mình. Bài giảng (buổi 21): khi Quan Sát áp đảo thì cần Ấn, Chính Ấn tốt hơn Thiên Ấn. Đời thực: người áp lực nhiều cần người hướng dẫn, sự học, chỗ dựa – áp lực khi đó biến thành uy tín.';
       else if (hai === 2) b5 = 'Việc/tiền (' + cs.HANH[H(2)] + ') nhiều hơn sức mình gánh nổi – “tài đa thân nhược”. Cần <b>' + cs.HANH[H(0)] + ' (Tỷ Kiếp)</b>: thêm người cùng gánh, chia việc; Ấn (' + cs.HANH[H(4)] + ') làm hỷ vì nuôi sức cho mình. Không dùng Ấn làm chính vì Tài khắc Ấn – Ấn đặt vào sẽ bị Tài đánh.';
       else b5 = 'Mình đang bỏ sức ra quá nhiều cho việc tạo tác, thể hiện (' + cs.HANH[H(1)] + '). Cần <b>' + cs.HANH[H(4)] + ' (Ấn)</b>: Ấn vừa sinh lại sức cho mình vừa khắc bớt Thực Thương – như nạp lại năng lượng bằng học hỏi, nghỉ ngơi.';
       b6 = 'Kỵ thần là ' + dt.ky.map(function (x) { return tagHanh(x); }).join(', ') + ' – chính là những lực đang làm mình yếu thêm (hoặc nuôi lực đó).';
@@ -313,7 +313,7 @@
     var a = cs.HANH[c.tu], b = cs.HANH[c.den], x = cs.HANH[c.hanh];
     var vai = function (h) { return h === dt.dung ? 'dụng thần' : 'hỷ thần'; };
     if (c.laKy) return '<b>Lưu ý về cầu nối:</b> ' + a + ' (' + vai(c.tu) + ') khắc ' + b + ' (' + vai(c.den) + '); hành nối hai bên là ' + tagHanh(c.hanh) + ' (' + a + ' sinh ' + x + ', ' + x + ' sinh ' + b + ') nhưng ' + x + ' đang là kỵ thần của lá số – nên chỉ dùng ' + x + ' ở mức vừa phải, đủ để ' + a + ' và ' + b + ' không triệt tiêu nhau.';
-    return '<b>Hành cầu nối: ' + tagHanh(c.hanh) + '.</b> ' + a + ' (' + vai(c.tu) + ') vốn khắc ' + b + ' (' + vai(c.den) + ') – nếu chỉ có hai hành này thì chúng dễ triệt tiêu nhau. ' + x + ' đứng giữa vòng tương sinh: <b>' + a + ' sinh ' + x + ', ' + x + ' sinh ' + b + '</b>, nên sức của ' + a + ' không đánh vào ' + b + ' mà chảy qua ' + x + ' để nuôi ' + b + '. Bài giảng gọi đây là ngũ hành trung gian (thông quan) – ví dụ buổi 5: lá số nhiều Thổ và Mộc thì Hỏa là trung gian giải mâu thuẫn; buổi 19: “muốn xử lý Thủy với Thổ thì phải có trung gian là Hỏa”. Vì vậy ' + x + ' cũng là hành có ích.';
+    return '<b>Hành cầu nối: ' + tagHanh(c.hanh) + '.</b> ' + a + ' (' + vai(c.tu) + ') vốn khắc ' + b + ' (' + vai(c.den) + ') – nếu chỉ có hai hành này thì chúng dễ triệt tiêu nhau. ' + x + ' đứng giữa vòng tương sinh: <b>' + a + ' sinh ' + x + ', ' + x + ' sinh ' + b + '</b>, nên sức của ' + a + ' không đánh vào ' + b + ' mà chảy qua ' + x + ' để nuôi ' + b + '. Bài giảng gọi đây là ngũ hành trung gian (thông quan) – ví dụ: lá số nhiều Thổ và Mộc thì Hỏa là trung gian giải mâu thuẫn; hoặc: “muốn xử lý Thủy với Thổ thì phải có trung gian là Hỏa”. Vì vậy ' + x + ' cũng là hành có ích.';
   }
   // ===== Video bổ sung: Cung mệnh (001b), Thai nguyên (001c), Tiểu vận (001f) =====
   function cungMenh(ls) {
@@ -462,7 +462,7 @@
       });
     });
     out += '<h4>Gốc của Nhật chủ (video bổ sung 003, 005)</h4>' + (goc.length ? li(goc) : p('Nhật chủ không có gốc ở địa chi nào (vô căn).')) + p('<i>Video 005 nêu hai cách hiểu “đắc địa”: theo vòng trường sinh, hoặc theo việc có gốc hay không (người giảng chọn cách sau). Phần này chỉ để tham khảo, không đổi cách tính vượng suy, dụng thần ở trên.</i>');
-    return sec('dung-than', 'Vượng suy & Dụng thần', out, 'Giải thích từng bước theo 4 điều kiện xét vượng suy của buổi 24: lệnh tháng, Ấn/Tỷ Kiếp sinh trợ, thấu căn (chi ngày), hợp hóa/tam hợp sinh trợ.');
+    return sec('dung-than', 'Vượng suy & Dụng thần', out, 'Giải thích từng bước theo 4 điều kiện xét vượng suy: lệnh tháng, Ấn/Tỷ Kiếp sinh trợ, thấu căn (chi ngày), hợp hóa/tam hợp sinh trợ.');
   }
 
   // ===== 5. Thập thần =====
@@ -689,7 +689,7 @@
       if (diem < 0) ds.push(ttName(t.thapThanCan) + ' ở trụ này thuộc hành kỵ, gặp Không vong lại tốt vì bớt gây rắc rối.');
       else if (diem > 0) ds.push(T.kvHy[nhom]);
       if (t.thapThanCan === 8) ds.push('Thiên Ấn đi với Không vong: nên cẩn thận khi học huyền học, tâm linh vì trực giác dễ sai lệch.');
-      if (t.can === 2 || t.can === 3) ds.push('Can Bính/Đinh gặp Không vong: có thể giàu lên đột ngột, giữ được hay không tùy cách sống.');
+      if (t.can === 2 || t.can === 3) ds.push('Can Bính/Đinh gặp Không vong: tiền của có thể đến đột ngột, giữ được hay không tùy cách sống.');
       if (t.can === 6 || t.can === 7) ds.push('Can Canh/Tân gặp Không vong: có thể nổi danh hoặc mang tiếng đột ngột.');
       if (['Kiếp Sát', 'Kình Dương', 'Tai Sát'].some(function (z) { return coSao(t, z); })) ds.push('Sát tinh ở trụ này được Không vong làm giảm tai họa.');
       if (coDuc.some(function (z) { return coSao(t, z); })) ds.push('Sao quý nhân ở trụ này bị mất bớt tác dụng.');
@@ -967,7 +967,7 @@
         if (BT.ls.diemHanh(ls, hDi) > 0) hop.push('chữ ' + cs.CHI[ls.tru[x.b].chi] + ' (hành có lợi) bị trói, sức hữu ích giảm – “hợp đi”');
         if (BT.ls.diemHanh(ls, hDi) < 0) hop.push('chữ ' + cs.CHI[ls.tru[x.b].chi] + ' (hành bất lợi) bị trói, bớt gây hại – “hợp đi”');
         hop = hop.filter(Boolean);
-        if (hop.length) out.push('Xét thêm theo video bổ sung 006.3c: ' + hop.join('; ') + '. Lục hợp là lực yếu nhất, sau tam hội, tam hợp, bán tam hợp.');
+        if (hop.length) out.push('Xét thêm: ' + hop.join('; ') + '. Lục hợp là lực yếu nhất, sau tam hội, tam hợp, bán tam hợp.');
         if (loai === 'Lưu niên' && x.b === 2 && dg.qh.some(function (z) { return z.tang === 'can' && z.b === 2 && z.q.loai === 'hop'; })) out.push('<b>Thiên địa cùng hợp trụ ngày</b> (video bổ sung 006.3c1): cả can lẫn chi đều hợp – dấu hiệu thời điểm hôn nhân rõ hơn.');
         out.push('<b>Lục hợp trụ ' + vt + '</b>: thuận hòa, gắn kết trong ' + LV_TRU[x.b] + '. ' + moTaQuanHe(x));
       } else if (x.tang === 'chi' && q.loai === 'banhop' && q.conTrungTam) {

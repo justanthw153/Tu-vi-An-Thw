@@ -35,7 +35,7 @@
     { kq: 'hợp học kỹ năng, làm sản phẩm và thể hiện tài năng.', lam: 'Bắt tay làm một sản phẩm cụ thể; nếu thi cử thì nên chuẩn bị kỹ hơn.' },
     { kq: 'có nhiều cơ hội về việc làm và tiền bạc.', lam: 'Chuẩn bị sẵn hồ sơ, sản phẩm để đón cơ hội; cân nhắc kỹ trước khi xuống tiền.' },
     { kq: 'nhiều trách nhiệm, áp lực, đồng thời có cơ hội thăng tiến.', lam: 'Giữ sức khỏe, nắm rõ quy định và giấy tờ; đừng ôm quá sức.' },
-    { kq: 'hợp học tập, tìm người thầy và nhìn lại bản thân.', lam: 'Đăng ký một khóa học hoặc tìm người cố vấn.' }
+    { kq: 'hợp học tập, tìm người hướng dẫn và nhìn lại bản thân.', lam: 'Đăng ký một khóa học hoặc tìm người cố vấn.' }
   ];
 
   function tag(h) { return '<span class="hanh h-' + ['moc', 'hoa', 'tho', 'kim', 'thuy'][h] + '">' + cs.HANH[h] + '</span>'; }
@@ -44,7 +44,7 @@
   var BAN_CHAT = ['lập trường rõ ràng, thích khởi xướng', 'ý chí, mục tiêu, khả năng biến ý tưởng thành việc cụ thể', 'kiên định, trách nhiệm, thích an toàn', 'nguyên tắc, dứt khoát, thích đưa việc đến kết quả', 'linh hoạt, thấu hiểu, trực giác'];
   var THIEU = ['ít thể hiện lập trường riêng, dễ dao động theo hoàn cảnh', 'cần nhiều thời gian hơn để biến ý tưởng thành việc cụ thể', 'hay vội, thiếu từ tốn, đổi lại khá linh hoạt', 'khó dứt khoát, chưa có nguyên tắc rõ ràng', 'ít linh hoạt, khó thấu hiểu góc nhìn khác'];
   var NHOM_NGAN = ['bản thân, bạn bè', 'sáng tạo, biểu đạt', 'tiền bạc, cơ hội', 'kỷ luật, trách nhiệm', 'học hỏi, che chở'];
-  var THIEU_NHOM = ['khó nhận ra hình ảnh của mình trong mắt người khác, khó gắn kết sâu với bạn bè', 'khó diễn đạt suy nghĩ, ít nuôi dưỡng tài năng', 'ít để ý quản lý tiền, khó định giá việc mình làm', 'khó kiềm chế bản thân để theo kỷ luật', 'ít hứng thú học lý thuyết, khó tìm người thầy phù hợp'];
+  var THIEU_NHOM = ['khó nhận ra hình ảnh của mình trong mắt người khác, khó gắn kết sâu với bạn bè', 'khó diễn đạt suy nghĩ, ít nuôi dưỡng tài năng', 'ít để ý quản lý tiền, khó định giá việc mình làm', 'khó kiềm chế bản thân để theo kỷ luật', 'ít hứng thú học lý thuyết, khó tìm người hướng dẫn phù hợp'];
   var BU_NHOM = ['tìm cộng đồng hợp với mình', 'tập trình bày, nuôi một sở thích sáng tạo', 'học cách quản lý tiền và định giá', 'đặt nguyên tắc sống và giữ cam kết', 'học qua thực hành và dự án nhỏ'];
   var SAO_TOT = [
     ['Thiên Ất Quý Nhân', 'lúc khó khăn hay có người giúp; sao hóa giải mạnh nhất.'], ['Thiên Đức Quý Nhân', 'tính hiền đi, dễ được giúp đỡ, giảm nhẹ tai họa.'], ['Nguyệt Đức Quý Nhân', 'có phúc khí, sự cố thường giảm nhẹ.'], ['Tam Kỳ Quý Nhân', 'năng lực nổi bật, có tầm ảnh hưởng.'], ['Tam Đài Quý Nhân', 'thành tích cao, may mắn trong thi cử.'],
@@ -194,7 +194,7 @@
   function viecTheoSuc(muc) {
     if (muc === 'Cực vượng') return 'Năng lượng của bạn dư nhiều: hãy nhận việc đủ lớn và thử thách đủ khó, vì nhàn quá dễ thành cố chấp, trì trệ.';
     if (muc === 'Thân vượng') return 'Bạn gánh được nhiều: hãy nhận thử thách và trách nhiệm để dùng hết sức.';
-    if (muc.indexOf('nhược') >= 0) return 'Khi có thêm tiền bạc hay trách nhiệm lớn, nên có người đồng hành và chia bớt việc, tránh ôm đồm. Việc học và người thầy giúp bạn vững dần.';
+    if (muc.indexOf('nhược') >= 0) return 'Khi có thêm tiền bạc hay trách nhiệm lớn, nên có người đồng hành và chia bớt việc, tránh ôm đồm. Việc học và người hướng dẫn giúp bạn vững dần.';
     return 'Giai đoạn nhiều việc, nhiều áp lực thì giảm bớt; giai đoạn nhẹ hơn thì nhận thêm thử thách.';
   }
   function dungThan(ls) {

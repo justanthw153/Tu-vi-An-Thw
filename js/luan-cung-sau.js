@@ -93,7 +93,7 @@ window.TV = window.TV || {};
     },
     "Nô Bộc": {
       "Tử Vi": [["ban", "Nội tâm hơi tự ti, thấy bạn bè, đồng nghiệp quan trọng và có quyền hơn mình; người ngoài lại thấy bạn có bản sắc riêng, khéo đối nhân xử thế, ít kẻ thù."]],
-      "Thiên Phủ": [["ban", "Quan hệ bạn bè có nhiều yếu tố vật chất: bạn nhận giúp đỡ và giúp bạn về vật chất. Có Lộc Tồn hoặc Hóa Lộc thì dễ quen bạn sang, giàu. Dễ chịu hay khó chịu tùy phụ tinh."]],
+      "Thiên Phủ": [["ban", "Quan hệ bạn bè có nhiều yếu tố vật chất: bạn nhận giúp đỡ và giúp bạn về vật chất. Có Lộc Tồn hoặc Hóa Lộc thì dễ quen bạn có điều kiện. Dễ chịu hay khó chịu tùy phụ tinh."]],
       "Vũ Khúc": [["ban", "Đồng nghiệp, bạn bè vô tình gây chuyện và bạn bị cuốn vào."]],
       "Phá Quân": [["ban", "Bạn cả nể với bạn bè, khách hàng; sợ không được công nhận, sợ bị bạn bỏ. Khi xung đột cùng cực thì bạn đổi nhu cầu được công nhận, không chỉ đổi bạn."]],
       "Thiên Lương": [["ban", "Bạn hay đi \"hốt hậu quả\" cho bạn bè, và cũng mang thay đổi, khai sáng cho bạn. Cách đối nhân xử thế của bạn phát triển dần theo thời gian. Bạn bè thương bạn theo kiểu hay nói \"sao không sửa tính này đi\", và bạn cũng nói họ như vậy."]],
@@ -223,7 +223,7 @@ window.TV = window.TV || {};
         var ok = cur === null || (cur === "S" && "MVĐ".indexOf(dk) >= 0 && dk) || (cur === "H" && dk === "H");
         if (ok) giu.push(v);
       });
-      if (giu.length) { var s = giu.join("; "); ra.push(/[.!?]$/.test(s) ? s : s + "."); }
+      if (giu.length) { var s = giu.join("; "); s = s.charAt(0).toUpperCase() + s.slice(1); ra.push(/[.!?]$/.test(s) ? s : s + "."); }
     });
     return ra.join(" ");
   }

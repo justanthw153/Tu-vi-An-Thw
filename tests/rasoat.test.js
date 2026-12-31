@@ -44,5 +44,35 @@ for (const gioi of ["nam", "nu"]) for (let y = 1950; y <= 2005; y += 5) for (con
   } catch (e) { loi += " lỗi " + e.message; }
   kiem(`lá số ${gioi} ${y}-${m}-${inp.d} ${h}h${loi}`, !loi);
 }
+// C. các lỗi đã gặp khi quét giao diện, giữ để không quay lại
+const PHAN = /(?<![\p{L}])(giàu(?! tình| đời sống| trực giác| cảm xúc| kinh nghiệm)|nghèo)(?![\p{L}])/iu;
+const NGUOI_THAT = /(?<![\p{L}])(Jung|Freud|Bill Gates|Superman)(?![\p{L}])/u;
+const NGUON = /[Bb]uổi \d|video bổ sung|kênh Minh Đức/;
+for (const d of ["battu/js", "js"]) {
+  for await (const f of Deno.readDir(new URL(d + "/", goc_))) {
+    if (!f.name.endsWith(".js")) continue;
+    const s = (await Deno.readTextFile(new URL(d + "/" + f.name, goc_))).replace(/\/\*[\s\S]*?\*\//g, "").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+    const x = s.match(PHAN) || s.match(NGUOI_THAT);
+    kiem("phán giàu nghèo hoặc nêu người thật trong " + d + "/" + f.name + (x ? ": " + s.slice(Math.max(0, x.index - 60), x.index + 30) : ""), !x);
+  }
+}
+for (const f of ["khung", "ghi-chu", "lien-ket", "bo-sung", "cach-dac-biet", "cachCuc", "luan-cung-sau", "tong-luan", "nam-w-hai-h"]) await nap("js/" + f + ".js");
+const CUNG = ["Mệnh", "Phụ Mẫu", "Phúc Đức", "Điền Trạch", "Quan Lộc", "Nô Bộc", "Thiên Di", "Tật Ách", "Tài Bạch", "Tử Tức", "Phu Thê", "Huynh Đệ"];
+for (let k = 0; k < 120; k++) {
+  const inp = { ten: "", y: 1940 + (k * 7) % 80, m: 1 + k % 12, d: 1 + (k * 11) % 28, h: (k * 5) % 24, mi: 0, gioi: k % 2 ? "nam" : "nu", kinhDo: 105.8, khongGio: false };
+  const bt = BT.cs.sach(BT.lg.tatCa(BT.ls.lapLaSo(inp))).replace(/<[^>]+>/g, " ");
+  const x = bt.match(NGUON);
+  kiem("chú thích nguồn lọt ra Bát Tự: " + (x ? bt.slice(x.index - 60, x.index + 30) : ""), !x);
+  const la = TV.anLaSo({ duong: { y: inp.y, m: inp.m, d: inp.d, h: inp.h }, gioiTinh: inp.gioi });
+  let loi = "";
+  la.cung.forEach((c, i) => {
+    const y = TV.nam2h(la, i, k % 2 === 1, 30).flatMap((h) => h.y);
+    if (new Set(y).size !== y.length) loi += " lặp câu ở " + c.ten;
+    const t = y.join(" | ");
+    const xau = t.match(/Cùng mượn Với|[.!?] sao hãm|Tuế Tuế/);
+    if (xau) loi += " " + xau[0] + " ở " + c.ten;
+  });
+  kiem(`ngăn kéo cung, lá ${inp.d}/${inp.m}/${inp.y}${loi}`, !loi);
+}
 console.log(`Đạt ${dat}, hỏng ${hong} (${n} lá số)`);
 Deno.exit(hong ? 1 : 0);

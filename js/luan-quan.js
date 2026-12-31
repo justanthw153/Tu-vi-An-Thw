@@ -12,7 +12,7 @@
     capThieu: ["Phần riêng cho cặp {cap} ở cung Quan Lộc chưa có trong bài giảng, nên ở đây đọc theo từng sao.", "CT-02"],
     chuaCo: "Phần về {ds} ở cung Quan Lộc chưa có trong bài giảng.",
     thanCu: ["Cung Thân cũng ở đây: bạn dốc hết tâm sức cho công việc, và đổi nghề, đổi chuyên môn là đổi cả tính.", "THANCU-03, THANCU-04"],
-    khoHan: ["Thái Dương ở cung Quan khiến bạn khó ngồi yên: trả lương để ngồi không bạn cũng không chịu. Không nhàn không có nghĩa là khổ hay nghèo.", "TDG-19, TẮC-01"]
+    khoHan: ["Thái Dương ở cung Quan khiến bạn khó ngồi yên: trả lương để ngồi không bạn cũng không chịu. Không nhàn không có nghĩa là khổ.", "TDG-19, TẮC-01"]
   };
 
   var SAO = {

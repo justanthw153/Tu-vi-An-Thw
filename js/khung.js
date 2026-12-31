@@ -51,7 +51,7 @@ window.TV = window.TV || {};
       var y = !d ? [k === "h" ? "sao hãm ở đây được đỡ xấu." : k === "m" ? "sao sáng bị giảm phần tốt, dễ bất ổn chứ không mất sao." : "lực của sao giảm, cả mặt tốt lẫn mặt xấu."]
         : [d.chung, k && d[k], k && c.tuan && d[k + "T"], k && c.triet && d[k + "R"]].filter(Boolean);
       if (!y.length) y = ["lực của sao giảm, cả mặt tốt lẫn mặt xấu."];
-      ra.push({ sao: x.ten, y: y.join(" ") });
+      ra.push({ sao: x.ten, y: y.join(" ").replace(/([.!?] )(\p{Ll})/gu, function (m, a, b) { return a + b.toUpperCase(); }) });
     });
     return ra;
   }

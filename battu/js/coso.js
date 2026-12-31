@@ -96,7 +96,18 @@
     return r;
   }
 
+  // Bỏ chú thích nguồn (buổi giảng, video) trước khi đưa lên màn hình; dữ liệu gốc vẫn giữ để truy nguồn.
+  var NGUON = /(?:,\s*)?(?:[Bb]uổi \d+(?:(?:, | ?[–-] ?)\d+)*|video bổ sung(?: \d+(?:\.\w+)*(?:[–-]\w+)?(?:, \d+(?:\.\w+)*)*)?(?:, kênh [^,()<]+)?)(?:\s*[,–]\s*(?=[^\s)]))?/g;
+  function sach(s) {
+    return String(s).replace(/ ?\(([^()<>]*)\)/g, function (ca, trong) {
+      NGUON.lastIndex = 0;
+      if (!NGUON.test(trong)) return ca;
+      var con = trong.replace(NGUON, '').replace(/^[\s,;–-]+|[\s,;–-]+$/g, '');
+      return con ? ' (' + con + ')' : '';
+    });
+  }
   BT.cs = {
+    sach: sach,
     CAN: CAN, CHI: CHI, CAN_HAN: CAN_HAN, CHI_HAN: CHI_HAN, CON_GIAP: CON_GIAP, HANH: HANH, HANH_KEY: HANH_KEY,
     CAN_HANH: CAN_HANH, CHI_HANH: CHI_HANH, TANG_CAN: TANG_CAN, TRUONG_SINH: TRUONG_SINH,
     THAP_THAN: THAP_THAN, THAP_THAN_TAT: THAP_THAN_TAT, NHOM: NHOM, TAM_HOP: TAM_HOP, TAM_HOI: TAM_HOI,

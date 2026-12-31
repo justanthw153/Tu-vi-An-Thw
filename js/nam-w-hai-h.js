@@ -127,7 +127,12 @@ window.TV = window.TV || {};
     if (!lam.length && R.nenLam) lam.push(R.nenLam);
     var luu = G.d.ghi.filter(function (s) { return LAM.test(s) && !/hãm|miếu|vượng|đắc|Tuần|Triệt/.test(s); }).slice(0, 2);
     them("Nên làm gì", "How", lam.concat(luu));
-    return hang;
+    // Cùng một câu đến từ hai nguồn thì chỉ giữ lần đầu.
+    var daCo = {};
+    hang.forEach(function (h) {
+      h.y = h.y.filter(function (s) { var k = s.replace(/^(Đỡ|Cần để ý|Sắc thái): /, ""); return daCo[k] ? false : (daCo[k] = true); });
+    });
+    return hang.filter(function (h) { return h.y.length; });
   }
   var RX_NGUOI = /dòng họ|họ hàng|ông bà|anh em|cha mẹ|bạn bè|đồng nghiệp|trưởng bối|cấp trên|người trong nhà|người đi trước|người ngoài|người kia|người đối diện|cấp dưới|trong nhà|người sống cạnh|người bên cạnh|người xung quanh|con hoặc/;
   var REL = {

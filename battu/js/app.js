@@ -151,7 +151,7 @@
     MLStore.datDang(MLStore.tuBatTu(ls.input));
     veCanhGio(ls.input);
     var inp = ls.input, info = thongTin(ls);
-    $('ket-qua').innerHTML = '<section class="card" id="la-so"><div class="ls-head"><h2>Lá số Bát Tự</h2><div class="acts"><button class="btn ghost" id="b-luu">Lưu lá số</button><button class="btn ghost" id="b-in">In / PDF</button><button class="btn ghost" id="b-ai">Sao chép cho AI</button></div></div>' + info + '<div class="scroll-x">' + veBangTuTru(ls) + '</div></section>' + lg.tatCa(ls);
+    $('ket-qua').innerHTML = '<section class="card" id="la-so"><div class="ls-head"><h2>Lá số Bát Tự</h2><div class="acts"><button class="btn ghost" id="b-luu">Lưu lá số</button><button class="btn ghost" id="b-in">In / PDF</button><button class="btn ghost" id="b-ai">Sao chép cho AI</button></div></div>' + info + '<div class="scroll-x">' + veBangTuTru(ls) + '</div></section>' + cs.sach(lg.tatCa(ls));
     $('toc').innerHTML = [['la-so', 'Lá số'], ['tong-quan', 'Tổng quan'], ['nhat-chu', 'Nhật chủ'], ['ngu-hanh', 'Ngũ hành'], ['dung-than', 'Dụng thần'], ['thap-than', 'Thập thần'], ['cach-cuc', 'Cấu trúc'], ['tu-tru', 'Tương tác'], ['than-sat', 'Thần sát'], ['hon-nhan', 'Hôn nhân'], ['su-nghiep', 'Sự nghiệp'], ['dung-nguoi', 'Hiểu và dùng người'], ['suc-khoe', 'Sức khỏe'], ['dai-van', 'Đại vận'], ['luu-nien', 'Lưu niên'], ['nhat-ky', 'Nhật ký kiểm chứng']]
       .map(function (x) { return '<a href="#' + x[0] + '">' + x[1] + '</a>'; }).join('');
     $('toc').hidden = false;
@@ -171,7 +171,7 @@
     document.querySelectorAll('.dv-cell').forEach(function (b) { b.onclick = function () { chonDaiVan(+b.dataset.dv); }; });
     $('ln-xem').onclick = function () { xemNam(+$('ln-nam').value); };
     ganBangLN();
-    $('cb-view').innerHTML = BT.cb.html(ls);
+    $('cb-view').innerHTML = cs.sach(BT.cb.html(ls));
     BT.kc.veNhatKy(ls, $('nhat-ky'));
     $('cb-bar').hidden = false;
     var co = laCoBan();
@@ -180,13 +180,13 @@
   }
   function chonDaiVan(i) {
     document.querySelectorAll('.dv-cell').forEach(function (b) { b.classList.toggle('sel', +b.dataset.dv === i); });
-    $('dv-chitiet').innerHTML = lg.chiTietDaiVan(hienTai, i);
+    $('dv-chitiet').innerHTML = cs.sach(lg.chiTietDaiVan(hienTai, i));
   }
   function xemNam(y) {
     if (!y) return;
     $('ln-nam').value = y;
-    $('ln-chitiet').innerHTML = lg.luuNien(hienTai, y);
-    $('ln-bang').innerHTML = lg.bangLuuNien(hienTai, y - 1);
+    $('ln-chitiet').innerHTML = cs.sach(lg.luuNien(hienTai, y));
+    $('ln-bang').innerHTML = cs.sach(lg.bangLuuNien(hienTai, y - 1));
     ganBangLN();
   }
   function ganBangLN() {
@@ -242,7 +242,7 @@
     try {
       var B = BT.ls.lapLaSo(inp), old = $('hop-khac');
       if (old) old.remove();
-      $('la-so').insertAdjacentHTML('afterend', BT.hh.html(hienTai, B, $('h-loai').value));
+      $('la-so').insertAdjacentHTML('afterend', cs.sach(BT.hh.html(hienTai, B, $('h-loai').value)));
       datCheDo(!$('cb-view').hidden);
       var tenB = esc(B.ten || 'Người thứ hai');
       $('hop-khac').querySelector('.hk-toc').insertAdjacentHTML('afterend',
@@ -253,7 +253,7 @@
       var loaiHK = $('h-loai').value, A = hienTai;
       var ganNav = function () {
         var box = $('hk-ln-bang');
-        var di = function (buoc) { var tu = +box.dataset.tu + buoc; box.dataset.tu = tu; box.innerHTML = BT.hh.bangNam(A, B, loaiHK, tu); ganNav(); };
+        var di = function (buoc) { var tu = +box.dataset.tu + buoc; box.dataset.tu = tu; box.innerHTML = cs.sach(BT.hh.bangNam(A, B, loaiHK, tu)); ganNav(); };
         $('hk-truoc').onclick = function () { di(-12); };
         $('hk-sau').onclick = function () { di(12); };
       };

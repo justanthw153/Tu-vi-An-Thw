@@ -16,7 +16,7 @@
     khongThay: "Chưa xác định được vị trí của sao này trên lá số.",
     can: "Bạn sinh năm can {can}: {sao}.",
     canMa: "TH-HÓA-03",
-    gia: "Không kết luận giàu nghèo từ Tứ Hóa: Hóa chỉ là biến chuyển, gia tăng.",
+    gia: "Hóa chỉ là biến chuyển, gia tăng, không phải kết luận về kết quả.",
     giaMa: "TH4-08"
   };
 

@@ -480,7 +480,7 @@
       "Hóa Quyền": ["Hóa Quyền ở {cung}: đây là nơi bạn xông xáo, chủ động can thiệp và cậy vào nó để giải quyết việc.", "TH4-07"],
       "Hóa Khoa": ["Hóa Khoa ở {cung}: đây là nơi bạn biết tự cân chỉnh, hoặc có người khuyên giúp lấy lại bình tĩnh.", "TH4-06"]
     },
-    hoaKy: ["Hóa Kỵ ở {cung}: đây là nơi bạn hay lo. Ngắn hạn dễ rắc rối, hiểu lầm, nhưng về lâu dài chính nó cho bạn nhiều trải nghiệm và trí khôn nhất.", "TH4-05, VK-19"],
+    hoaKy: ["Hóa Kỵ ở {cung}: đây là nơi bạn hay lo.", "TH4-05, VK-19"],
     manh: ["Sao ở {cung} sáng: khi có biến động, bạn đứng vững hơn và thường không quá nặng.", "VH-03, VH-07"],
     catTinh: ["{sao} ở tam hợp Mệnh, Tài, Quan: bạn dễ có người giúp và dễ phát triển hơn khi chịu mở lời.", "BỘ-02"],
     ham: ["{sao} hãm ở {cung}: sao không mất năng lực mà chỉ không ổn định. Quyết định liên quan đến khía cạnh này nên cân nhắc nhiều lần.", "HÃM-02"],

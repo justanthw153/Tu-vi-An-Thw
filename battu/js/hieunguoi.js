@@ -59,7 +59,7 @@
       'Hoàn cảnh hiện tại và câu hỏi của tôi: '].join('\n');
   }
   function saoChep(ls, nut) {
-    var t = goiAI(ls), cu = nut.textContent, o = nut.parentNode.parentNode.querySelector('.ai-chep');
+    var t = BT.cs.sach(goiAI(ls)), cu = nut.textContent, o = nut.parentNode.parentNode.querySelector('.ai-chep');
     var hien = function () {
       if (!o) { o = document.createElement('textarea'); o.className = 'kc-chep ai-chep'; o.readOnly = true; o.setAttribute('aria-label', 'Dữ liệu cho AI'); nut.parentNode.insertAdjacentElement('afterend', o); }
       o.value = t; o.focus(); o.select();

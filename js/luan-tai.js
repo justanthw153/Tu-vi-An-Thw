@@ -8,7 +8,7 @@
 
   var CHUNG = {
     la: ["Cung Tài Bạch là tổng quan về tiền bạc cả đời, không phải cách bạn kiếm tiền. Cung này còn cho thấy điều bạn coi là có giá trị, điều bạn muốn cho đi, và hình ảnh của bạn trong mắt người bạn đời.", "TÀI-01, CUNG-01"],
-    viSao: ["Cách bạn dùng tiền phản ánh điều bạn coi trọng, nên đổi cách nhìn về giá trị thì cách dùng tiền cũng đổi. Phần này không kết luận về giàu nghèo.", "TÀI-01"],
+    viSao: ["Cách bạn dùng tiền phản ánh điều bạn coi trọng, nên đổi cách nhìn về giá trị thì cách dùng tiền cũng đổi.", "TÀI-01"],
     nen: ["Xem đây là xu hướng để tự điều chỉnh, không phải lời khuyên về đầu tư. Việc tiền lớn nên có thêm tư vấn chuyên môn.", "TH4-08"],
     capThieu: ["Phần riêng cho cặp {cap} ở cung Tài Bạch chưa có trong bài giảng, nên ở đây đọc theo từng sao.", "CT-02"],
     chuaCo: "Phần về {ds} ở cung Tài Bạch chưa có trong bài giảng.",
@@ -146,7 +146,7 @@
   };
 
   var HOA = {
-    "Hóa Lộc": ["Hóa Lộc ở cung Tài: nhìn đâu cũng thấy cơ hội, thích kiếm tiền, nhưng tiền vào nhiều và ra cũng nhiều. Hóa Lộc không hẳn là giàu.", "TH4-04, TH4-08"],
+    "Hóa Lộc": ["Hóa Lộc ở cung Tài: nhìn đâu cũng thấy cơ hội, thích kiếm tiền, nhưng tiền vào nhiều và ra cũng nhiều. Hóa Lộc không bảo đảm giữ được tiền.", "TH4-04, TH4-08"],
     "Hóa Quyền": ["Hóa Quyền ở cung Tài: bạn dụng tâm kiếm tiền nhiều và có xu hướng cậy vào tiền, nghĩ tiền giải quyết được mọi việc.", "TH4-07"],
     "Hóa Kỵ": ["Hóa Kỵ ở cung Tài: không phải bỏ tiền. Bạn có cách kiếm và giỏi kiếm, nhưng lúc nào cũng lo. Bạn hay xài tiền cho người khác rồi xót, nên bị hiểu nhầm là keo.", "TH4-05"]
   };

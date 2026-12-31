@@ -239,7 +239,7 @@
     if (d.cat) kem.push(d.cat + " cát tinh");
     if (d.sat) kem.push(d.sat + " sát tinh");
     var chinh = ten === "Tật Ách" ? giaiAch(d.diem) : xuHuong(d.diem);
-    return (d.vcd ? "vô chính diệu, mượn đối cung, " : "") + chinh + (kem.length ? ", bản cung có " + kem.join(" và ") : "") + " (độ tin cậy " + (d.vcd || (d.cat && d.sat) ? "thấp" : "vừa") + ")";
+    return (d.vcd ? "mượn đối cung, " : "") + chinh + (kem.length ? ", bản cung có " + kem.join(" và ") : "") + " (độ tin cậy " + (d.vcd || (d.cat && d.sat) ? "thấp" : "vừa") + ")";
   }
   function dauDiem(d) { return d >= 3 ? 2 : d >= 1.5 ? 1 : d > -0.5 ? 0 : d > -2 ? -1 : -2; }
   function saoChinh(c) { return c.sao.length ? c.sao.map(function (s) { return s.ten + "(" + s.doSang + ")"; }).join(", ") : "vô chính diệu"; }
@@ -429,6 +429,7 @@
     var bu = T.dung.length ? NHOM_VIEC[m5(T.dung[0] - nh)] : "Giữ cân bằng giữa làm, học và nghỉ.";
     var hanhBu = T.dung.length ? "dụng " + tenH(T.dung) + ", hỉ " + tenH(T.hy) : "chưa chốt hành ưu tiên";
     var hoa = tv ? tuHoa(tv, tv.raw.can) : [];
+    var daGiai = false;
     return PD.map(function (p, k) {
       var b = bts[k], t = tv ? tinHieuCung(tv, p.cung) : 0;
       var tt = tv ? trangThaiHop(dau3(b[0]), t) : "buTru";
@@ -445,7 +446,8 @@
       }
       var tvCau = !tv ? "chưa có Tử Vi" : (t > 0 ? "các cung liên quan có lực" : t < 0 ? "các cung liên quan còn yếu" : "các cung liên quan ở mức vừa") + (goc.length ? " (" + goc.join("; ") + ")" : "") + (hoaO.length ? "; " + hoaO.join("; ") : "");
       var huong = dau3(b[0]) + t;
-      var chot = tt === "mauThuan" ? "Bát Tự nói về nền khí, sức bền và môi trường; Tử Vi nói về cấu trúc và sự việc cụ thể. " + (b[0] < 0 ? "Ở đây cơ hội và chỗ dựa vẫn có, nhưng sức theo mỏng hơn: nhận vừa sức." : "Ở đây sức có, nhưng từng việc cụ thể cần kiểm kỹ.")
+      var giai = tt === "mauThuan" && !daGiai ? (daGiai = true, "Bát Tự nói về nền khí, sức bền và môi trường; Tử Vi nói về cấu trúc và sự việc cụ thể. ") : "";
+      var chot = tt === "mauThuan" ? giai + (b[0] < 0 ? "Ở đây cơ hội và chỗ dựa vẫn có, nhưng sức theo mỏng hơn: nhận vừa sức." : "Ở đây sức có, nhưng từng việc cụ thể cần kiểm kỹ.")
         : (tt === "buTru" ? "Một bên yếu hơn, lấy " + hanhBu + " để kéo lại. " : "Hai hệ cùng một hướng. ") + (huong > 0 ? p.thuan : huong < 0 ? p.can : "Giữ nhịp ổn định.");
       var qhe = quanHeLinhVuc(bt, k);
       var goiY = tv && TV.tongCung ? TV.tongCung(tv, cungYeu).goiY : "";

@@ -122,8 +122,8 @@ window.TV = window.TV || {};
     // 1. Gốc: chính tinh và độ sáng
     ch.ds.forEach(function (s, k) {
       var d = CHINH[s.ten]; if (!d) return;
-      var dau = ch.muon ? (k ? "Cùng mượn " : "Cung không có chính tinh nên mượn cung đối: ") : "";
-      if (NGUOI[ten]) dau += "Với " + NGUOI[ten] + ", ";
+      var dau = ch.muon ? (k ? "Sao mượn thêm: " : "Cung không có chính tinh nên mượn cung đối: ") : "";
+      if (NGUOI[ten]) dau += (dau ? "với " : "Với ") + NGUOI[ten] + ", ";
       y.push(dau + s.ten + " là " + d.loi + ". " + (toi(s)
         ? "Ở đây sao chưa sáng, nghĩa là phẩm chất này không tự bật ra mà phải rèn: lúc chưa rèn thì " + d.toi + "; rèn bằng cách " + d.ren + " thì " + d.sang + "."
         : "Ở đây sao sáng, phẩm chất lộ ra dễ: " + d.sang + "."));

@@ -244,7 +244,7 @@ window.TV = window.TV || {};
     if (!TV.ngoaiHinh) return "";
     return '<dl class="nh-bang">' + TV.ngoaiHinh(la).map(function (m) {
       var y = m.y.map(function (s) { return nangCao ? s : s.replace(/\s*\([^()]*\b[A-Z0-9]{1,4}-[^()]*\)/g, ""); });
-      return "<dt>" + m.ten + "</dt><dd>" + (y.length ? y.map(esc).join("<br>") : "Bài giảng chưa tả nét này cho các sao của bạn.") + "</dd>";
+      return y.length ? "<dt>" + m.ten + "</dt><dd>" + y.map(esc).join("<br>") + "</dd>" : "";
     }).join("") + '</dl><p class="ghi-nho">Là xu hướng theo lá số để đối chiếu; vóc dáng, làn da còn phụ thuộc di truyền, nếp sống và sức khỏe. Chỗ hai sao tả khác nhau thì xem nét nào đúng với bạn hơn.</p>';
   }
   function htmlChuDe(la, van, nangCao, moSan, boSung) {

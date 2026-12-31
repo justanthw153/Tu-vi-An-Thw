@@ -43,7 +43,7 @@
   }
   function napDuLieu() {
     if (coDuLieu()) return Promise.resolve();
-    if (!dangNap) dangNap = napTep("js/luan-lql.js?v=4").then(function () { return napTep("js/luan-nhhx.js?v=3"); }).catch(function (e) { dangNap = null; throw e; });
+    if (!dangNap) dangNap = napTep("js/luan-lql.js?v=5").then(function () { return napTep("js/luan-nhhx.js?v=4"); }).catch(function (e) { dangNap = null; throw e; });
     return dangNap;
   }
   // Mức Cơ bản chỉ cần ngoại hình và sức khỏe: nạp bản rút gọn (~140 KB) thay cho hai tệp ~1,1 MB.
@@ -188,7 +188,7 @@
   function canCu(c, r) {
     var ten = function (ds) { return ds.map(function (s) { return s.ten + (s.doSang ? " (" + s.doSang + ")" : ""); }).join(", "); };
     return '<div class="ct-the"><h4><i></i>Căn cứ tử vi</h4><p class="ct-tom"><b>Sao chính:</b> ' + esc(ten(c.sao) || "vô chính diệu") + '</p><p class="ct-tom"><b>Phụ tinh:</b> ' + esc(ten(c.phu) || "không có") +
-      (c.tuan ? " · Tuần" : "") + (c.triet ? " · Triệt" : "") + "</p>" + (r.maNguon.length ? '<p class="tc-ma">Mã quy tắc về chính tinh: ' + esc(r.maNguon.join(", ")) + "</p>" : "") + "</div>";
+      (c.tuan ? " · Tuần" : "") + (c.triet ? " · Triệt" : "") + "</p>" + "</div>";
   }
   function moCung(ten) {
     var tt = G().trangThai, la = tt.la, i = chiSoCung(ten);

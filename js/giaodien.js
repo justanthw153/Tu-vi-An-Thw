@@ -95,6 +95,7 @@
     var h = +gioVal, gioi = v.gioi;
     if (v.lich === "duong") {
       if (!ngayHopLe(d, m, y)) return { loi: "Ngày dương lịch này không có thật." };
+      if (new Date(y, m - 1, d) > new Date()) return { loi: "Ngày sinh ở tương lai. Vui lòng kiểm tra lại." };
       return { input: { duong: { y: y, m: m, d: d, h: h }, gioiTinh: gioi }, duong: [d, m, y] };
     }
     var nhuan = v.nhuan;
@@ -103,6 +104,7 @@
     if (!s) return { loi: "Năm " + y + " không có tháng " + m + " nhuận." };
     var kt = BT.lich.solar2Lunar(s.d, s.m, s.y, 7);
     if (kt.d !== d || kt.m !== m) return { loi: "Tháng âm này không có ngày " + d + "." };
+    if (new Date(s.y, s.m - 1, s.d) > new Date()) return { loi: "Ngày sinh ở tương lai. Vui lòng kiểm tra lại." };
     return { input: { am: { y: y, m: m, d: d, nhuan: nhuan }, gio: TV.chiGio(h), gioiTinh: gioi }, duong: [s.d, s.m, s.y] };
   }
 
@@ -885,7 +887,18 @@
       });
     });
     datCheDo(docKho(KHOA_CHE_DO) === "nangcao", false);
-    var doiNam = function (n) { if (!trangThai.la) return; var y = n; if (!(y >= 1900 && y <= 2200)) return; trangThai.namXem = y; capNhatVan(); };
+    var doiNam = function (n) {
+      if (!trangThai.la) return;
+      // Chỉ nhận năm từ năm sinh âm lịch trở đi; ngoài khoảng thì trả ô về năm đang xem và báo.
+      var tu = trangThai.la.amLich.y, den = Math.max(tu + 120, new Date().getFullYear() + 20), o = $("nam-xem");
+      if (!(n >= tu && n <= den)) {
+        o.value = trangThai.namXem;
+        o.setCustomValidity("Chọn năm từ " + tu + " đến " + den + "."); o.reportValidity();
+        setTimeout(function () { o.setCustomValidity(""); }, 2500);
+        return;
+      }
+      trangThai.namXem = n; capNhatVan();
+    };
     $("nam-lui").addEventListener("click", function () { doiNam(trangThai.namXem - 1); });
     $("nam-toi").addEventListener("click", function () { doiNam(trangThai.namXem + 1); });
     $("nam-xem").addEventListener("change", function () { doiNam(+$("nam-xem").value); });
